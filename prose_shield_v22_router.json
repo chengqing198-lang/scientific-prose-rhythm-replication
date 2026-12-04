@@ -1,0 +1,668 @@
+{
+  "name": "ProseShield_v22_Adaptive_DeLex",
+  "version": "2.2",
+  "gate": {
+    "short_through": 24,
+    "stack_from": 72,
+    "shape": "clipped linear in logit space"
+  },
+  "short_model": {
+    "length_intercept": 8.30729261551243,
+    "length_slope": -2.723790134443111,
+    "intercept": 0.1441770959525605,
+    "wild": 0.26906832039776246,
+    "scalar": 0.21008204168654876,
+    "training_log_loss": 0.6029224350025963,
+    "training_windows": 83408
+  },
+  "thresholds": {
+    "4-15": {
+      "threshold_1pct": 0.7943448274627388,
+      "threshold_5pct": 0.6854959175399499,
+      "n": 6030,
+      "n_papers": 6030
+    },
+    "16-31": {
+      "threshold_1pct": 0.8938782246116367,
+      "threshold_5pct": 0.7789944920588697,
+      "n": 6030,
+      "n_papers": 6030
+    },
+    "32-63": {
+      "threshold_1pct": 0.819817917855402,
+      "threshold_5pct": 0.6403085805231816,
+      "n": 6029,
+      "n_papers": 6029
+    },
+    "64-9999": {
+      "threshold_1pct": 0.5926010555821857,
+      "threshold_5pct": 0.30780387998943365,
+      "n": 5952,
+      "n_papers": 5952
+    }
+  },
+  "folds": {
+    "0": {
+      "short_model": {
+        "length_intercept": 8.280233454435717,
+        "length_slope": -2.723549187183358,
+        "intercept": 0.17627579773464244,
+        "wild": 0.28273786735003353,
+        "scalar": 0.20730593548868248,
+        "training_log_loss": 0.6027573872293689,
+        "training_windows": 66927
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.7869996024319917,
+          "threshold_5pct": 0.6857531990308868,
+          "n": 4921,
+          "n_papers": 4921
+        },
+        "16-31": {
+          "threshold_1pct": 0.8901479518965348,
+          "threshold_5pct": 0.7752365233555147,
+          "n": 4921,
+          "n_papers": 4921
+        },
+        "32-63": {
+          "threshold_1pct": 0.8229966719638304,
+          "threshold_5pct": 0.6441634063374366,
+          "n": 4920,
+          "n_papers": 4920
+        },
+        "64-9999": {
+          "threshold_1pct": 0.6012042127777514,
+          "threshold_5pct": 0.31997038215524715,
+          "n": 4856,
+          "n_papers": 4856
+        }
+      },
+      "held_journals": [
+        "CompAI_Std_PeerJCS",
+        "CompAI_Top_PLoSComputBiol",
+        "EcoEnv_Std_ForestsPlants",
+        "EcoEnv_Top_SciAdvComBio",
+        "PhysEng_Std_RSocOpen",
+        "PhysEng_Top_SciAdvPhys"
+      ],
+      "train_journals": 30
+    },
+    "1": {
+      "short_model": {
+        "length_intercept": 8.167910563524542,
+        "length_slope": -2.681905256715096,
+        "intercept": 0.13980421126285994,
+        "wild": 0.2596379166729538,
+        "scalar": 0.21075032712299444,
+        "training_log_loss": 0.6050356096142656,
+        "training_windows": 69410
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.7863098942952488,
+          "threshold_5pct": 0.6849143043299335,
+          "n": 5256,
+          "n_papers": 5256
+        },
+        "16-31": {
+          "threshold_1pct": 0.8865298863443724,
+          "threshold_5pct": 0.7737725284320242,
+          "n": 5256,
+          "n_papers": 5256
+        },
+        "32-63": {
+          "threshold_1pct": 0.8136763209196629,
+          "threshold_5pct": 0.6413184984200668,
+          "n": 5255,
+          "n_papers": 5255
+        },
+        "64-9999": {
+          "threshold_1pct": 0.5963640853101064,
+          "threshold_5pct": 0.3129629372297227,
+          "n": 5187,
+          "n_papers": 5187
+        }
+      },
+      "held_journals": [
+        "CompAI_Std_FrontAI",
+        "CompAI_Top_NatMethMI",
+        "EcoEnv_Std_EcolEvol",
+        "EcoEnv_Top_NatEcolEvol",
+        "PhysEng_Std_MaterPolym",
+        "PhysEng_Top_NatComPhys"
+      ],
+      "train_journals": 30
+    },
+    "2": {
+      "short_model": {
+        "length_intercept": 8.244481117835537,
+        "length_slope": -2.737856201371466,
+        "intercept": 0.11457754547884952,
+        "wild": 0.24822939956077358,
+        "scalar": 0.21619481794025022,
+        "training_log_loss": 0.6039759792929037,
+        "training_windows": 67661
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.7926182837847605,
+          "threshold_5pct": 0.6880685095942833,
+          "n": 4918,
+          "n_papers": 4918
+        },
+        "16-31": {
+          "threshold_1pct": 0.881287990531739,
+          "threshold_5pct": 0.7661567140889123,
+          "n": 4918,
+          "n_papers": 4918
+        },
+        "32-63": {
+          "threshold_1pct": 0.8047498276554382,
+          "threshold_5pct": 0.6204308435846599,
+          "n": 4917,
+          "n_papers": 4917
+        },
+        "64-9999": {
+          "threshold_1pct": 0.5862656146762595,
+          "threshold_5pct": 0.29347791734643386,
+          "n": 4849,
+          "n_papers": 4849
+        }
+      },
+      "held_journals": [
+        "CompAI_Std_BMCBioinf",
+        "CompAI_Top_GenomeBiol",
+        "EcoEnv_Std_BMCEcolEvol",
+        "EcoEnv_Top_ISME_ProcB",
+        "PhysEng_Std_ApplSciMicro",
+        "PhysEng_Top_LightChem"
+      ],
+      "train_journals": 30
+    },
+    "3": {
+      "short_model": {
+        "length_intercept": 8.394975642694085,
+        "length_slope": -2.745569128025255,
+        "intercept": 0.18895811260171286,
+        "wild": 0.28875600295997533,
+        "scalar": 0.2034293814137262,
+        "training_log_loss": 0.6031756373645555,
+        "training_windows": 70821
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.8017043021805997,
+          "threshold_5pct": 0.6842608285178694,
+          "n": 5113,
+          "n_papers": 5113
+        },
+        "16-31": {
+          "threshold_1pct": 0.9018736973687144,
+          "threshold_5pct": 0.7872597906321576,
+          "n": 5113,
+          "n_papers": 5113
+        },
+        "32-63": {
+          "threshold_1pct": 0.8282238318623263,
+          "threshold_5pct": 0.6422039546764816,
+          "n": 5112,
+          "n_papers": 5112
+        },
+        "64-9999": {
+          "threshold_1pct": 0.5854299574377624,
+          "threshold_5pct": 0.3031283367067361,
+          "n": 5043,
+          "n_papers": 5043
+        }
+      },
+      "held_journals": [
+        "BioMed_Std_PeerJ",
+        "BioMed_Top_eLife",
+        "EarthHydro_Std_WaterAtmosRS",
+        "EarthHydro_Top_HESS",
+        "EconSoc_Std_HSSC",
+        "EconSoc_Top_SocSciMed"
+      ],
+      "train_journals": 30
+    },
+    "4": {
+      "short_model": {
+        "length_intercept": 8.397391337803361,
+        "length_slope": -2.740449771587703,
+        "intercept": 0.1465165167869203,
+        "wild": 0.2757209801113668,
+        "scalar": 0.20740721513363375,
+        "training_log_loss": 0.6019538966194717,
+        "training_windows": 71035
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.7974301361685245,
+          "threshold_5pct": 0.6847376437530923,
+          "n": 5062,
+          "n_papers": 5062
+        },
+        "16-31": {
+          "threshold_1pct": 0.898015752635265,
+          "threshold_5pct": 0.7874870930117958,
+          "n": 5062,
+          "n_papers": 5062
+        },
+        "32-63": {
+          "threshold_1pct": 0.8257686858941613,
+          "threshold_5pct": 0.6431018493488527,
+          "n": 5062,
+          "n_papers": 5062
+        },
+        "64-9999": {
+          "threshold_1pct": 0.5853949093678658,
+          "threshold_5pct": 0.30266348355830075,
+          "n": 5000,
+          "n_papers": 5000
+        }
+      },
+      "held_journals": [
+        "BioMed_Std_PLoSOne",
+        "BioMed_Top_PLoSMedJCI",
+        "EarthHydro_Std_NHESS",
+        "EarthHydro_Top_EHP_CEE",
+        "EconSoc_Std_EquityBMC",
+        "EconSoc_Top_NatHumBehav"
+      ],
+      "train_journals": 30
+    },
+    "5": {
+      "short_model": {
+        "length_intercept": 8.355520488926189,
+        "length_slope": -2.7131469727077064,
+        "intercept": 0.10283081212024861,
+        "wild": 0.2623216202013987,
+        "scalar": 0.21588874709195752,
+        "training_log_loss": 0.6000726041749479,
+        "training_windows": 71186
+      },
+      "thresholds": {
+        "4-15": {
+          "threshold_1pct": 0.7970611598656868,
+          "threshold_5pct": 0.6877440782216059,
+          "n": 4880,
+          "n_papers": 4880
+        },
+        "16-31": {
+          "threshold_1pct": 0.8934533887317727,
+          "threshold_5pct": 0.7882645317160918,
+          "n": 4880,
+          "n_papers": 4880
+        },
+        "32-63": {
+          "threshold_1pct": 0.8214520067050773,
+          "threshold_5pct": 0.6431213157726561,
+          "n": 4879,
+          "n_papers": 4879
+        },
+        "64-9999": {
+          "threshold_1pct": 0.5948910066885916,
+          "threshold_5pct": 0.3100745698583125,
+          "n": 4825,
+          "n_papers": 4825
+        }
+      },
+      "held_journals": [
+        "BioMed_Std_BMCMedRes",
+        "BioMed_Top_NAR_EMBO",
+        "EarthHydro_Std_ANGEO_GI",
+        "EarthHydro_Top_ACP",
+        "EconSoc_Std_CostEff",
+        "EconSoc_Top_HealthEconPsych"
+      ],
+      "train_journals": 30
+    }
+  },
+  "training_tasks": {
+    "7B": "G0 versus G1, light polish, lexical stealth and rhythm adversarial",
+    "Wild": "Pre_LLM versus Post_LLM temporal proxy"
+  },
+  "scalar_contract": "Short branch uses the production forest on the discrete prefix with one Introduction coordinate system. Ambiguous parallel_overload_share takes the learned missing branch. Recenter on training-human log sentence count. Native stack and comparator use original extracted scalars.",
+  "calibration_contract": "Reserved pre-2023 pure-human reference IDs. One score-blind hash-selected available window per paper per bin. Quantile higher, strictly greater than threshold flags. N<4 is outside calibration.",
+  "internal_validation": "Outer journal held out for router coefficients and thresholds. Frozen production v2.1 components were previously fit on internal data. These are not end-to-end out-of-fold base scores.",
+  "checkpoint_sha256": "5e326d245bce84021edc8fc8066e19f38980087dd577c5ca2024f1eef66fce30",
+  "heldout_calibration": [
+    {
+      "fold": 0,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 1109,
+      "flagged": 21
+    },
+    {
+      "fold": 0,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 1109,
+      "flagged": 62
+    },
+    {
+      "fold": 0,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 1109,
+      "flagged": 20
+    },
+    {
+      "fold": 0,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 1109,
+      "flagged": 80
+    },
+    {
+      "fold": 0,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 1109,
+      "flagged": 13
+    },
+    {
+      "fold": 0,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 1109,
+      "flagged": 57
+    },
+    {
+      "fold": 0,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 1096,
+      "flagged": 6
+    },
+    {
+      "fold": 0,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 1096,
+      "flagged": 29
+    },
+    {
+      "fold": 1,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 774,
+      "flagged": 17
+    },
+    {
+      "fold": 1,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 774,
+      "flagged": 64
+    },
+    {
+      "fold": 1,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 774,
+      "flagged": 13
+    },
+    {
+      "fold": 1,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 774,
+      "flagged": 57
+    },
+    {
+      "fold": 1,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 774,
+      "flagged": 12
+    },
+    {
+      "fold": 1,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 774,
+      "flagged": 38
+    },
+    {
+      "fold": 1,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 765,
+      "flagged": 5
+    },
+    {
+      "fold": 1,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 765,
+      "flagged": 27
+    },
+    {
+      "fold": 2,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 1112,
+      "flagged": 15
+    },
+    {
+      "fold": 2,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 1112,
+      "flagged": 89
+    },
+    {
+      "fold": 2,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 1112,
+      "flagged": 21
+    },
+    {
+      "fold": 2,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 1112,
+      "flagged": 110
+    },
+    {
+      "fold": 2,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 1112,
+      "flagged": 23
+    },
+    {
+      "fold": 2,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 1112,
+      "flagged": 98
+    },
+    {
+      "fold": 2,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 1103,
+      "flagged": 15
+    },
+    {
+      "fold": 2,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 1103,
+      "flagged": 81
+    },
+    {
+      "fold": 3,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 917,
+      "flagged": 3
+    },
+    {
+      "fold": 3,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 917,
+      "flagged": 33
+    },
+    {
+      "fold": 3,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 917,
+      "flagged": 5
+    },
+    {
+      "fold": 3,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 917,
+      "flagged": 32
+    },
+    {
+      "fold": 3,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 917,
+      "flagged": 7
+    },
+    {
+      "fold": 3,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 917,
+      "flagged": 43
+    },
+    {
+      "fold": 3,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 909,
+      "flagged": 13
+    },
+    {
+      "fold": 3,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 909,
+      "flagged": 55
+    },
+    {
+      "fold": 4,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 968,
+      "flagged": 5
+    },
+    {
+      "fold": 4,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 968,
+      "flagged": 24
+    },
+    {
+      "fold": 4,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 968,
+      "flagged": 3
+    },
+    {
+      "fold": 4,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 968,
+      "flagged": 18
+    },
+    {
+      "fold": 4,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 967,
+      "flagged": 3
+    },
+    {
+      "fold": 4,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 967,
+      "flagged": 33
+    },
+    {
+      "fold": 4,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 952,
+      "flagged": 14
+    },
+    {
+      "fold": 4,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 952,
+      "flagged": 58
+    },
+    {
+      "fold": 5,
+      "bin": "4-15",
+      "nominal_pct": 1,
+      "n": 1150,
+      "flagged": 4
+    },
+    {
+      "fold": 5,
+      "bin": "4-15",
+      "nominal_pct": 5,
+      "n": 1150,
+      "flagged": 35
+    },
+    {
+      "fold": 5,
+      "bin": "16-31",
+      "nominal_pct": 1,
+      "n": 1150,
+      "flagged": 3
+    },
+    {
+      "fold": 5,
+      "bin": "16-31",
+      "nominal_pct": 5,
+      "n": 1150,
+      "flagged": 19
+    },
+    {
+      "fold": 5,
+      "bin": "32-63",
+      "nominal_pct": 1,
+      "n": 1150,
+      "flagged": 5
+    },
+    {
+      "fold": 5,
+      "bin": "32-63",
+      "nominal_pct": 5,
+      "n": 1150,
+      "flagged": 36
+    },
+    {
+      "fold": 5,
+      "bin": "64-9999",
+      "nominal_pct": 1,
+      "n": 1127,
+      "flagged": 9
+    },
+    {
+      "fold": 5,
+      "bin": "64-9999",
+      "nominal_pct": 5,
+      "n": 1127,
+      "flagged": 51
+    }
+  ]
+}
