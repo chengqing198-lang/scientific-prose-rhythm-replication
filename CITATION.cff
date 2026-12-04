@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the replication software."
+type: software
+title: "Scientific prose rhythm replication"
+version: "v1.0.0"
+authors:
+  - family-names: "Wang"
+    given-names: "Chenchen"
+    affiliation: "Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences; University of Chinese Academy of Sciences"
+    orcid: "https://orcid.org/0009-0005-4884-3861"
+repository-code: "https://github.com/chengqing198-lang/scientific-prose-rhythm-replication"
+url: "https://doi.org/10.5281/zenodo.24832557"
+license: "MIT"

@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "title": "Scientific prose rhythm replication",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Chenchen",
+      "affiliation": "Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences; University of Chinese Academy of Sciences",
+      "orcid": "0009-0005-4884-3861"
+    }
+  ],
+  "license": "MIT",
+  "description": "Replication tables, vector figures and CPU inference software accompanying One-dimensional discourse rhythm, hierarchical topology, and the post-generative-AI structural shift in scientific prose.",
+  "keywords": [
+    "scientific communication",
+    "generative artificial intelligence",
+    "sequential stylometry",
+    "regression discontinuity in time",
+    "fractal discourse topology",
+    "editorial peer review",
+    "algorithmic fairness"
+  ],
+  "access_right": "open"
+}
