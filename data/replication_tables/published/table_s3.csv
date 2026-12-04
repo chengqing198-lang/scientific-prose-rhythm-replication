@@ -1,0 +1,43 @@
+Discipline,Metric,n,Mean,SD,P25,Median,P75
+EcoEnv,Max noun-chain depth (w),856,2.7985,0.2165,2.6562,2.7914,2.9359
+EcoEnv,Nominalization rate (/100w),856,5.2931,1.5353,4.2166,5.1194,6.1042
+EcoEnv,Crisp <=16-w share,856,0.1485,0.0703,0.0967,0.1404,0.1889
+EcoEnv,20-32-w bloat share,856,0.4475,0.0622,0.4055,0.4506,0.4902
+EcoEnv,Mean sentence length (w),856,28.2562,3.4091,25.9704,27.9230,30.2834
+EcoEnv,Sentence-length IQR (w),856,14.5088,2.5526,13.0000,14.0000,16.0000
+EcoEnv,Local cadence alternation,856,0.2165,0.0245,0.1988,0.2152,0.2313
+EarthHydro,Max noun-chain depth (w),815,2.8149,0.2248,2.6562,2.7941,2.9646
+EarthHydro,Nominalization rate (/100w),815,4.7147,1.1991,3.8422,4.6795,5.4225
+EarthHydro,Crisp <=16-w share,815,0.1650,0.0731,0.1098,0.1548,0.2080
+EarthHydro,20-32-w bloat share,815,0.4229,0.0548,0.3879,0.4237,0.4595
+EarthHydro,Mean sentence length (w),815,28.4528,3.5966,25.8837,28.4419,31.1061
+EarthHydro,Sentence-length IQR (w),815,15.5521,2.7109,14.0000,15.2500,17.0000
+EarthHydro,Local cadence alternation,815,0.2281,0.0235,0.2132,0.2266,0.2424
+EconSoc,Max noun-chain depth (w),404,2.5485,0.1978,2.4142,2.5277,2.6694
+EconSoc,Nominalization rate (/100w),404,5.4479,1.4051,4.4908,5.2862,6.2547
+EconSoc,Crisp <=16-w share,404,0.1991,0.0738,0.1491,0.1897,0.2416
+EconSoc,20-32-w bloat share,404,0.4172,0.0549,0.3847,0.4211,0.4512
+EconSoc,Mean sentence length (w),404,27.2605,3.4277,25.1419,26.9562,29.0494
+EconSoc,Sentence-length IQR (w),404,15.4425,2.6708,13.9375,15.0000,17.0000
+EconSoc,Local cadence alternation,404,0.2378,0.0248,0.2227,0.2359,0.2507
+CompAI,Max noun-chain depth (w),892,2.8007,0.2108,2.6629,2.7965,2.9249
+CompAI,Nominalization rate (/100w),892,5.2236,1.2566,4.3422,5.1182,5.9661
+CompAI,Crisp <=16-w share,892,0.1683,0.0759,0.1133,0.1597,0.2124
+CompAI,20-32-w bloat share,892,0.4446,0.0577,0.4087,0.4447,0.4825
+CompAI,Mean sentence length (w),892,27.5702,3.5397,25.1979,27.3776,29.7266
+CompAI,Sentence-length IQR (w),892,14.4619,2.7380,13.0000,14.0000,16.0000
+CompAI,Local cadence alternation,892,0.2205,0.0252,0.2044,0.2189,0.2360
+BioMed,Max noun-chain depth (w),1200,2.8056,0.2220,2.6595,2.7995,2.9501
+BioMed,Nominalization rate (/100w),1200,5.3369,1.2639,4.4264,5.2627,6.1136
+BioMed,Crisp <=16-w share,1200,0.1504,0.0682,0.1000,0.1436,0.1890
+BioMed,20-32-w bloat share,1200,0.4367,0.0585,0.4000,0.4391,0.4766
+BioMed,Mean sentence length (w),1200,28.5261,3.4973,26.1845,28.3072,30.6740
+BioMed,Sentence-length IQR (w),1200,14.9812,2.6849,13.0000,15.0000,16.5000
+BioMed,Local cadence alternation,1200,0.2205,0.0245,0.2031,0.2191,0.2353
+PhysEng,Max noun-chain depth (w),1200,2.8108,0.2173,2.6641,2.8023,2.9437
+PhysEng,Nominalization rate (/100w),1200,5.1817,1.1719,4.3935,5.1345,5.9134
+PhysEng,Crisp <=16-w share,1200,0.1475,0.0698,0.0966,0.1380,0.1901
+PhysEng,20-32-w bloat share,1200,0.4402,0.0624,0.4000,0.4419,0.4835
+PhysEng,Mean sentence length (w),1200,28.9576,4.5471,26.0494,28.4989,31.0932
+PhysEng,Sentence-length IQR (w),1200,15.1383,4.1049,13.0000,14.7500,16.5000
+PhysEng,Local cadence alternation,1200,0.2224,0.0275,0.2036,0.2195,0.2365

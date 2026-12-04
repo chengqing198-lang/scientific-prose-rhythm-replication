@@ -1,0 +1,31 @@
+Regime,Discipline,n,D_M,<=16-w share,IQR (w),Noun chain
+Pre-2023 flagship human,BioMed,48,2.244,0.147,14.89,2.807
+Pre-2023 flagship human,CompAI,48,2.086,0.164,14.42,2.835
+Pre-2023 flagship human,EarthHydro,47,2.389,0.158,15.38,2.842
+Pre-2023 flagship human,EcoEnv,48,2.148,0.139,14.35,2.825
+Pre-2023 flagship human,EconSoc,48,2.229,0.201,15.59,2.544
+Pre-2023 flagship human,PhysEng,48,2.053,0.155,14.70,2.883
+Unedited LLM (G1),BioMed,96,5.335,0.279,9.03,2.679
+Unedited LLM (G1),CompAI,96,5.420,0.273,8.68,2.744
+Unedited LLM (G1),EarthHydro,95,5.202,0.205,8.81,2.829
+Unedited LLM (G1),EcoEnv,96,5.304,0.306,9.50,2.605
+Unedited LLM (G1),EconSoc,96,5.104,0.222,8.52,2.663
+Unedited LLM (G1),PhysEng,96,4.590,0.252,8.72,2.637
+Light copy-edit (G2),BioMed,96,3.704,0.266,12.19,2.785
+Light copy-edit (G2),CompAI,96,3.522,0.235,11.18,2.859
+Light copy-edit (G2),EarthHydro,95,3.465,0.193,11.93,2.917
+Light copy-edit (G2),EcoEnv,96,3.245,0.209,11.12,2.819
+Light copy-edit (G2),EconSoc,96,3.868,0.224,11.96,2.712
+Light copy-edit (G2),PhysEng,96,3.181,0.234,11.34,2.878
+Lexical-stealth (G3),BioMed,96,5.519,0.303,8.87,2.714
+Lexical-stealth (G3),CompAI,96,5.518,0.302,8.46,2.778
+Lexical-stealth (G3),EarthHydro,95,5.372,0.236,8.75,2.857
+Lexical-stealth (G3),EcoEnv,96,5.472,0.328,9.40,2.636
+Lexical-stealth (G3),EconSoc,96,5.036,0.245,8.46,2.701
+Lexical-stealth (G3),PhysEng,96,4.633,0.269,8.58,2.662
+Scalar-cadence (G4),BioMed,96,7.970,0.541,8.14,2.637
+Scalar-cadence (G4),CompAI,96,7.977,0.555,7.60,2.721
+Scalar-cadence (G4),EarthHydro,95,7.397,0.473,8.09,2.831
+Scalar-cadence (G4),EcoEnv,96,8.170,0.572,8.56,2.640
+Scalar-cadence (G4),EconSoc,96,7.278,0.483,7.81,2.665
+Scalar-cadence (G4),PhysEng,96,7.674,0.550,8.15,2.637

@@ -1,0 +1,25 @@
+Cohort,Projection axis,n,Mean,SD,P25,Median,P75
+Pre-2023 human seed (G0),1D structural (eta_1D),575,0.0052,0.0493,0.0000,0.0002,0.0008
+Pre-2023 human seed (G0),Lexical (eta_lex),575,0.2409,0.0991,0.1796,0.1993,0.2694
+Unedited LLM draft (G1),1D structural (eta_1D),575,0.9985,0.0107,0.9999,1.0000,1.0000
+Unedited LLM draft (G1),Lexical (eta_lex),575,0.7666,0.3297,0.6488,0.9587,0.9980
+Full light copy-edit (G2),1D structural (eta_1D),575,0.9885,0.0328,0.9932,0.9991,0.9999
+Full light copy-edit (G2),Lexical (eta_lex),575,0.4922,0.3333,0.1730,0.2912,0.8378
+25% section hybrid,1D structural (eta_1D),575,0.0238,0.1334,0.0000,0.0002,0.0015
+25% section hybrid,Lexical (eta_lex),575,0.2695,0.1143,0.1873,0.2324,0.3204
+50% section hybrid,1D structural (eta_1D),575,0.1878,0.3554,0.0001,0.0012,0.0915
+50% section hybrid,Lexical (eta_lex),575,0.2892,0.1523,0.1855,0.2365,0.3461
+75% section hybrid,1D structural (eta_1D),575,0.7360,0.3712,0.5241,0.9697,0.9988
+75% section hybrid,Lexical (eta_lex),575,0.3443,0.2158,0.1855,0.2611,0.4454
+Lexical-stealth red team (G3),1D structural (eta_1D),575,0.9993,0.0069,0.9999,1.0000,1.0000
+Lexical-stealth red team (G3),Lexical (eta_lex),575,0.1789,0.0154,0.1605,0.1855,0.1946
+Scalar-cadence red team (G4),1D structural (eta_1D),575,0.9999,0.0003,1.0000,1.0000,1.0000
+Scalar-cadence red team (G4),Lexical (eta_lex),575,0.1789,0.0154,0.1605,0.1855,0.1946
+Published pre-2023,1D structural (eta_1D),12262,0.0050,0.0477,0.0000,0.0001,0.0007
+Published pre-2023,Lexical (eta_lex),12262,0.2484,0.1123,0.1849,0.2004,0.2755
+Published post-2023,1D structural (eta_1D),12046,0.0051,0.0442,0.0000,0.0001,0.0008
+Published post-2023,Lexical (eta_lex),12046,0.3680,0.2180,0.1993,0.2828,0.4594
+2023-2024 lagged placebo,1D structural (eta_1D),753,0.0014,0.0077,0.0000,0.0001,0.0004
+2023-2024 lagged placebo,Lexical (eta_lex),753,0.2826,0.1479,0.1905,0.2320,0.3080
+Author-disclosed AI post-2023,1D structural (eta_1D),151,0.0029,0.0083,0.0001,0.0004,0.0018
+Author-disclosed AI post-2023,Lexical (eta_lex),151,0.4005,0.2308,0.2308,0.3025,0.5094
