@@ -11,6 +11,8 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
+from external_tables import SOURCES, external_tables
+
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +111,16 @@ def check_regressions():
     print("Table 2 passed: 45 coefficients, 45 standard errors and 45 p-values.")
 
 
+def check_external_tables():
+    tables = external_tables([DATA / name for name in SOURCES])
+    for n, table in enumerate(tables, 16):
+        with (DATA / "published" / f"table_s{n}.csv").open(encoding="utf-8", newline="") as f:
+            observed = list(csv.reader(f))
+        if observed != [table["headers"], *table["rows"]]:
+            raise ValueError(f"Table S{n} differs from its full-precision sources")
+        print(f"Table S{n} passed: {len(table['rows'])} rows.")
+
+
 def check_suite():
     state = torch.load(ROOT / "prose_shield_v21_tcn_block_attn.pt", map_location="cpu", weights_only=True)
     for key in ("wild_seq_es", "uniform_deconf_seq", "stack_3comp"):
@@ -130,7 +142,7 @@ def check_suite():
                           "# Results\nThe youngest plot gained the most cover. "
                           "The difference persisted through autumn.\n", encoding="utf-8")
         args = [sample, "--discipline", "EcoEnv"]
-        for architecture, backbone in (("dual_scale", "TCN_BlockAttn"), ("v2", "ProseShieldHardenedNet")):
+        for architecture, backbone in (("v2_2", "TCN_BlockAttn"), ("dual_scale", "TCN_BlockAttn"), ("v2", "ProseShieldHardenedNet")):
             report = cli("prose_shield.cli_scan", [*args, "--artifact", ROOT / "prose_shield_production_artifact.pt",
                                                   "--architecture", architecture])
             if report["primary_backbone"] != backbone or not report["section_anomaly"] or not report["top_windows"]:
@@ -138,24 +150,35 @@ def check_suite():
             for key in ("proshield_prob", "dual_scale_wild_prob", "dual_scale_deconf_seq_prob", "dual_scale_stack_prob"):
                 if not 0 <= report[key] <= 1:
                     raise ValueError(f"Invalid {architecture} probability for {key}")
+            if not 0 <= report["adaptive_v22_prob"] <= 1:
+                raise ValueError("Invalid routed probability")
+            if any(type(report[k]) is not bool for k in ("adaptive_1pct_flag", "adaptive_5pct_flag")):
+                raise ValueError("Invalid specificity flags")
+            locations = report["change_point_localization"]
+            if set(locations) != {"cusum", "block", "hybrid"} or not all(0 < v < 1 for v in locations.values()):
+                raise ValueError("Incomplete localization")
             for window in report["top_windows"]:
                 if len(window["attribution"]) != 12 or not all(map(math.isfinite, window["attribution"])):
                     raise ValueError(f"Invalid {architecture} attributions")
         if not cli("human_cadence.cli_diagnose", [*args, "--calibration", ROOT / "domain_6_calibration.json"]):
             raise ValueError("Empty cadence report")
-    print("CPU manuscript scans passed for both backbones and the cadence linter.")
+    print("CPU manuscript scans passed for all three architectures and the cadence linter.")
 
 
 def check_panels_and_oof():
     import pandas as pd
     panels = ROOT / "data" / "panels_and_oof"
     expected_rows = {
+        "beemo_5way_quintuplets_metrics.parquet": 13930,
+        "boundary_localization_by_document.parquet": 2449,
         "paper_analysis_panel_27966.parquet": 27966,
         "topology_metrics_27966.parquet": 27966,
         "open_weight_counterfactual_4600.parquet": 4600,
         "length_matched_controls_1150.parquet": 1150,
         "unified_corpus_and_frontier_33932.parquet": 33932,
     }
+    if len(list(panels.glob("*.parquet"))) != 10:
+        raise ValueError("Expected ten Parquet panels")
     for fname, n_exp in expected_rows.items():
         df = pd.read_parquet(panels / fname)
         if len(df) != n_exp:
@@ -176,6 +199,7 @@ def check_panels_and_oof():
 if __name__ == "__main__":
     check_discrimination()
     check_regressions()
+    check_external_tables()
     check_panels_and_oof()
     check_suite()
     print("ALL_REPLICATION_CHECKS_PASS")
