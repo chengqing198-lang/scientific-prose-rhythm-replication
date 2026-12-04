@@ -1,0 +1,612 @@
+corpus,group,analysis,detector,metric,value,n,n_below_calibrated_length,pairing
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.027586206896551724,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.01077890291252101,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.06877862705605621,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,4.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.08275862068965517,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.04797375047080192,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.1390807103043648,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,12.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.02580906456528246,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.02580906456528246,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.02580906456528246,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.02580906456528246,145,0,cohort
+Liang,CS224N_real_145,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,145,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.014285714285714285,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.002526246457890305,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.07658187131208327,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,1.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.02857142857142857,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.007870611945441225,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.09832256118423902,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,2.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.05202306241026692,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.05202306241026692,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.014285714285714285,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.002526246457890305,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.07658187131208327,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,1.0,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.014285714285714285,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.002526246457890305,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.07658187131208327,70,0,cohort
+Liang,CollegeEssay_real_70,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,1.0,70,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.03409090909090909,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.011660997199585452,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.09549604219270046,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,3.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,fpr,0.034482758620689655,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,wilson_low,0.011795820527505975,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,wilson_high,0.09654082386874399,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,n_flagged,3.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.056818181818181816,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.024511027973809184,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.12619932657007252,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,5.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,fpr,0.05747126436781609,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,wilson_low,0.024795637793153517,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,wilson_high,0.1275737649045162,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,n_flagged,5.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.0418270666648922,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,fpr,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_low,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_high,0.04228750694412035,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,n_flagged,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.0418270666648922,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,fpr,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_low,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_high,0.04228750694412035,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,n_flagged,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.0418270666648922,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,fpr,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_high,0.04228750694412035,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.0418270666648922,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,88,1,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,fpr,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_high,0.04228750694412035,87,0,cohort
+Liang,HewlettStudentEssay_real_88,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,87,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.07692307692307693,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.037759501322953214,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.1503592712322531,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,7.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,fpr,0.07865168539325842,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,wilson_low,0.038619822165174025,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,wilson_high,0.15355142382043202,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_3Comp,n_flagged,7.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.15384615384615385,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.09391213405915473,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.2418214071223777,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,14.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,fpr,0.15730337078651685,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,wilson_low,0.09607809666620552,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,wilson_high,0.24688785006875402,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_3Comp,n_flagged,14.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.040504003928880206,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,fpr,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_low,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_high,0.04137654523625251,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v21_WildTCN,n_flagged,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.040504003928880206,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,fpr,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_low,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,wilson_high,0.04137654523625251,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v21_WildTCN,n_flagged,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.040504003928880206,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,fpr,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_high,0.04137654523625251,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_1pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.040504003928880206,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,91,2,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,fpr,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,wilson_high,0.04137654523625251,89,0,cohort
+Liang,TOEFL_real_91,FPR_nominal_5pct/in_calibration_range,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,89,0,cohort
+Liang,TOEFL_real_91,published_external_benchmark,Liang_commercial_detectors,reported_mean_fpr,0.613,91,0,published comparison; operating point varies by detector
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.009,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.0047420606674770625,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.01701581616533807,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,9.0,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.016,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.009872242002277388,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.02583206021173997,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,16.0,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.004,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,4.0,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.012,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.006877647806403521,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.020857268475498278,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,12.0,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.002,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0005486435881207272,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.007262807863492176,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,2.0,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.004,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_biology_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,4.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.006,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.0027526691418763736,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.013028168241852087,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,6.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.014,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.00835757513042392,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.02336203411753566,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,14.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.003,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0010207838811386186,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.008783014053503173,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,3.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.011,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.006153174098086639,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.019589395700786272,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,11.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.0038267584855551234,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,0.0,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.004,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_cs_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,4.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.006,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.0027526691418763736,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.013028168241852087,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,6.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.015,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.009110978804081673,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.024600976926906798,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,15.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.002,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.0005486435881207272,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.007262807863492176,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,2.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.004,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,4.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.005,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0021375355273244613,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.011650955373375111,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,5.0,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.007,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.0033948684009907646,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.014378315465766588,1000,0,cohort
+STEM,human_econ_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,7.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,fpr,0.008,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_low,0.004059195818806102,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,wilson_high,0.01570633453098014,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_3Comp,n_flagged,8.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,fpr,0.011,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_low,0.006153174098086639,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,wilson_high,0.019589395700786272,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_3Comp,n_flagged,11.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,fpr,0.001,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_low,0.00017654637062607809,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,wilson_high,0.0056425585979579355,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v21_WildTCN,n_flagged,1.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,fpr,0.001,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_low,0.00017654637062607809,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,wilson_high,0.0056425585979579355,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v21_WildTCN,n_flagged,1.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.004,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_1pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,4.0,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,fpr,0.004,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_low,0.00155658814040843,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,wilson_high,0.010239556277262252,1000,0,cohort
+STEM,human_phys_arxiv,FPR_nominal_5pct/all,ProseShield_v22_Adaptive_DeLex,n_flagged,4.0,1000,0,cohort
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,roc_auc,0.6451129607609988,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,pr_auc,0.671902937420179,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.33793103448275863,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.3448275862068966,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,roc_auc,0.9122473246135552,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,pr_auc,0.9275550796843524,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.5103448275862069,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.6827586206896552,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,roc_auc,0.9268014268727705,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,pr_auc,0.9362823660515225,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.5103448275862069,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.7310344827586207,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,roc_auc,0.8048038049940546,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,pr_auc,0.8125729978840643,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.15862068965517243,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.3586206896551724,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.8842330558858501,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.8979587585482782,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.4,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3PromptEng_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.5517241379310345,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,roc_auc,0.5332936979785969,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,pr_auc,0.5689655172413793,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.13793103448275862,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.13793103448275862,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,roc_auc,0.9226634958382878,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,pr_auc,0.9234091643266868,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.4,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.5724137931034483,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,roc_auc,0.923614744351962,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,pr_auc,0.9320585168929856,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.4482758620689655,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.7379310344827587,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,roc_auc,0.6981212841854934,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,pr_auc,0.7005548861779105,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.10344827586206896,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.1724137931034483,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,145.0,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.8870868014268727,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.882574170873917,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.2827586206896552,290,0,all observed cohorts; no shared individual key
+Liang,CS224N_gpt3_145_vs_CS224N_real_145,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.4413793103448276,290,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,roc_auc,0.8184331797235023,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,pr_auc,0.7599557237293402,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.3870967741935484,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.6774193548387096,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,roc_auc,0.9096774193548387,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,pr_auc,0.8843711646209726,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.6129032258064516,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.7419354838709677,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,roc_auc,0.857142857142857,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,pr_auc,0.7571260683992201,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.0967741935483871,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.5483870967741935,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,roc_auc,0.2023041474654378,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,pr_auc,0.20461152884959558,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.8663594470046082,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.7124658623105681,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3PromptEng_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.4838709677419355,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,roc_auc,0.5714285714285714,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,pr_auc,0.4241444997034265,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.03225806451612903,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.22580645161290322,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,roc_auc,0.9341013824884793,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,pr_auc,0.88545217144512,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.5161290322580645,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.6451612903225806,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,roc_auc,0.7953917050691244,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,pr_auc,0.5982621251254349,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.3225806451612903,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,roc_auc,0.02903225806451611,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,pr_auc,0.17856178364685876,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,70.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,31.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.8548387096774194,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.6851798713151753,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.0,101,0,all observed cohorts; no shared individual key
+Liang,CollegeEssay_gpt3_31_vs_CollegeEssay_real_70,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.41935483870967744,101,0,all observed cohorts; no shared individual key
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,n_human,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,n_positive,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,roc_auc,0.5118801652892562,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,pr_auc,0.5227272727272727,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.045454545454545456,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.045454545454545456,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,n_human,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,n_positive,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,roc_auc,0.8109504132231405,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,pr_auc,0.8251961835593169,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.19318181818181818,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.4318181818181818,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,n_human,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,n_positive,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,roc_auc,0.6739411157024793,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,pr_auc,0.7395597112253973,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.14772727272727273,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.26136363636363635,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,n_human,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,n_positive,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,roc_auc,0.45441632231404955,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,pr_auc,0.5159270670619237,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.022727272727272728,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.07954545454545454,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,88.0,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.5490702479338844,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.5837430277740471,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.056818181818181816,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88_vs_HewlettStudentEssay_real_88,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.125,176,0,staged human/rewrite cohorts
+Liang,HewlettStudentEssay_GPTsimplify_88,verified_within_pair,Buzzwords35_Lexical,concordance_half_ties,0.5170454545454546,88,0,normalized human text uniquely contained in editing prompt
+Liang,HewlettStudentEssay_GPTsimplify_88,verified_within_pair,Scalar20_DeLex,concordance_half_ties,0.8522727272727273,88,0,normalized human text uniquely contained in editing prompt
+Liang,HewlettStudentEssay_GPTsimplify_88,verified_within_pair,ProseShield_v21_3Comp,concordance_half_ties,0.6704545454545454,88,0,normalized human text uniquely contained in editing prompt
+Liang,HewlettStudentEssay_GPTsimplify_88,verified_within_pair,ProseShield_v21_WildTCN,concordance_half_ties,0.45454545454545453,88,0,normalized human text uniquely contained in editing prompt
+Liang,HewlettStudentEssay_GPTsimplify_88,verified_within_pair,ProseShield_v22_Adaptive_DeLex,concordance_half_ties,0.5454545454545454,88,0,normalized human text uniquely contained in editing prompt
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,n_human,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,n_positive,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,roc_auc,0.6373626373626373,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,pr_auc,0.6373626373626373,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.27472527472527475,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.27472527472527475,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,n_human,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,n_positive,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,roc_auc,0.7378335949764521,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,pr_auc,0.7336601807519183,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.04395604395604396,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.17582417582417584,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,n_human,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,n_positive,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,roc_auc,0.6667069194541723,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,pr_auc,0.6997164748879172,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.054945054945054944,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.1978021978021978,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,n_human,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,n_positive,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,roc_auc,0.7489433643279797,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,pr_auc,0.7951641965515737,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.16483516483516483,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.45054945054945056,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,91.0,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.7084893128849172,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.7374895029538229,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.0989010989010989,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91_vs_TOEFL_real_91,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.3076923076923077,182,0,staged human/rewrite cohorts
+Liang,TOEFL_gpt4polished_91,verified_within_pair,Buzzwords35_Lexical,concordance_half_ties,0.6436781609195402,87,0,normalized human text uniquely contained in editing prompt
+Liang,TOEFL_gpt4polished_91,verified_within_pair,Scalar20_DeLex,concordance_half_ties,0.8505747126436781,87,0,normalized human text uniquely contained in editing prompt
+Liang,TOEFL_gpt4polished_91,verified_within_pair,ProseShield_v21_3Comp,concordance_half_ties,0.7471264367816092,87,0,normalized human text uniquely contained in editing prompt
+Liang,TOEFL_gpt4polished_91,verified_within_pair,ProseShield_v21_WildTCN,concordance_half_ties,0.8045977011494253,87,0,normalized human text uniquely contained in editing prompt
+Liang,TOEFL_gpt4polished_91,verified_within_pair,ProseShield_v22_Adaptive_DeLex,concordance_half_ties,0.7931034482758621,87,0,normalized human text uniquely contained in editing prompt
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.8605729999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.8759132716928912,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.459,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.672,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.8149759999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.8233729268452595,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.163,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.398,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.9105830000000001,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.8940250288686695,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.242,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.628,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.653057,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.707852025731039,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.116,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.263,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.9357490000000002,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9241166400925119,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.407,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.658,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.8120539999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.8345364234450934,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.393,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.616,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.7982649999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.8079695905689724,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.157,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.375,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.927122,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.9209380168069965,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.336,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.69,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.5923729999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.6550060749358724,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.111,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.215,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.9306460000000001,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9259193282645126,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.297,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,gpt4omini_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.636,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.7695219999999999,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.8118535320956458,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.602,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.631,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.9184180000000001,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.9276298925033191,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.462,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.691,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.91598,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.9037311009667908,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.344,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.675,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.23543200000000003,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.4099281103134855,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.028,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.076,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.964955,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9484514975665792,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.487,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,llama3_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.761,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.61399,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.6787641621003826,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.254,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.383,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.871777,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.8852777959323812,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.298,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.567,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.9139,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.8995607662727779,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.268,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.636,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.323002,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.4612129918589364,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.045,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.092,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.96382,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9462697360051653,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.435,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,mixtral_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.754,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.8354605,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.8650179377492888,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.668,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.738,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.962448,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.9679674220884299,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.679,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.846,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.9563970000000002,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.9376185980396555,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.467,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.816,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.333798,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.4835440818420523,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.053,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.117,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.9838830000000001,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9710896552933634,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.722,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_biology_vs_human_biology_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.914,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,roc_auc,0.85763,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,pr_auc,0.8824558114632257,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_1pct_fpr,0.691,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Buzzwords35_Lexical,tpr_at_5pct_fpr,0.773,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,roc_auc,0.9472670000000001,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,pr_auc,0.9526994885770269,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,tpr_at_1pct_fpr,0.537,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,Scalar20_DeLex,tpr_at_5pct_fpr,0.791,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,roc_auc,0.949422,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,pr_auc,0.9439898512173417,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_1pct_fpr,0.532,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_3Comp,tpr_at_5pct_fpr,0.8,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,roc_auc,0.36161350000000003,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,pr_auc,0.500813421145194,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_1pct_fpr,0.07,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v21_WildTCN,tpr_at_5pct_fpr,0.127,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_human,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,n_positive,1000.0,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,roc_auc,0.977161,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,pr_auc,0.9738292154388867,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_1pct_fpr,0.529,2000,0,"independent first 1,000 eligible records per cohort"
+STEM,moonshot_cs_vs_human_cs_arxiv,discrimination,ProseShield_v22_Adaptive_DeLex,tpr_at_5pct_fpr,0.861,2000,0,"independent first 1,000 eligible records per cohort"
