@@ -1,0 +1,25 @@
+corpus,transition,n_pairs,metric,before_mean,after_mean,paired_delta,paired_perm_p
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,sent_len_iqr,9.90625,9.2375,-0.66875,0.2273863068465767
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,short_le16_share,0.2843749306249306,0.2554211760461761,-0.028953754578754577,0.10394802598700649
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,d_maha,5.394784324427098,5.164275773038186,-0.23050855138891188,0.42278860569715143
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,wild_prob,0.05708511779084802,0.056592730013653635,-0.0004923877771943807,0.8920539730134932
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,stack_prob,0.26739299094213803,0.33616103885781745,0.06876804791567938,0.005497251374312844
+IteraTeR_Human_Doc_Revisions,human_v1_to_human_v2,40,buzz_per_1k,0.735624091806053,0.8649103452686443,0.1292862534625913,0.6336831584207896
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,sent_len_iqr,9.4925,9.905833333333334,0.41333333333333333,0.15892053973013492
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,short_le16_share,0.33116874946041613,0.3270386206110476,-0.004130128849368494,0.6671664167916042
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,d_maha,6.458757953948776,6.14533645662263,-0.31342149732614694,0.025487256371814093
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,wild_prob,0.05382726543272535,0.05361624718333284,-0.00021101824939250946,0.8585707146426786
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,stack_prob,0.3796292797227801,0.3632927090173287,-0.01633657070545144,0.2383808095952024
+ParaRev_OpenReview_Changed_Paragraphs,openreview_v1_to_v2,300,buzz_per_1k,0.47081247574529433,0.5380091441932954,0.06719666844800103,0.20539730134932535
+CASIMIR_OpenReview_FullSection_Stream,openreview_v1_to_v2,1,sent_len_iqr,18.0,16.5,-1.5,1.0
+CASIMIR_OpenReview_FullSection_Stream,openreview_v1_to_v2,1,short_le16_share,0.29473684210526313,0.3020833333333333,0.007346491228070184,1.0
+CASIMIR_OpenReview_FullSection_Stream,openreview_v1_to_v2,1,d_maha,3.1386554643872357,3.494710451266249,0.35605498687901305,1.0
+CASIMIR_OpenReview_FullSection_Stream,openreview_v1_to_v2,1,wild_prob,0.6122565865516663,0.5960264205932617,-0.01623016595840454,1.0
+CASIMIR_OpenReview_FullSection_Stream,openreview_v1_to_v2,1,stack_prob,0.046328479578531305,0.04176543344167662,-0.0045630461368546885,1.0
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,buzz_per_1k (pure_human_mean=0.2476),0.7862088481548647,0.7618147638588159,-0.024394084296048838,0.7966016991504248
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,short_le16_share (pure_human_mean=0.6213),0.5229409853974866,0.5970714764130027,0.07413049101551622,0.0004997501249375312
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,sent_len_iqr (pure_human_mean=8.3014),7.4471428571428575,7.583571428571428,0.13642857142857143,0.4427786106946527
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,d_maha (pure_human_mean=8.1127),7.275825703242749,7.559848571858634,0.2840228686158862,0.0024987506246876563
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,wild_prob (pure_human_mean=0.0563),0.07686927236616611,0.06613925496382372,-0.010730017402342388,0.0004997501249375312
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,stack_prob (pure_human_mean=0.3632),0.2809745970989292,0.2863076401495778,0.005333043050648658,0.6601699150424788
+Beemo_Expert_PostEdit_of_LLM,raw_llm_to_human_expert_edit,350,v2_prob (pure_human_mean=0.9995),0.9999624037742615,0.9999624179090773,1.4134815761021206e-08,1.0
