@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .dual_scale import ARTIFACT_NAME, scalar_logits, sequence_inputs, stack_probability, thresholds
+from .dual_scale import ARTIFACT_NAME, scalar_logits, sequence_inputs, stack_logit, thresholds
+from . import length_router
 from .network import ProseShieldHardenedNet
 from .documents import read_document, narrative_sentences
 from .rhythm_features import extract, CHANNELS, SCALAR_FEATURES
@@ -35,8 +36,8 @@ def _dual_scores(f, wild_inputs, bundle, wild, uniform, matched):
     seq_logit = uniform(*inputs)
     stack = bundle["stack_3comp"]
     scalar = scalar_logits(stack["scalar_forest"], [[f.metrics[k] for k in SCALAR_FEATURES]])
-    combined = stack_probability(stack, seq_logit, matched(grid, grid_mask), scalar)
-    return wild(*wild_inputs).sigmoid().item(), seq_logit.sigmoid().item(), combined.item()
+    combined = stack_logit(stack, seq_logit, matched(grid, grid_mask), scalar)
+    return wild(*wild_inputs), seq_logit, combined
 
 
 def initialize_checkpoint(path, calibration_docs):
@@ -70,7 +71,8 @@ def initialize_checkpoint(path, calibration_docs):
             x, mask = torch.from_numpy(f.seq[None]), torch.from_numpy(f.mask[None])
             legacy_scores.append(models["v2"](x, mask).sigmoid().item())
             inputs = sequence_inputs(x, mask, bundle["wild_seq_es"])
-            dual_scores.append(_dual_scores(f, inputs, bundle, wild, uniform, models["v2"]))
+            logits = _dual_scores(f, inputs, bundle, wild, uniform, models["v2"])
+            dual_scores.append(tuple(value.sigmoid().item() for value in logits))
     calibration = dict(status="local_fixture", **thresholds(legacy_scores), domains={d: load_profile(d) for d in
                        ("EcoEnv", "BioMed", "PhysEng", "CompAI", "EarthHydro", "EconSoc")})
     for key, scores in zip(("wild_seq_es", "uniform_deconf_seq", "stack_3comp"), zip(*dual_scores)):
@@ -99,12 +101,15 @@ def _attributions(net, inputs, doc):
                 top_windows=sorted(windows,key=lambda r:-r["magnitude"])[:5])
 
 
-def scan(path, discipline, artifact, architecture="auto"):
-    if architecture not in ("auto", "dual_scale", "v2"):
+def scan(path, discipline, artifact, architecture="dual_scale"):
+    if architecture not in ("auto", "dual_scale", "v2", "v2_2"):
         raise ValueError(f"Unknown architecture {architecture}")
     artifact = Path(artifact)
     dual_path = artifact.with_name(ARTIFACT_NAME)
-    if architecture == "dual_scale" and not dual_path.is_file():
+    router_path = artifact.with_name("prose_shield_v22_router.json")
+    if architecture == "v2_2" and not router_path.is_file():
+        raise FileNotFoundError(f"Length-routing parameters required: {router_path}")
+    if (architecture in ("dual_scale", "v2_2") or router_path.is_file()) and not dual_path.is_file():
         raise FileNotFoundError(f"Dual-scale checkpoint required: {dual_path}")
     calibration = json.loads(artifact.with_name("domain_6_calibration.json").read_text(encoding="utf8"))
     if discipline not in calibration["domains"]:
@@ -131,7 +136,8 @@ def scan(path, discipline, artifact, architecture="auto"):
         uniform = _sequence_model(uniform_component)
         matched = _restore(ProseShieldHardenedNet(True), stack["matched_state_dict"])
         wild_inputs = sequence_inputs(x, mask, wild_component)
-        wild_prob, uniform_prob, stack_prob = _dual_scores(f, wild_inputs, bundle, wild, uniform, matched)
+        wild_logit, uniform_logit, full_logit = _dual_scores(f, wild_inputs, bundle, wild, uniform, matched)
+        wild_prob, uniform_prob, stack_prob = (v.sigmoid().item() for v in (wild_logit, uniform_logit, full_logit))
         report.update(dual_scale_wild_prob=wild_prob, dual_scale_deconf_seq_prob=uniform_prob,
                       dual_scale_stack_prob=stack_prob,
                       inter_block_continuity=block_continuity_diagnostics(wild, *wild_inputs))
@@ -140,6 +146,24 @@ def scan(path, discipline, artifact, architecture="auto"):
             report[f"dual_scale_non_anglo_verdict_{rate}_fpr"] = wild_prob > wild_component[cutoff]
             report[f"dual_scale_deconf_seq_verdict_{rate}_fpr"] = uniform_prob > uniform_component[cutoff]
             report[f"dual_scale_stack_verdict_{rate}_fpr"] = stack_prob > stack[cutoff]
+        if router_path.is_file():
+            parameters = length_router.load_parameters(router_path)
+            n = int(mask.sum().item())
+            adaptive = stack_prob
+            if n < parameters["gate"]["stack_from"]:
+                features = length_router.prefix_scalar_features(f.seq, n)
+                short_scalar = scalar_logits(stack["scalar_forest"], [features]).item()
+                adaptive = length_router.route_probability(n, wild_logit.item(), short_scalar,
+                                                          full_logit.item(), stack_prob, parameters)
+            locations = dict.fromkeys(("cusum", "block", "hybrid"))
+            if n >= 4:
+                with torch.no_grad():
+                    states = wild.sentence_states(*wild_inputs[:2])[0, :, :n].T.tolist()
+                locations = length_router.localize(states, report["inter_block_continuity"]["delta_l1_15"])
+            report.update(adaptive_v22_prob=adaptive,
+                          adaptive_1pct_flag=adaptive > length_router.cutoff(max(4, n), parameters, 1),
+                          adaptive_5pct_flag=adaptive > length_router.cutoff(max(4, n), parameters, 5),
+                          change_point_localization=locations)
         if architecture != "v2":
             net, inputs = wild, wild_inputs
     report["primary_backbone"] = type(net).__name__

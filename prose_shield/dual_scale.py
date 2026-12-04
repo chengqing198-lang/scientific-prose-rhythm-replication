@@ -37,8 +37,12 @@ def scalar_logits(forest, features):
     return torch.from_numpy(columns["value"][trees, nodes].sum(1) + forest["baseline"])
 
 
-def stack_probability(stack, sequence, matched, scalar):
+def stack_logit(stack, sequence, matched, scalar):
     logits = torch.stack((sequence.double(), matched.double(), scalar.double()), dim=1)
     z = (logits - stack["mean"]) / stack["scale"]
     beta = stack["coefficients"]
-    return (z @ beta[1:] + beta[0]).sigmoid()
+    return z @ beta[1:] + beta[0]
+
+
+def stack_probability(stack, sequence, matched, scalar):
+    return stack_logit(stack, sequence, matched, scalar).sigmoid()
