@@ -1,0 +1,26 @@
+Cohort,Score,Measure,N,Flagged,Estimate [95% CI]
+CS224N,Length-routed,FPR at 1% (%),145,0,"0.0 [0.0, 2.6]"
+CS224N,Length-routed,FPR at 5% (%),145,0,"0.0 [0.0, 2.6]"
+CollegeEssay,Length-routed,FPR at 1% (%),70,1,"1.4 [0.3, 7.7]"
+CollegeEssay,Length-routed,FPR at 5% (%),70,1,"1.4 [0.3, 7.7]"
+HewlettStudentEssay,Length-routed,FPR at 1% (%),88,0,"0.0 [0.0, 4.2]"
+HewlettStudentEssay,Length-routed,FPR at 5% (%),88,0,"0.0 [0.0, 4.2]"
+TOEFL,Uniform stack,FPR at 1% (%),91,7,"7.7 [3.8, 15.0]"
+TOEFL,Uniform stack,FPR at 5% (%),91,14,"15.4 [9.4, 24.2]"
+TOEFL,Length-routed,FPR at 1% (%),91,0,"0.0 [0.0, 4.1]"
+TOEFL,Length-routed,FPR at 5% (%),91,0,"0.0 [0.0, 4.1]"
+TOEFL,Commercial mean,Reported FPR (%),91,—,61.3
+biology,Length-routed,FPR at 1% (%),"1,000",2,"0.2 [0.1, 0.7]"
+biology,Length-routed,FPR at 5% (%),"1,000",4,"0.4 [0.2, 1.0]"
+cs,Length-routed,FPR at 1% (%),"1,000",0,"0.0 [0.0, 0.4]"
+cs,Length-routed,FPR at 5% (%),"1,000",4,"0.4 [0.2, 1.0]"
+econ,Length-routed,FPR at 1% (%),"1,000",5,"0.5 [0.2, 1.2]"
+econ,Length-routed,FPR at 5% (%),"1,000",7,"0.7 [0.3, 1.4]"
+phys,Length-routed,FPR at 1% (%),"1,000",4,"0.4 [0.2, 1.0]"
+phys,Length-routed,FPR at 5% (%),"1,000",4,"0.4 [0.2, 1.0]"
+"GPT-4o-mini, biology",Length-routed,Polishing AUC,"2,000",—,0.9357
+"GPT-4o-mini, cs",Length-routed,Polishing AUC,"2,000",—,0.9306
+"Llama-3, biology",Length-routed,Polishing AUC,"2,000",—,0.9650
+"Mixtral, biology",Length-routed,Polishing AUC,"2,000",—,0.9638
+"Moonshot, biology",Length-routed,Polishing AUC,"2,000",—,0.9839
+"Moonshot, cs",Length-routed,Polishing AUC,"2,000",—,0.9772

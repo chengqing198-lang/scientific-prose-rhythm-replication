@@ -1,0 +1,49 @@
+Revision cohort,Outcome,Pairs,Change,95% CI,Paired p
+CASIMIR,Short sentences (pp),7,+0.07,"[+0.00, +0.20]",1.0000
+CASIMIR,Medium sentences (pp),7,+0.95,"[+0.00, +2.86]",1.0000
+CASIMIR,IQR (words),7,-0.11,"[-0.25, +0.00]",0.5000
+CASIMIR,"Markers per 1,000",7,+0.00,"[+0.00, +0.00]",1.0000
+CASIMIR,Mahalanobis distance,7,+0.01,"[-0.00, +0.03]",1.0000
+CASIMIR,Routed probability,7,-0.0022,"[-0.0067, +0.0000]",0.5000
+IteraTeR doc,Short sentences (pp),40,-2.90,"[-6.45, +0.29]",0.1133
+IteraTeR doc,Medium sentences (pp),40,+3.00,"[-1.20, +7.43]",0.1967
+IteraTeR doc,IQR (words),40,-0.67,"[-1.71, +0.34]",0.2253
+IteraTeR doc,"Markers per 1,000",40,+0.13,"[-0.33, +0.61]",0.6263
+IteraTeR doc,Mahalanobis distance,40,-0.23,"[-0.77, +0.27]",0.4206
+IteraTeR doc,Routed probability,40,+0.0148,"[-0.0176, +0.0481]",0.4253
+IteraTeR sent,Short sentences (pp),51,-0.68,"[-3.98, +2.30]",0.6992
+IteraTeR sent,Medium sentences (pp),51,-0.94,"[-4.98, +3.13]",0.6609
+IteraTeR sent,IQR (words),51,+0.42,"[-0.85, +2.04]",0.6760
+IteraTeR sent,"Markers per 1,000",51,+0.11,"[-0.15, +0.37]",0.4009
+IteraTeR sent,Mahalanobis distance,51,-1.16,"[-1.99, -0.44]",0.0043
+IteraTeR sent,Routed probability,51,-0.0265,"[-0.0567, +0.0025]",0.1009
+ParaRev,Short sentences (pp),397,-0.36,"[-1.91, +1.13]",0.6534
+ParaRev,Medium sentences (pp),397,+0.71,"[-0.99, +2.51]",0.4446
+ParaRev,IQR (words),397,+0.40,"[-0.09, +0.93]",0.1272
+ParaRev,"Markers per 1,000",397,+0.09,"[+0.00, +0.18]",0.0698
+ParaRev,Mahalanobis distance,397,-0.31,"[-0.53, -0.09]",0.0092
+ParaRev,Routed probability,397,+0.0006,"[-0.0092, +0.0105]",0.9062
+"Beemo P1, Expert",Short sentences (pp),940,+5.50,"[+4.28, +6.72]",1.0e-04
+"Beemo P1, GPT-4o",Short sentences (pp),940,+12.32,"[+11.16, +13.55]",1.0e-04
+"Beemo P1, Llama-3.1-70B",Short sentences (pp),940,+1.91,"[+0.69, +3.21]",0.0075
+"Beemo P1, Expert",Medium sentences (pp),940,-3.79,"[-4.90, -2.65]",1.0e-04
+"Beemo P1, GPT-4o",Medium sentences (pp),940,-9.13,"[-10.24, -7.99]",1.0e-04
+"Beemo P1, Llama-3.1-70B",Medium sentences (pp),940,-0.96,"[-2.21, +0.24]",0.1349
+"Beemo P1, Expert",IQR (words),940,-0.02,"[-0.22, +0.19]",0.8517
+"Beemo P1, GPT-4o",IQR (words),940,-1.35,"[-1.58, -1.13]",1.0e-04
+"Beemo P1, Llama-3.1-70B",IQR (words),940,-0.53,"[-0.80, -0.25]",2.0e-04
+"Beemo P1, Expert","Markers per 1,000",940,-0.20,"[-0.39, -0.03]",0.0131
+"Beemo P1, GPT-4o","Markers per 1,000",940,+0.24,"[+0.06, +0.43]",0.0085
+"Beemo P1, Llama-3.1-70B","Markers per 1,000",940,+0.65,"[+0.42, +0.90]",1.0e-04
+"Beemo P1, Expert",Mahalanobis distance,940,+0.28,"[+0.15, +0.42]",1.0e-04
+"Beemo P1, GPT-4o",Mahalanobis distance,940,+1.47,"[+1.33, +1.62]",1.0e-04
+"Beemo P1, Llama-3.1-70B",Mahalanobis distance,940,+0.61,"[+0.46, +0.78]",1.0e-04
+"Beemo P1, Expert",Routed probability,940,-0.0239,"[-0.0321, -0.0154]",1.0e-04
+"Beemo P1, GPT-4o",Routed probability,940,-0.0407,"[-0.0491, -0.0326]",1.0e-04
+"Beemo P1, Llama-3.1-70B",Routed probability,940,-0.0642,"[-0.0740, -0.0553]",1.0e-04
+"Beemo P2, Expert",Routed probability,961,-0.0262,"[-0.0349, -0.0184]",1.0e-04
+"Beemo P2, GPT-4o",Routed probability,961,-0.0423,"[-0.0507, -0.0339]",1.0e-04
+"Beemo P2, Llama-3.1-70B",Routed probability,961,-0.0819,"[-0.0916, -0.0728]",1.0e-04
+"Beemo P3, Expert",Routed probability,885,-0.0231,"[-0.0315, -0.0147]",1.0e-04
+"Beemo P3, GPT-4o",Routed probability,885,-0.0460,"[-0.0549, -0.0376]",1.0e-04
+"Beemo P3, Llama-3.1-70B",Routed probability,885,-0.0677,"[-0.0777, -0.0581]",1.0e-04
