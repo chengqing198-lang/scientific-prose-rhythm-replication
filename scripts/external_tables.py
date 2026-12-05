@@ -1,11 +1,11 @@
 """Reconstruct printed external validation tables from the released CSVs."""
 import pandas as pd
 
-SOURCES = ('macro_selection_and_lexical_clock.csv', 'intellabs_full_5family_reviews.csv', 'adversarial_and_boundary_localization.csv', 'esl_fairness_and_4disc_stem_polish.csv', 'human_revisions_and_5way_beemo.csv', 'nyquist_upsampling_ablation.csv')
+SOURCES = ('macro_selection_and_lexical_clock.csv', 'intellabs_full_5family_reviews.csv', 'adversarial_and_boundary_localization.csv', 'esl_fairness_and_4disc_stem_polish.csv', 'human_revisions_and_5way_beemo.csv', 'nyquist_upsampling_ablation.csv', 'pretraining_collapse_panel.csv', 'pretraining_confounder_contrasts.csv')
 
 
 def external_tables(paths):
-    macro, reviews, boundaries, fairness, revisions, grid = [pd.read_csv(p) for p in paths]
+    macro, reviews, boundaries, fairness, revisions, grid, p1, p2 = [pd.read_csv(p) for p in paths]
     adaptive = "ProseShield_v22_Adaptive_DeLex"
     stack = "ProseShield_v21_3Comp"
     scalar = "Scalar20_DeLex"
@@ -136,4 +136,92 @@ def external_tables(paths):
     emit("Table S20. Paired changes after human revision and model post-editing.",
          ["Revision cohort", "Outcome", "Pairs", "Change", "95% CI", "Paired p"], rows, [34,39,16,20,30,20.2],
          "Human revision contrasts use the earlier text as the reference. All three Beemo contrasts use the same original model drafts. Short sentences contain at most 16 words. Medium sentences contain 20–32 words. Changes in sentence shares use percentage points.", 2)
+    s21_specs = [
+        ("H1_Cosmopedia_Academic_vs_STEM_Human", "Cosmopedia acad. vs. STEM", [
+            ("sent_len_iqr", "IQR (words)", 1.0, 2),
+            ("local_alternation", "Local alternation", 1.0, 4),
+            ("v22_prob", "Routed probability", 1.0, 4),
+            ("z_1D", "1D score (SD)", 1.0, 2),
+            ("w12_sink_in", "Opening DAG sink", 1.0, 4),
+            ("para_terminal_disconnected", "Disconnected end (%)", 100.0, 1),
+        ]),
+        ("H2_Cosmopedia_All3_vs_Human_STEM_and_Web", "Cosmopedia all vs. STEM/web", [
+            ("sent_len_iqr", "IQR (words)", 1.0, 2),
+            ("local_alternation", "Local alternation", 1.0, 4),
+            ("monotone_run3_rate", "Monotone 3-runs (%)", 100.0, 2),
+            ("z_1D", "1D score (SD)", 1.0, 2),
+            ("w12_sink_in", "Opening DAG sink", 1.0, 4),
+            ("para_terminal_disconnected", "Disconnected end (%)", 100.0, 1),
+        ]),
+        ("H3_Cosmopedia_WebSamplesV2_vs_FineWebEdu_Pre2023", "Cosmopedia WebV2 vs. FineWeb ≤2022", [
+            ("sent_len_iqr", "IQR (words)", 1.0, 2),
+            ("monotone_run3_rate", "Monotone 3-runs (%)", 100.0, 2),
+            ("v22_prob", "Routed probability", 1.0, 4),
+            ("para_terminal_disconnected", "Disconnected end (%)", 100.0, 1),
+        ]),
+        ("H4_MetaRater_Web_Score5_vs_Score1to3_InternalJudgeBias", "Meta-rater web (5 vs. 1–3)", [
+            ("sent_len_iqr", "IQR (words)", 1.0, 2),
+            ("local_alternation", "Local alternation", 1.0, 4),
+            ("mid_bloat_20_32_share", "Medium 20–32w (%)", 100.0, 1),
+            ("monotone_run3_rate", "Monotone 3-runs (%)", 100.0, 2),
+            ("buzz_per_1k", "Markers per 1,000", 1.0, 3),
+        ]),
+        ("H5_MetaRater_ArXiv_Score5_vs_Score4_InternalJudgeBias", "Meta-rater arXiv (5 vs. 4)", [
+            ("w12_sink_in", "Opening DAG sink", 1.0, 4),
+            ("buzz_per_1k", "Markers per 1,000", 1.0, 3),
+        ]),
+        ("H6_FineWebEdu_2025_vs_Pre2023_TierControlled", "FineWeb-Edu (2025 vs. ≤2022)", [
+            ("sent_len_iqr", "IQR (words)", 1.0, 2),
+            ("local_alternation", "Local alternation", 1.0, 4),
+            ("z_1D", "1D score (SD)", 1.0, 2),
+            ("buzz_per_1k", "Markers per 1,000", 1.0, 3),
+        ]),
+        ("H7_FineWebEdu_Score5_vs_Score3_Pre2023_HumanQualityCheck", "FineWeb-Edu ≤2022 (5 vs. 3)", [
+            ("w12_sink_in", "Opening DAG sink", 1.0, 4),
+            ("para_terminal_disconnected", "Disconnected end (%)", 100.0, 1),
+        ]),
+    ]
+    def pv21(val):
+        if val == 0.0 or val < 1e-300:
+            return "<1e-300"
+        return f"{val:.1e}" if val < 0.001 else f"{val:.4f}"
+
+    p2_idx = p2.set_index(["contrast", "outcome"])
+    rows = []
+    for c_key, c_lbl, m_list in s21_specs:
+        for m_key, m_lbl, scale, dig in m_list:
+            r = p2_idx.loc[(c_key, m_key)]
+            rows.append([
+                c_lbl,
+                m_lbl,
+                f"{int(r.n_treat):,} / {int(r.n_control):,}",
+                f"{scale * r.mean_treat:.{dig}f}",
+                f"{scale * r.mean_control:.{dig}f}",
+                f"{scale * r.raw_diff:+.{dig}f}",
+                f"{scale * r.ols_fk_len_beta:+.{dig}f} ({scale * r.ols_fk_len_se:.{dig}f}), p={pv21(float(r.ols_fk_len_p))}",
+            ])
+    p1_all = p1[p1.stratum.eq("all_eligible_ge5")].set_index("cohort")
+    c_st, c_os, c_wv = [p1_all.loc[k] for k in ("C1_Cosmopedia_Stanford", "C2_Cosmopedia_OpenStax", "C3_Cosmopedia_WebSamplesV2")]
+    h4_iqr = p2_idx.loc[("H4_MetaRater_Web_Score5_vs_Score1to3_InternalJudgeBias", "sent_len_iqr")]
+    s21_note = (
+        f"The audit covers 12,177 eligible documents (≥5 narrative sentences). Adjusted estimates use HC3 robust OLS "
+        f"controlling for log sentence count and Flesch–Kincaid grade (plus classifier-tier fixed effects in the FineWeb-Edu "
+        f"2025 vs. ≤2022 contrast). Adding mean sentence length in Meta-rater web yields conditional IQR change "
+        f"{h4_iqr.ols_full_hc3_beta:+.2f} words (p = {h4_iqr.ols_full_hc3_p:.4f}). Cohort means for Cosmopedia Stanford "
+        f"(n = {int(c_st.n_docs)}), OpenStax (n = {int(c_os.n_docs)}) and WebSamplesV2 (n = {int(c_wv.n_docs)}) are "
+        f"{c_st.sent_len_iqr_mean:.2f}, {c_os.sent_len_iqr_mean:.2f} and {c_wv.sent_len_iqr_mean:.2f} words for IQR and "
+        f"{100*c_st.para_terminal_disconnected_mean:.1f}%, {100*c_os.para_terminal_disconnected_mean:.1f}% and "
+        f"{100*c_wv.para_terminal_disconnected_mean:.1f}% for disconnected paragraph endings."
+    )
+    tables.append(dict(
+        title="**Table S21. Observational rhythm and entity-closure contrasts across pretraining and readability-filtered corpora.**",
+        headers=["Contrast", "Outcome", "n (T / C)", "Treated", "Reference", "Raw diff.", "Adj. beta (SE), p"],
+        rows=rows,
+        widths=[33.0, 27.2, 18.0, 14.0, 16.5, 15.0, 35.5],
+        note=s21_note,
+        right_from=2,
+        font_pt=7.2,
+    ))
     return tables
+
+

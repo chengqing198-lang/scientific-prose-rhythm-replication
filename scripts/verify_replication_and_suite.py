@@ -176,9 +176,10 @@ def check_panels_and_oof():
         "open_weight_counterfactual_4600.parquet": 4600,
         "length_matched_controls_1150.parquet": 1150,
         "unified_corpus_and_frontier_33932.parquet": 33932,
+        "pretraining_collapse_12177.parquet": 12177,
     }
-    if len(list(panels.glob("*.parquet"))) != 10:
-        raise ValueError("Expected ten Parquet panels")
+    if len(list(panels.glob("*.parquet"))) != 11:
+        raise ValueError("Expected eleven Parquet panels")
     for fname, n_exp in expected_rows.items():
         df = pd.read_parquet(panels / fname)
         if len(df) != n_exp:
