@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Scientific prose rhythm replication",
-  "version": "v1.1.1",
+  "version": "v1.2.0",
   "creators": [
     {
       "name": "Wang, Chenchen",
@@ -10,7 +10,7 @@
     }
   ],
   "license": "MIT",
-  "description": "Replication tables, vector figures and CPU inference software accompanying One-dimensional discourse rhythm, hierarchical topology, and the post-generative-AI structural shift in scientific prose.",
+  "description": "Replication tables, vector figures and CPU inference software accompanying How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose.",
   "keywords": [
     "scientific communication",
     "generative artificial intelligence",
@@ -23,7 +23,12 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24832557",
+      "identifier": "10.5281/zenodo.24836186",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24832556",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
     },

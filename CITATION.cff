@@ -2,9 +2,10 @@ cff-version: 1.2.0
 message: "Please cite this release when using the replication software."
 type: software
 title: "Scientific prose rhythm replication"
-version: "1.1.1"
+abstract: "Replication tables, vector figures and CPU inference software accompanying How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose."
+version: "1.2.0"
 doi: "10.5281/zenodo.24833680"
-date-released: 2026-12-04
+date-released: 2026-12-05
 authors:
   - family-names: "Wang"
     given-names: "Chenchen"
@@ -13,3 +14,12 @@ authors:
 repository-code: "https://github.com/chengqing198-lang/scientific-prose-rhythm-replication"
 url: "https://doi.org/10.5281/zenodo.24833680"
 license: "MIT"
+references:
+  - type: article
+    title: "How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose"
+    authors:
+      - family-names: "Wang"
+        given-names: "Chenchen"
+        orcid: "https://orcid.org/0009-0005-4884-3861"
+    year: 2026
+    doi: "10.5281/zenodo.24832556"

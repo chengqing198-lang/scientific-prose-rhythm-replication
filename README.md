@@ -3,10 +3,10 @@
 [![Software archive concept DOI](https://img.shields.io/badge/Software_archive-10.5281%2Fzenodo.24833680-1682D4)](https://doi.org/10.5281/zenodo.24833680)
 [![License](https://img.shields.io/badge/license-MIT%20%7C%20CC%20BY%204.0-386951)](LICENSE)
 
-Chenchen Wang · Working paper v2.2 · Software release v1.1.1 · December 2026  
-[ORCID](https://orcid.org/0009-0005-4884-3861) · [Prior preprint (v2.1)](https://doi.org/10.5281/zenodo.24832557)
+Chenchen Wang · Working paper v2.3 · Software release v1.2.0 · December 2026  
+[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Prior preprint (v2.2)](https://doi.org/10.5281/zenodo.24836186)
 
-This repository accompanies *One-dimensional discourse rhythm, hierarchical topology, and the post-generative-AI structural shift in scientific prose*. The study traces sentence rhythm and paragraph structure across 27,966 articles in 36 journal strata. The release contains the article-level statistical and topological panels (27,966 open-access articles), 4,600 open-weight counterfactual records, 1,150 length-matched controls, 216 full-length frontier counterfactual records, out-of-fold predictions across all validation designs, published tables, full-precision statistical summaries, vector figures, trained weights and manuscript inference tools.
+This repository accompanies *How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose*. The study traces sentence rhythm and paragraph structure across 27,966 articles in 36 journal strata. The release contains the article-level statistical and topological panels (27,966 open-access articles), 4,600 open-weight counterfactual records, 1,150 length-matched controls, 216 full-length frontier counterfactual records, 12,177 pretraining and readability-filtered corpus records, out-of-fold predictions across all validation designs, published tables, full-precision statistical summaries, vector figures, trained weights and manuscript inference tools.
 
 Permanent software and data archive, all versions. [Zenodo concept DOI](https://doi.org/10.5281/zenodo.24833680)
 
@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python scripts/verify_replication_and_suite.py
 ```
 
-The verifier matches the 11 rows of Table 1 to model outputs by task, detector and validation design. It checks sample sizes, ROC-AUCs and available subgroup gaps. For the 45 regression cells in Table 2 it checks the coefficient, standard error and p-value against the corresponding model output at publication precision. It also reconstructs every printed cell in Tables S16–S20, reads all ten Parquet panels and scans a manuscript on CPU with all three architecture choices. Successful verification ends with `ALL_REPLICATION_CHECKS_PASS`.
+The verifier matches the 11 rows of Table 1 to model outputs by task, detector and validation design. It checks sample sizes, ROC-AUCs and available subgroup gaps. For the 45 regression cells in Table 2 it checks the coefficient, standard error and p-value against the corresponding model output at publication precision. It also reconstructs every printed cell in Tables S16–S21, reads all eleven Parquet panels and scans a manuscript on CPU with all three architecture choices. Successful verification ends with `ALL_REPLICATION_CHECKS_PASS`.
 
 ## Scan a manuscript
 
@@ -45,16 +45,16 @@ Keep both checkpoints and the calibration JSON together in the repository root. 
 | `prose_shield_v21_tcn_block_attn.pt` | Dual-scale networks, scalar component and ensemble weights |
 | `prose_shield_v22_router.json` | Fitted length-routing coefficients and human reference cutoffs |
 | `domain_6_calibration.json` | Six discipline profiles and calibrated thresholds |
-| `data/panels_and_oof/` | Parquet panels (27,966 published, 4,600 open-weight, 1,150 controls, 216 frontier) and out-of-fold predictions, Beemo five-arm editing metrics and document-level boundary estimates |
+| `data/panels_and_oof/` | Parquet panels (27,966 published, 4,600 open-weight, 1,150 controls, 216 frontier, 12,177 pretraining/readability) and out-of-fold predictions, Beemo five-arm editing metrics and document-level boundary estimates |
 | `data/replication_tables/` | Full-precision source summaries for the crosswalk below |
 | `data/replication_tables/published/` | CSVs in printed row order and publication precision, including panel continuations |
 | `data/replication_tables/external_benchmarks/` | Five independent benchmark summaries |
-| `figures/` | Vector PDFs for Figures 1–5 and S1–S6 |
+| `figures/` | Vector PDFs for Figures 1–5 and S1–S7 |
 | `scripts/` | Numerical and CPU verification |
 
 ## Table crosswalk
 
-The printed tables are named `table_1.csv`, `table_2.csv` and `table_s1.csv` through `table_s20.csv` under `published/`. The first panel uses the base filename. Subsequent panels use suffixes such as `_b` and `_c`. Each source below is a CSV in `data/replication_tables/`. The table number follows the preprint.
+The printed tables are named `table_1.csv`, `table_2.csv` and `table_s1.csv` through `table_s21.csv` under `published/`. The first panel uses the base filename. Subsequent panels use suffixes such as `_b` and `_c`. Each source below is a CSV in `data/replication_tables/`. The table number follows the preprint.
 
 | Table | Quantity | Statistical source files (stems) |
 |---|---|---|
@@ -80,6 +80,7 @@ The printed tables are named `table_1.csv`, `table_2.csv` and `table_s1.csv` thr
 | S18 | Perturbation, boundary localization and sentence resolution | `adversarial_and_boundary_localization`, `nyquist_upsampling_ablation` |
 | S19 | Specificity in human essays and STEM polishing | `esl_fairness_and_4disc_stem_polish` |
 | S20 | Human revision and recursive model editing | `human_revisions_and_5way_beemo` |
+| S21 | Pretraining and readability-filtered corpus contrasts | `pretraining_collapse_panel`, `pretraining_confounder_contrasts`, `pretraining_judge_and_web_drift` |
 
 The 128-position, 12-channel attribution summary is `ig_attribution_128x12.csv`. Additional onset and policy results are in `discipline_onset_and_policy_regimes.csv`. For Table 2, the 20–32-word share is reported in percentage points. The submission placebo uses the verified receipt-date sample of 6,214 articles.
 
@@ -95,6 +96,6 @@ The 128-position, 12-channel attribution summary is `ig_attribution_128x12.csv`.
 
 ## Citation and licensing
 
-Cite Chenchen Wang (2026), *Scientific prose rhythm replication*, v1.1.1, for the software. Use the repository's “Cite this repository” action or `CITATION.cff`. Cite the accompanying preprint for the study and published estimates.
+Cite Chenchen Wang (2026), *Scientific prose rhythm replication*, v1.2.0, for the software. Use the repository's “Cite this repository” action or `CITATION.cff`. Cite the accompanying preprint for the study and published estimates.
 
 The MIT license covers the software and distributed model weights. The replication tables, paper and figures are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit Chenchen Wang, identify the work and version, link to the license and indicate any changes when reusing these materials.
