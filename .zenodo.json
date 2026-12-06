@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Scientific prose rhythm replication",
-  "version": "v1.2.0",
+  "version": "v1.3.0",
   "creators": [
     {
       "name": "Wang, Chenchen",
@@ -23,19 +23,10 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24836186",
+      "identifier": "10.5281/zenodo.24891153",
       "relation": "isSupplementTo",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.24832556",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "https://github.com/chengqing198-lang/scientific-prose-rhythm-replication",
-      "relation": "isIdenticalTo",
-      "resource_type": "software"
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
     }
   ]
 }
