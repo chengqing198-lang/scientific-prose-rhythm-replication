@@ -3,8 +3,8 @@
 [![Software archive concept DOI](https://img.shields.io/badge/Software_archive-10.5281%2Fzenodo.24833680-1682D4)](https://doi.org/10.5281/zenodo.24833680)
 [![License](https://img.shields.io/badge/license-MIT%20%7C%20CC%20BY%204.0-386951)](LICENSE)
 
-Chenchen Wang · Working paper v2.4 · Software release v1.3.0 · December 2026  
-[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Prior preprint (v2.3)](https://doi.org/10.5281/zenodo.24855426)
+Chenchen Wang · Working paper v2.5 · Software release v1.3.0 · December 2026  
+[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Prior preprint (v2.4)](https://doi.org/10.5281/zenodo.24891153)
 
 This repository accompanies *How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose*. The study traces sentence rhythm and paragraph structure across 27,966 articles in 36 journal strata. The release contains the article-level statistical and topological panels (27,966 open-access articles), 4,600 open-weight counterfactual records, 1,150 length-matched controls, 216 full-length frontier counterfactual records, 12,177 pretraining and readability-filtered corpus records, out-of-fold predictions across all validation designs, published tables, full-precision statistical summaries, vector figures, trained weights and manuscript inference tools.
 
@@ -12,9 +12,9 @@ Permanent software and data archive, all versions. [Zenodo concept DOI](https://
 
 ## Reproduce the figures
 
-Release v1.3.0 updates Figures 1–5 and S7. The twelve publication PDFs are in `figures/`. The root `SHA256SUMS.txt` records the SHA-256 of every other repository file.
+Figure 1 shows the dual-scale architecture and length-adaptive router. Figures 1–6 and S1–S7 are available as vector PDFs in `figures/`. The root `SHA256SUMS.txt` records the SHA-256 of every other repository file.
 
-With NumPy, pandas, SciPy, PyArrow and Matplotlib installed, run `python scripts/render_v24_figures.py --output rebuilt_figures`. Arial reproduces the publication typography. The renderer reads the released panels and replication tables. Three additional plotting tables contain the task bootstrap limits, five-position profiles, and standardized coordinates of the human and edited texts used for the density contours. A fourth records the post-minus-pre wavelet surface by scale and position. The source tables retain the original numerical precision.
+To reproduce Figures 1–6 and S7 with NumPy, pandas, SciPy, PyArrow and Matplotlib installed, run `python scripts/render_figures.py --output rebuilt_figures`. Arial reproduces the publication typography. The renderer reads the released panels and replication tables. Three additional plotting tables contain the task bootstrap limits, five-position profiles, and standardized coordinates of the human and edited texts used for the density contours. A fourth records the post-minus-pre wavelet surface by scale and position. The source tables retain the original numerical precision.
 
 ## Run the replication checks
 
@@ -55,7 +55,7 @@ Keep both checkpoints and the calibration JSON together in the repository root. 
 | `data/replication_tables/` | Full-precision source summaries for the crosswalk below |
 | `data/replication_tables/published/` | CSVs in printed row order and publication precision, including panel continuations |
 | `data/replication_tables/external_benchmarks/` | Five independent benchmark summaries |
-| `figures/` | Vector PDFs for Figures 1–5 and S1–S7 |
+| `figures/` | Vector PDFs for Figures 1–6 and S1–S7 |
 | `scripts/` | Numerical and CPU verification |
 
 ## Table crosswalk

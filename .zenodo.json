@@ -27,6 +27,18 @@
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24832556",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/chengqing198-lang/scientific-prose-rhythm-replication",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "url"
     }
   ]
 }
