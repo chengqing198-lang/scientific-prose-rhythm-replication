@@ -1,15 +1,15 @@
 """Draw the sentence encoder, discourse attention and length-adaptive router."""
 import argparse
 from pathlib import Path
-import warnings
+from plate_canvas import MIN_BODY_PT, TICK_PT, WIDTH_PT, setup_rc
+
 import matplotlib as mpl
-mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager, colors
+from matplotlib import colors
 from matplotlib.patches import Rectangle, Circle, FancyArrowPatch, FancyBboxPatch, Polygon
 import numpy as np
 
-W = 159.20 * 72 / 25.4
+W = WIDTH_PT
 INK, MUTED, HAIR = "#1F2328", "#485969", "#C4CDD3"
 # Layer 1, head 1 in the discrete model, with 31 valid, standardized mean inputs.
 ATTENTION = np.array([[0.0917314738035202, 0.10800814628601074, 0.09552645683288574, 0.059556178748607635, 0.024344129487872124,
@@ -77,43 +77,6 @@ ATTENTION = np.array([[0.0917314738035202, 0.10800814628601074, 0.09552645683288
   0.007718043867498636, 0.006069524679332972, 0.015786733478307724, 0.0801125094294548, 0.27786022424697876,
   0.3794603943824768]])
 
-def setup_rc() -> None:
-    warnings.filterwarnings("error", message=r"Glyph .* missing from .*font")
-    mpl.rcParams.update({
-        "font.family": "Arial",
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "mathtext.fontset": "custom",
-        "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic",
-        "mathtext.bf": "Arial:bold",
-        "mathtext.default": "regular",
-        "figure.facecolor": "#FFFFFF",
-        "axes.facecolor": "#FFFFFF",
-        "savefig.bbox": None,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.linewidth": 0.75,
-        "axes.edgecolor": "#222222",
-        "text.color": "#1F2328",
-        "axes.labelcolor": "#1F2328",
-        "xtick.color": "#33383E",
-        "ytick.color": "#33383E",
-        "font.size": 8.5,
-        "axes.labelsize": 10.0,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
-        "xtick.major.size": 2.6,
-        "ytick.major.size": 2.6,
-        "xtick.major.width": 0.65,
-        "ytick.major.width": 0.65,
-        "xtick.major.pad": 2.6,
-        "ytick.major.pad": 3.2,
-        "legend.frameon": False,
-        "legend.fontsize": 8.5,
-    })
-    font_manager.findfont("Arial", fallback_to_default=False)
-
 def tint(color, strength):
     return tuple(1 - strength * (1 - np.array(colors.to_rgb(color))))
 
@@ -130,8 +93,8 @@ class Diagram:
         self.strokes = []
         self.labels = []
 
-    def txt(self, x, y, s, size=8.5, bold=False, color=INK, align="left", italic=False):
-        t = self.ax.text(x, y, s, fontsize=size, ha=align, va="center", color=color,
+    def txt(self, x, y, s, size=8.5, bold=False, color=INK, align="left", italic=False, *, subscript=False):
+        t = self.ax.text(x, y, s, fontsize=max(MIN_BODY_PT if subscript else TICK_PT, size), ha=align, va="center", color=color,
                          fontweight="bold" if bold else "normal", fontstyle="italic" if italic else "normal",
                          linespacing=1.23, zorder=8, clip_on=False)
         self.labels.append(t)
@@ -290,7 +253,8 @@ def engineering():
     d.arrow([(39,225),(39,215),(382,215),(382,230)],b,.65)
     d.arrow([(223,252),(240,252),(240,287),(427,287),(427,250)],o,.7)
     d.arrow([(401,249),(401,266)],o,.75)
-    d.txt(401,279,r"$z_{\mathrm{seq}}$",11.2,align="center")
+    d.txt(398,278,"z",11.2,align="right",italic=True)
+    d.txt(399,281,"seq",MIN_BODY_PT,subscript=True)
     d.line([(12,292),(439,292)],HAIR,.6)
     d.txt(12,305,"Block moments",8.7,True,g)
     d.txt(12,320,"μ = W Hᵀ",8.45)
@@ -341,5 +305,5 @@ def save_architecture(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("Figure_1.pdf"))
+    parser.add_argument("--output", type=Path, default=Path("Figure_3.pdf"))
     save_architecture(parser.parse_args().output)

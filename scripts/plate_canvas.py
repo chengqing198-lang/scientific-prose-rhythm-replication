@@ -4,15 +4,16 @@ import warnings
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
-from matplotlib.text import Text
-import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TABLES = REPO_ROOT / "data" / "replication_tables"
 PANELS = REPO_ROOT / "data" / "panels_and_oof"
+FONT = "Times New Roman"
+TICK_PT = 8.8
+LABEL_PT = 9.0
+MIN_BODY_PT = 7.5
 WIDTH_MM = 159.20
 WIDTH_PT = WIDTH_MM * 72.0 / 25.4  # 451.27559 pt
 
@@ -49,17 +50,15 @@ PALETTES = {
     },
 }
 
+
 def setup_rc() -> None:
-    warnings.filterwarnings("error", message=r"Glyph .* missing from .*font")
+    warnings.filterwarnings("error", message=r"Glyph .* missing")
     mpl.rcParams.update({
-        "font.family": ["Arial", "DejaVu Sans"],
+        "font.family": "serif",
+        "font.serif": [FONT, "Liberation Serif", "DejaVu Serif"],
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
-        "mathtext.fontset": "custom",
-        "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic",
-        "mathtext.bf": "Arial:bold",
-        "mathtext.default": "regular",
+        "mathtext.fontset": "stix",
         "figure.facecolor": "#FFFFFF",
         "axes.facecolor": "#FFFFFF",
         "savefig.bbox": None,
@@ -72,9 +71,9 @@ def setup_rc() -> None:
         "xtick.color": "#33383E",
         "ytick.color": "#33383E",
         "font.size": 8.5,
-        "axes.labelsize": 10.0,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
+        "axes.labelsize": LABEL_PT,
+        "xtick.labelsize": TICK_PT,
+        "ytick.labelsize": TICK_PT,
         "xtick.major.size": 2.6,
         "ytick.major.size": 2.6,
         "xtick.major.width": 0.65,
@@ -84,7 +83,6 @@ def setup_rc() -> None:
         "legend.frameon": False,
         "legend.fontsize": 8.5,
     })
-    
 
 
 class PageCanvas:

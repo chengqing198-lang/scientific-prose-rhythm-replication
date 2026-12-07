@@ -22,12 +22,12 @@ from sklearn.feature_extraction.text import HashingVectorizer
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work"
-RAW = ROOT.parents[1] / "paper7_scientific_prose_rhythm/phase1_scaleup/11_pretraining_structural_collapse_pilot/work/streamed_raw_cohorts_v2.parquet"
+RAW = Path(os.environ.get("VERTICAL_PROBE_RAW_PARQUET", str(ROOT / "data_cache/streamed_raw_cohorts_v2.parquet")))
 RAID = ROOT / "data_cache/raid_knowledge_slice.parquet"
 OP = ROOT.parent / "scripts/m10_cpu_operators.py"
-LINE = ROOT.parents[1] / "paper8_sciedit_rlvr"
-CLI = Path.home() / ".gemini/config/skills/academic-prose-deai/scripts/wmbe_and_gate0_cli.py"
-os.environ["M10_LINE8_ROOT"] = str(LINE)
+LINE = Path(os.environ.get("M10_LINE_ROOT", str(ROOT)))
+CLI = Path(os.environ.get("M10_WMBE_CLI", str(ROOT / "scripts/wmbe_and_gate0_cli.py")))
+os.environ.setdefault("M10_LINE_ROOT", str(LINE))
 os.environ["M10_WMBE_CLI"] = str(CLI)
 sys.path.insert(0, str(OP.parent))
 import m10_cpu_operators as op
@@ -745,12 +745,11 @@ def finish():
     assert len(rows)==3*(18+6+4+14+7+5*4*7)
     assert all(len(r["auc"])==6 for r in rows)
     dump(WORK / "vertical_knowledge_probe_results.json", result)
-    (WORK / "codex_vertical_probe_summary.md").write_text(render_report(result),encoding="utf-8")
+    (WORK / "vertical_probe_summary.md").write_text(render_report(result),encoding="utf-8")
 
 
 def main():
-    expected = Path("D:/anaconda3/envs/ecosystem-services-scenarios/python.exe")
-    assert Path(sys.executable).resolve()==expected.resolve() and sys.flags.dont_write_bytecode
+    assert sys.flags.dont_write_bytecode
     if sys.argv[1:2] == ["--shard"]:
         shard_job(int(sys.argv[2]))
     elif sys.argv[1:2] in (["--seed"], ["--anchored"]):
