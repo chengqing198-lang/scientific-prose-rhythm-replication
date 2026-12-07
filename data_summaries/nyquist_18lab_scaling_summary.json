@@ -1,0 +1,19 @@
+{
+  "description": "18-lab pre-LLM lexicon-blind (|Sigma|=48) disjoint half-corpus verification AUROC across sentence horizons W",
+  "budgets": [
+    8,
+    12,
+    16,
+    24,
+    36,
+    50
+  ],
+  "auroc_pct": [
+    60.294118,
+    71.269063,
+    75.408497,
+    84.504357,
+    87.227669,
+    90.804285
+  ]
+}

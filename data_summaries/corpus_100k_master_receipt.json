@@ -1,0 +1,120 @@
+{
+  "completed_utc": "2026-12-07T20:23:16.911120+00:00",
+  "status": "SPARK_100K_DEBIASED_ALL_THREE_PILLARS_COMPLETE",
+  "grand_total_unique_documents_scored": 106571,
+  "grand_total_clean_pre_post_excluding_quarantine": 105218,
+  "breakdown": {
+    "clean_unique_fulltext_jats_xml_manuscripts": 94895,
+    "clean_unique_external_multi_llm_and_arxiv_pdf_benchmarks": 7398,
+    "clean_unique_greater_china_7c_nonoverlap_abstracts_and_retractions": 4278,
+    "greater_china_oa_fulltext_subset_inside_ft": 30625,
+    "transition_window_quarantined_documents": 1353
+  },
+  "batched_forward_parity_max_diff": 1.5031551781063968e-08,
+  "cleaning_summary": {
+    "stage_ingestion_and_purging": [
+      {
+        "stage": "SCORE_100K_CLEAN_FULLTEXT",
+        "raw_records_read": 96687,
+        "clean_records_retained": 94911,
+        "purged_by_reason": {
+          "insufficient_clean_prose_words": 15,
+          "contaminated_title_erratum_or_protocol": 438,
+          "too_short_for_v22_narr_floor": 162,
+          "contaminated_xml_type:news": 623,
+          "contaminated_xml_type:correction": 219,
+          "contaminated_xml_type:obituary": 12,
+          "contaminated_xml_type:abstract": 253,
+          "contaminated_xml_type:product-review": 15,
+          "contaminated_xml_type:meeting-report": 14,
+          "contaminated_xml_type:in-brief": 5,
+          "insufficient_clean_sentences": 1,
+          "contaminated_xml_type:retraction": 8,
+          "insufficient_clean_narrative_sentences": 1,
+          "contaminated_xml_type:announcement": 5,
+          "worker_parse_exception": 1,
+          "contaminated_xml_type:book-review": 1,
+          "contaminated_xml_type:expression-of-concern": 1,
+          "contaminated_xml_type:addendum": 1,
+          "contaminated_xml_type:calendar": 1
+        }
+      },
+      {
+        "stage": "SCORE_EXT_BENCH",
+        "raw_records_read": 7572,
+        "clean_records_retained": 7400,
+        "purged_by_reason": {
+          "too_short_for_v22_narr_floor": 169,
+          "insufficient_clean_prose_words": 1,
+          "insufficient_clean_sentences": 2
+        }
+      },
+      {
+        "stage": "SCORE_7C_24K_CLEAN_ABS",
+        "raw_records_read": 5184,
+        "clean_records_retained": 5129,
+        "purged_by_reason": {
+          "too_short_for_v22_narr_floor": 35,
+          "contaminated_title_erratum_or_protocol": 19,
+          "insufficient_clean_sentences": 1
+        }
+      }
+    ],
+    "within_cohort_duplicates_removed": 73,
+    "cross_cohort_ft_vs_7c_duplicates_prevented": 796,
+    "net_clean_unique_documents_total": 106571,
+    "transition_window_2022_11_to_2023_06_quarantined": 1353,
+    "clean_pre_vs_post_analytic_pool_excluding_quarantine": 105218,
+    "total_backmatter_boilerplate_sections_stripped": 42927,
+    "total_ai_disclosure_sections_detected_and_stripped": 216,
+    "total_latex_mathml_artifacts_scrubbed": 1622499,
+    "total_harvard_and_vancouver_citations_equalized": 3208972,
+    "noisy_query_to_harmonized_genre_reclassifications_top15": {
+      "Review_Survey -> Empirical_Research": 15781,
+      "BriefLetter_Communication -> Empirical_Research": 9031,
+      "Perspective_Thematic -> Empirical_Research": 4632,
+      "Empirical_Research -> BriefLetter_Communication": 2640,
+      "Empirical_Research -> Review_Survey": 2527,
+      "Perspective_Thematic -> Review_Survey": 585,
+      "Empirical_Research -> ClinicalTrial_MetaAnalysis": 555,
+      "ClinicalTrial_MetaAnalysis -> Empirical_Research": 540,
+      "BriefLetter_Communication -> Review_Survey": 482,
+      "Empirical_Research -> Perspective_Thematic": 332,
+      "Review_Survey -> BriefLetter_Communication": 105,
+      "BriefLetter_Communication -> ClinicalTrial_MetaAnalysis": 86,
+      "BriefLetter_Communication -> Perspective_Thematic": 76,
+      "Review_Survey -> ClinicalTrial_MetaAnalysis": 60,
+      "ClinicalTrial_MetaAnalysis -> Review_Survey": 38
+    }
+  },
+  "debiased_global_fixed16_iqr_shift": {
+    "outcome": "fixed16_iqr_median",
+    "n_pre_2016_2022": 51482,
+    "n_post_2023_2026": 25185,
+    "raw_pre_mean": 14.5361,
+    "raw_post_mean": 13.5779,
+    "raw_unadjusted_delta": -0.9582,
+    "within_journal_x_genre_fe_delta": -0.8545,
+    "n_shared_journal_x_genre_cells": 433,
+    "covariate_balanced_reweighted_delta": -0.8725,
+    "n_shared_covariate_strata": 181
+  },
+  "pillar2_overall_pre_llm_oof_specificity": {
+    "n": 73620,
+    "v22_doc_fpr_1pct": 0.69,
+    "v22_doc_fpr_5pct": 3.68,
+    "v22_any_win_fwer_5pct": 4.7,
+    "v23_oof_doc_fpr_1pct": 1.15,
+    "v23_oof_doc_fpr_5pct": 6.17,
+    "v23_oof_any_win_fwer_5pct": 6.43
+  },
+  "pillar1_friedman_sectional_test": {
+    "n_complete_pre_llm_imrad_papers": 8945,
+    "friedman_chi2_structural_prob": 4078.44,
+    "friedman_pvalue_structural_prob": 0.0,
+    "friedman_chi2_sent_len_iqr": 746.42,
+    "friedman_pvalue_sent_len_iqr": 1.8016381905868635e-161,
+    "discussion_minus_methods_baseline_prob": -0.1526,
+    "discussion_vs_methods_wilcoxon_pvalue": 0.0
+  }
+}

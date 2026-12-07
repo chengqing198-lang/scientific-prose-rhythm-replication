@@ -1,0 +1,668 @@
+{
+  "n_total_records": 2193,
+  "n_non_retracted": 1896,
+  "n_retracted": 297,
+  "n_valid_outer_clusters": 21,
+  "n_pmc_fulltext_pairs": 29,
+  "by_era_and_retraction": {
+    "E0_EarlyOnline_2016_2019": {
+      "n": 588,
+      "llm_excess_per_1k_mean": 0.104,
+      "llm_any_marker_share_pct": 1.87,
+      "eap_polish_per_1k_mean": 1.57,
+      "proshield_prob_mean": 0.3578,
+      "sent_len_iqr_mean": 12.41,
+      "proshield_5pct_flagged_share": 2.55,
+      "naive_aigc_screen_flag_share_pct": 9.52
+    },
+    "E1_MatureOnline_2020_2022": {
+      "n": 626,
+      "llm_excess_per_1k_mean": 0.199,
+      "llm_any_marker_share_pct": 3.51,
+      "eap_polish_per_1k_mean": 1.766,
+      "proshield_prob_mean": 0.3794,
+      "sent_len_iqr_mean": 12.94,
+      "proshield_5pct_flagged_share": 5.27,
+      "naive_aigc_screen_flag_share_pct": 10.7
+    },
+    "E2_GenerativeLLM_2023_2026": {
+      "n": 682,
+      "llm_excess_per_1k_mean": 1.029,
+      "llm_any_marker_share_pct": 15.84,
+      "eap_polish_per_1k_mean": 1.784,
+      "proshield_prob_mean": 0.4993,
+      "sent_len_iqr_mean": 11.7,
+      "proshield_5pct_flagged_share": 22.29,
+      "naive_aigc_screen_flag_share_pct": 14.52
+    },
+    "Retracted_2016_2022_PreLLM": {
+      "n": 200,
+      "llm_excess_per_1k_mean": 0.02,
+      "llm_any_marker_share_pct": 0.5,
+      "eap_polish_per_1k_mean": 2.539,
+      "proshield_prob_mean": 0.3851,
+      "sent_len_iqr_mean": 12.62,
+      "proshield_5pct_flagged_share": 5.5,
+      "naive_aigc_screen_flag_share_pct": 13.0
+    },
+    "Retracted_2023_2026_PostLLM": {
+      "n": 97,
+      "llm_excess_per_1k_mean": 0.506,
+      "llm_any_marker_share_pct": 9.28,
+      "eap_polish_per_1k_mean": 1.891,
+      "proshield_prob_mean": 0.4896,
+      "sent_len_iqr_mean": 12.21,
+      "proshield_5pct_flagged_share": 17.53,
+      "naive_aigc_screen_flag_share_pct": 12.37
+    }
+  },
+  "by_discipline": {
+    "Biomedicine": {
+      "pre_2023_online_era": {
+        "n": 134,
+        "llm_excess_per_1k_mean": 0.098,
+        "llm_any_marker_share_pct": 2.24,
+        "eap_polish_per_1k_mean": 1.161,
+        "proshield_prob_mean": 0.3604,
+        "sent_len_iqr_mean": 11.63,
+        "proshield_5pct_flagged_share": 4.48,
+        "naive_aigc_screen_flag_share_pct": 4.48
+      },
+      "post_2023_llm_era": {
+        "n": 177,
+        "llm_excess_per_1k_mean": 0.223,
+        "llm_any_marker_share_pct": 4.52,
+        "eap_polish_per_1k_mean": 1.347,
+        "proshield_prob_mean": 0.5069,
+        "sent_len_iqr_mean": 11.69,
+        "proshield_5pct_flagged_share": 26.55,
+        "naive_aigc_screen_flag_share_pct": 7.91
+      }
+    },
+    "Chemistry_Materials": {
+      "pre_2023_online_era": {
+        "n": 154,
+        "llm_excess_per_1k_mean": 0.066,
+        "llm_any_marker_share_pct": 1.3,
+        "eap_polish_per_1k_mean": 2.039,
+        "proshield_prob_mean": 0.3798,
+        "sent_len_iqr_mean": 12.95,
+        "proshield_5pct_flagged_share": 4.55,
+        "naive_aigc_screen_flag_share_pct": 12.34
+      },
+      "post_2023_llm_era": {
+        "n": 112,
+        "llm_excess_per_1k_mean": 1.045,
+        "llm_any_marker_share_pct": 16.96,
+        "eap_polish_per_1k_mean": 2.852,
+        "proshield_prob_mean": 0.489,
+        "sent_len_iqr_mean": 12.41,
+        "proshield_5pct_flagged_share": 21.43,
+        "naive_aigc_screen_flag_share_pct": 26.79
+      }
+    },
+    "Computer_AI": {
+      "pre_2023_online_era": {
+        "n": 219,
+        "llm_excess_per_1k_mean": 0.105,
+        "llm_any_marker_share_pct": 2.28,
+        "eap_polish_per_1k_mean": 2.103,
+        "proshield_prob_mean": 0.4009,
+        "sent_len_iqr_mean": 11.95,
+        "proshield_5pct_flagged_share": 5.48,
+        "naive_aigc_screen_flag_share_pct": 10.5
+      },
+      "post_2023_llm_era": {
+        "n": 111,
+        "llm_excess_per_1k_mean": 0.977,
+        "llm_any_marker_share_pct": 14.41,
+        "eap_polish_per_1k_mean": 2.035,
+        "proshield_prob_mean": 0.5339,
+        "sent_len_iqr_mean": 12.02,
+        "proshield_5pct_flagged_share": 27.93,
+        "naive_aigc_screen_flag_share_pct": 13.51
+      }
+    },
+    "Ecology_Environment": {
+      "pre_2023_online_era": {
+        "n": 221,
+        "llm_excess_per_1k_mean": 0.154,
+        "llm_any_marker_share_pct": 2.71,
+        "eap_polish_per_1k_mean": 1.453,
+        "proshield_prob_mean": 0.3615,
+        "sent_len_iqr_mean": 13.28,
+        "proshield_5pct_flagged_share": 5.88,
+        "naive_aigc_screen_flag_share_pct": 11.76
+      },
+      "post_2023_llm_era": {
+        "n": 118,
+        "llm_excess_per_1k_mean": 1.636,
+        "llm_any_marker_share_pct": 26.27,
+        "eap_polish_per_1k_mean": 1.303,
+        "proshield_prob_mean": 0.4832,
+        "sent_len_iqr_mean": 11.25,
+        "proshield_5pct_flagged_share": 16.95,
+        "naive_aigc_screen_flag_share_pct": 9.32
+      }
+    },
+    "Physics_Engineering": {
+      "pre_2023_online_era": {
+        "n": 195,
+        "llm_excess_per_1k_mean": 0.18,
+        "llm_any_marker_share_pct": 3.08,
+        "eap_polish_per_1k_mean": 2.121,
+        "proshield_prob_mean": 0.3845,
+        "sent_len_iqr_mean": 12.08,
+        "proshield_5pct_flagged_share": 1.54,
+        "naive_aigc_screen_flag_share_pct": 14.87
+      },
+      "post_2023_llm_era": {
+        "n": 116,
+        "llm_excess_per_1k_mean": 0.717,
+        "llm_any_marker_share_pct": 12.07,
+        "eap_polish_per_1k_mean": 2.088,
+        "proshield_prob_mean": 0.4848,
+        "sent_len_iqr_mean": 11.16,
+        "proshield_5pct_flagged_share": 15.52,
+        "naive_aigc_screen_flag_share_pct": 19.83
+      }
+    },
+    "Social_Econ_Humanities": {
+      "pre_2023_online_era": {
+        "n": 220,
+        "llm_excess_per_1k_mean": 0.283,
+        "llm_any_marker_share_pct": 4.09,
+        "eap_polish_per_1k_mean": 1.127,
+        "proshield_prob_mean": 0.3299,
+        "sent_len_iqr_mean": 13.65,
+        "proshield_5pct_flagged_share": 1.36,
+        "naive_aigc_screen_flag_share_pct": 7.27
+      },
+      "post_2023_llm_era": {
+        "n": 119,
+        "llm_excess_per_1k_mean": 1.418,
+        "llm_any_marker_share_pct": 18.49,
+        "eap_polish_per_1k_mean": 1.289,
+        "proshield_prob_mean": 0.4144,
+        "sent_len_iqr_mean": 12.59,
+        "proshield_5pct_flagged_share": 13.45,
+        "naive_aigc_screen_flag_share_pct": 8.4
+      }
+    }
+  },
+  "by_inst_block": {
+    "B1_Mainland_DoubleFirstClass": {
+      "pre_2023_online_era": {
+        "n": 329,
+        "llm_excess_per_1k_mean": 0.146,
+        "llm_any_marker_share_pct": 2.13,
+        "eap_polish_per_1k_mean": 1.67,
+        "proshield_prob_mean": 0.3924,
+        "sent_len_iqr_mean": 12.82,
+        "proshield_5pct_flagged_share": 3.95,
+        "naive_aigc_screen_flag_share_pct": 10.94
+      },
+      "post_2023_llm_era": {
+        "n": 233,
+        "llm_excess_per_1k_mean": 0.713,
+        "llm_any_marker_share_pct": 11.59,
+        "eap_polish_per_1k_mean": 1.937,
+        "proshield_prob_mean": 0.4872,
+        "sent_len_iqr_mean": 12.06,
+        "proshield_5pct_flagged_share": 23.18,
+        "naive_aigc_screen_flag_share_pct": 13.3
+      }
+    },
+    "B2_Mainland_Added6_Special": {
+      "pre_2023_online_era": {
+        "n": 256,
+        "llm_excess_per_1k_mean": 0.11,
+        "llm_any_marker_share_pct": 2.34,
+        "eap_polish_per_1k_mean": 1.98,
+        "proshield_prob_mean": 0.3588,
+        "sent_len_iqr_mean": 13.07,
+        "proshield_5pct_flagged_share": 2.73,
+        "naive_aigc_screen_flag_share_pct": 12.5
+      },
+      "post_2023_llm_era": {
+        "n": 175,
+        "llm_excess_per_1k_mean": 1.215,
+        "llm_any_marker_share_pct": 15.43,
+        "eap_polish_per_1k_mean": 2.134,
+        "proshield_prob_mean": 0.4862,
+        "sent_len_iqr_mean": 12.27,
+        "proshield_5pct_flagged_share": 23.43,
+        "naive_aigc_screen_flag_share_pct": 14.86
+      }
+    },
+    "B3_CAS_1stLevelPhD": {
+      "pre_2023_online_era": {
+        "n": 173,
+        "llm_excess_per_1k_mean": 0.174,
+        "llm_any_marker_share_pct": 2.89,
+        "eap_polish_per_1k_mean": 1.388,
+        "proshield_prob_mean": 0.3474,
+        "sent_len_iqr_mean": 12.97,
+        "proshield_5pct_flagged_share": 3.47,
+        "naive_aigc_screen_flag_share_pct": 8.09
+      },
+      "post_2023_llm_era": {
+        "n": 113,
+        "llm_excess_per_1k_mean": 1.014,
+        "llm_any_marker_share_pct": 15.04,
+        "eap_polish_per_1k_mean": 1.805,
+        "proshield_prob_mean": 0.4899,
+        "sent_len_iqr_mean": 11.73,
+        "proshield_5pct_flagged_share": 19.47,
+        "naive_aigc_screen_flag_share_pct": 11.5
+      }
+    },
+    "B4_CAMS_Biomedical": {
+      "pre_2023_online_era": {
+        "n": 26,
+        "llm_excess_per_1k_mean": 0.0,
+        "llm_any_marker_share_pct": 0.0,
+        "eap_polish_per_1k_mean": 1.301,
+        "proshield_prob_mean": 0.4256,
+        "sent_len_iqr_mean": 10.65,
+        "proshield_5pct_flagged_share": 11.54,
+        "naive_aigc_screen_flag_share_pct": 3.85
+      },
+      "post_2023_llm_era": {
+        "n": 20,
+        "llm_excess_per_1k_mean": 0.0,
+        "llm_any_marker_share_pct": 0.0,
+        "eap_polish_per_1k_mean": 0.599,
+        "proshield_prob_mean": 0.5445,
+        "sent_len_iqr_mean": 10.4,
+        "proshield_5pct_flagged_share": 25.0,
+        "naive_aigc_screen_flag_share_pct": 5.0
+      }
+    },
+    "B5_HK_Macau_Elite": {
+      "pre_2023_online_era": {
+        "n": 78,
+        "llm_excess_per_1k_mean": 0.371,
+        "llm_any_marker_share_pct": 6.41,
+        "eap_polish_per_1k_mean": 1.347,
+        "proshield_prob_mean": 0.3625,
+        "sent_len_iqr_mean": 11.68,
+        "proshield_5pct_flagged_share": 1.28,
+        "naive_aigc_screen_flag_share_pct": 6.41
+      },
+      "post_2023_llm_era": {
+        "n": 55,
+        "llm_excess_per_1k_mean": 1.429,
+        "llm_any_marker_share_pct": 27.27,
+        "eap_polish_per_1k_mean": 1.536,
+        "proshield_prob_mean": 0.4987,
+        "sent_len_iqr_mean": 11.49,
+        "proshield_5pct_flagged_share": 18.18,
+        "naive_aigc_screen_flag_share_pct": 20.0
+      }
+    },
+    "B6_Taiwan_Elite_AcademiaSinica": {
+      "pre_2023_online_era": {
+        "n": 281,
+        "llm_excess_per_1k_mean": 0.151,
+        "llm_any_marker_share_pct": 2.85,
+        "eap_polish_per_1k_mean": 1.698,
+        "proshield_prob_mean": 0.3618,
+        "sent_len_iqr_mean": 12.34,
+        "proshield_5pct_flagged_share": 4.98,
+        "naive_aigc_screen_flag_share_pct": 11.03
+      },
+      "post_2023_llm_era": {
+        "n": 157,
+        "llm_excess_per_1k_mean": 0.879,
+        "llm_any_marker_share_pct": 15.29,
+        "eap_polish_per_1k_mean": 1.324,
+        "proshield_prob_mean": 0.4718,
+        "sent_len_iqr_mean": 11.42,
+        "proshield_5pct_flagged_share": 15.29,
+        "naive_aigc_screen_flag_share_pct": 13.38
+      }
+    }
+  },
+  "post_2022_break_tests": {
+    "llm_excess_per_1k_delta": 0.875757,
+    "llm_excess_per_1k_pvalue": 0.0,
+    "proshield_prob_delta": 0.130302,
+    "proshield_prob_pvalue": 0.0
+  },
+  "pre_2023_placebo_tests": {
+    "wave0_vs_wave1_1d_cadence": {
+      "delta": 0.021589,
+      "p_value": 0.030559
+    },
+    "nmt_2016_17_vs_2018_19_llm_lexicon": {
+      "delta": 0.03014,
+      "p_value": 0.664523
+    }
+  },
+  "pmc_fulltext_vs_abstract_pairs": [
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2020,
+      "domain": "BioMed",
+      "abs_prob": 0.34978,
+      "ft_prob": 0.00506,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2020,
+      "domain": "BioMed",
+      "abs_prob": 0.31049,
+      "ft_prob": 0.09773,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2022,
+      "domain": "BioMed",
+      "abs_prob": 0.51103,
+      "ft_prob": 0.00306,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2020,
+      "domain": "BioMed",
+      "abs_prob": 0.42878,
+      "ft_prob": 0.00088,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2020,
+      "domain": "BioMed",
+      "abs_prob": 0.32138,
+      "ft_prob": 0.00268,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2019,
+      "domain": "BioMed",
+      "abs_prob": 0.56818,
+      "ft_prob": 0.1003,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2020,
+      "domain": "BioMed",
+      "abs_prob": 0.50109,
+      "ft_prob": 0.00647,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.3989
+    },
+    {
+      "era_tag": "PreLLM_2018_2021",
+      "year": 2019,
+      "domain": "BioMed",
+      "abs_prob": 0.30456,
+      "ft_prob": 0.06312,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.5211
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.57689,
+      "ft_prob": 0.09421,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.51604,
+      "ft_prob": 0.06395,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.60181,
+      "ft_prob": 0.07591,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.8714,
+      "ft_prob": 0.43518,
+      "ft_tier": "ELEVATED_RISK_5PCT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.89844,
+      "ft_prob": 0.41856,
+      "ft_tier": "ELEVATED_RISK_5PCT",
+      "ft_red_1pct_rate": 0.5188,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.20104,
+      "ft_prob": 0.00015,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.1787
+    },
+    {
+      "era_tag": "PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "BioMed",
+      "abs_prob": 0.6971,
+      "ft_prob": 0.57505,
+      "ft_tier": "ELEVATED_RISK_5PCT",
+      "ft_red_1pct_rate": 0.0615,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2021,
+      "domain": "EcoEnv",
+      "abs_prob": 0.18576,
+      "ft_prob": 0.01942,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2021,
+      "domain": "EcoEnv",
+      "abs_prob": 0.2723,
+      "ft_prob": 0.0095,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.8834
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2021,
+      "domain": "EcoEnv",
+      "abs_prob": 0.60437,
+      "ft_prob": 0.00438,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.8847
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2021,
+      "domain": "EcoEnv",
+      "abs_prob": 0.42566,
+      "ft_prob": 0.0029,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2022,
+      "domain": "EcoEnv",
+      "abs_prob": 0.49236,
+      "ft_prob": 0.00314,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2022,
+      "domain": "EcoEnv",
+      "abs_prob": 0.26113,
+      "ft_prob": 0.1464,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PreLLM_2018_2021",
+      "year": 2021,
+      "domain": "EcoEnv",
+      "abs_prob": 0.34311,
+      "ft_prob": 0.00649,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.52799,
+      "ft_prob": 0.00979,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 9.9502,
+      "ft_llm_per_1k": 0.3448
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.6678,
+      "ft_prob": 0.36931,
+      "ft_tier": "ELEVATED_RISK_5PCT",
+      "ft_red_1pct_rate": 0.0552,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.3829
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.59415,
+      "ft_prob": 0.04913,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.1569
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.57177,
+      "ft_prob": 0.38041,
+      "ft_tier": "ELEVATED_RISK_5PCT",
+      "ft_red_1pct_rate": 0.1034,
+      "abs_llm_per_1k": 4.1322,
+      "ft_llm_per_1k": 0.5068
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.29913,
+      "ft_prob": 0.26277,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.48367,
+      "ft_prob": 0.0381,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 0.0
+    },
+    {
+      "era_tag": "Ecology_PostLLM_2024_2026",
+      "year": 2026,
+      "domain": "EcoEnv",
+      "abs_prob": 0.74831,
+      "ft_prob": 0.08109,
+      "ft_tier": "HUMAN_CONSISTENT",
+      "ft_red_1pct_rate": 0.0,
+      "abs_llm_per_1k": 0.0,
+      "ft_llm_per_1k": 1.8852
+    }
+  ],
+  "open_dissertation_etd_probe": {
+    "n_open_crossref_dissertations_scored": 0,
+    "samples": []
+  }
+}

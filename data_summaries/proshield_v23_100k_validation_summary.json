@@ -1,0 +1,256 @@
+{
+  "batched_forward_max_diff_vs_original_v22": 1.5031551781063968e-08,
+  "n_total_clean_unique_100k_pool": 106571,
+  "n_pre_llm_oof_evaluated": 73620,
+  "n_positive_training_anchors": 14180,
+  "overall_pre_llm_oof_specificity": {
+    "n": 73620,
+    "v22_doc_fpr_1pct": 0.69,
+    "v22_doc_fpr_5pct": 3.68,
+    "v22_any_win_fwer_5pct": 4.7,
+    "v23_oof_doc_fpr_1pct": 1.15,
+    "v23_oof_doc_fpr_5pct": 6.17,
+    "v23_oof_any_win_fwer_5pct": 6.43
+  },
+  "pre_llm_fulltext_oof_by_harmonized_genre": {
+    "BriefLetter_Communication": {
+      "n": 4380,
+      "v22_doc_fpr_1pct": 0.66,
+      "v22_doc_fpr_5pct": 3.4,
+      "v22_any_win_fwer_5pct": 1.48,
+      "v23_oof_doc_fpr_1pct": 1.16,
+      "v23_oof_doc_fpr_5pct": 7.72,
+      "v23_oof_any_win_fwer_5pct": 8.49
+    },
+    "ClinicalTrial_MetaAnalysis": {
+      "n": 4114,
+      "v22_doc_fpr_1pct": 0.7,
+      "v22_doc_fpr_5pct": 3.74,
+      "v22_any_win_fwer_5pct": 6.68,
+      "v23_oof_doc_fpr_1pct": 1.09,
+      "v23_oof_doc_fpr_5pct": 5.91,
+      "v23_oof_any_win_fwer_5pct": 5.23
+    },
+    "Empirical_Research": {
+      "n": 53126,
+      "v22_doc_fpr_1pct": 0.59,
+      "v22_doc_fpr_5pct": 3.58,
+      "v22_any_win_fwer_5pct": 4.6,
+      "v23_oof_doc_fpr_1pct": 1.07,
+      "v23_oof_doc_fpr_5pct": 6.18,
+      "v23_oof_any_win_fwer_5pct": 6.55
+    },
+    "Perspective_Thematic": {
+      "n": 1580,
+      "v22_doc_fpr_1pct": 0.44,
+      "v22_doc_fpr_5pct": 2.03,
+      "v22_any_win_fwer_5pct": 3.67,
+      "v23_oof_doc_fpr_1pct": 0.95,
+      "v23_oof_doc_fpr_5pct": 4.18,
+      "v23_oof_any_win_fwer_5pct": 6.2
+    },
+    "Review_Survey": {
+      "n": 5345,
+      "v22_doc_fpr_1pct": 0.86,
+      "v22_doc_fpr_5pct": 5.29,
+      "v22_any_win_fwer_5pct": 9.35,
+      "v23_oof_doc_fpr_1pct": 1.4,
+      "v23_oof_doc_fpr_5pct": 4.45,
+      "v23_oof_any_win_fwer_5pct": 4.43
+    }
+  },
+  "pre_llm_arxiv_compiled_2col_pdfs": {
+    "n": 142,
+    "v22_doc_fpr_1pct": 38.03,
+    "v22_doc_fpr_5pct": 54.93,
+    "v22_any_win_fwer_5pct": 6.34,
+    "v23_oof_doc_fpr_1pct": 4.23,
+    "v23_oof_doc_fpr_5pct": 4.23,
+    "v23_oof_any_win_fwer_5pct": 2.82
+  },
+  "pre_llm_fulltext_oof_by_10_verified_disciplines": {
+    "BioMed_Basic": {
+      "n": 15572,
+      "v22_doc_fpr_1pct": 0.62,
+      "v22_doc_fpr_5pct": 3.22,
+      "v22_any_win_fwer_5pct": 5.37,
+      "v23_oof_doc_fpr_1pct": 1.05,
+      "v23_oof_doc_fpr_5pct": 4.98,
+      "v23_oof_any_win_fwer_5pct": 4.96
+    },
+    "BioMed_Clinical": {
+      "n": 9612,
+      "v22_doc_fpr_1pct": 0.69,
+      "v22_doc_fpr_5pct": 3.44,
+      "v22_any_win_fwer_5pct": 4.38,
+      "v23_oof_doc_fpr_1pct": 1.04,
+      "v23_oof_doc_fpr_5pct": 6.32,
+      "v23_oof_any_win_fwer_5pct": 7.93
+    },
+    "ChemMater": {
+      "n": 7334,
+      "v22_doc_fpr_1pct": 0.65,
+      "v22_doc_fpr_5pct": 4.36,
+      "v22_any_win_fwer_5pct": 4.8,
+      "v23_oof_doc_fpr_1pct": 1.2,
+      "v23_oof_doc_fpr_5pct": 4.73,
+      "v23_oof_any_win_fwer_5pct": 5.93
+    },
+    "CompAI": {
+      "n": 5655,
+      "v22_doc_fpr_1pct": 0.78,
+      "v22_doc_fpr_5pct": 4.46,
+      "v22_any_win_fwer_5pct": 6.77,
+      "v23_oof_doc_fpr_1pct": 1.2,
+      "v23_oof_doc_fpr_5pct": 5.18,
+      "v23_oof_any_win_fwer_5pct": 4.16
+    },
+    "EarthHydro": {
+      "n": 3397,
+      "v22_doc_fpr_1pct": 0.38,
+      "v22_doc_fpr_5pct": 1.97,
+      "v22_any_win_fwer_5pct": 5.8,
+      "v23_oof_doc_fpr_1pct": 1.15,
+      "v23_oof_doc_fpr_5pct": 7.39,
+      "v23_oof_any_win_fwer_5pct": 7.42
+    },
+    "EcoEnv": {
+      "n": 7810,
+      "v22_doc_fpr_1pct": 0.45,
+      "v22_doc_fpr_5pct": 3.07,
+      "v22_any_win_fwer_5pct": 3.6,
+      "v23_oof_doc_fpr_1pct": 0.74,
+      "v23_oof_doc_fpr_5pct": 5.63,
+      "v23_oof_any_win_fwer_5pct": 5.08
+    },
+    "EconMgmt": {
+      "n": 3413,
+      "v22_doc_fpr_1pct": 0.67,
+      "v22_doc_fpr_5pct": 3.72,
+      "v22_any_win_fwer_5pct": 4.92,
+      "v23_oof_doc_fpr_1pct": 1.14,
+      "v23_oof_doc_fpr_5pct": 6.21,
+      "v23_oof_any_win_fwer_5pct": 6.77
+    },
+    "HumSocPsych": {
+      "n": 6687,
+      "v22_doc_fpr_1pct": 0.63,
+      "v22_doc_fpr_5pct": 3.72,
+      "v22_any_win_fwer_5pct": 4.79,
+      "v23_oof_doc_fpr_1pct": 1.82,
+      "v23_oof_doc_fpr_5pct": 5.19,
+      "v23_oof_any_win_fwer_5pct": 5.92
+    },
+    "MathStat": {
+      "n": 4093,
+      "v22_doc_fpr_1pct": 0.71,
+      "v22_doc_fpr_5pct": 5.74,
+      "v22_any_win_fwer_5pct": 3.03,
+      "v23_oof_doc_fpr_1pct": 0.44,
+      "v23_oof_doc_fpr_5pct": 14.12,
+      "v23_oof_any_win_fwer_5pct": 16.52
+    },
+    "PhysEng": {
+      "n": 4972,
+      "v22_doc_fpr_1pct": 0.54,
+      "v22_doc_fpr_5pct": 4.0,
+      "v22_any_win_fwer_5pct": 5.23,
+      "v23_oof_doc_fpr_1pct": 1.23,
+      "v23_oof_doc_fpr_5pct": 6.42,
+      "v23_oof_any_win_fwer_5pct": 4.99
+    }
+  },
+  "pre_llm_oof_by_era": {
+    "E00_Archival_2008_2015": {
+      "n": 16966,
+      "v22_doc_fpr_1pct": 0.42,
+      "v22_doc_fpr_5pct": 2.56,
+      "v22_any_win_fwer_5pct": 2.81,
+      "v23_oof_doc_fpr_1pct": 0.64,
+      "v23_oof_doc_fpr_5pct": 3.87,
+      "v23_oof_any_win_fwer_5pct": 5.42
+    },
+    "E0_Wave0_2016_2019": {
+      "n": 26444,
+      "v22_doc_fpr_1pct": 0.5,
+      "v22_doc_fpr_5pct": 3.52,
+      "v22_any_win_fwer_5pct": 4.01,
+      "v23_oof_doc_fpr_1pct": 0.71,
+      "v23_oof_doc_fpr_5pct": 5.05,
+      "v23_oof_any_win_fwer_5pct": 5.59
+    },
+    "E1_Wave1_2020_2022": {
+      "n": 25135,
+      "v22_doc_fpr_1pct": 0.87,
+      "v22_doc_fpr_5pct": 4.6,
+      "v22_any_win_fwer_5pct": 7.18,
+      "v23_oof_doc_fpr_1pct": 1.83,
+      "v23_oof_doc_fpr_5pct": 8.66,
+      "v23_oof_any_win_fwer_5pct": 7.98
+    }
+  },
+  "external_multi_llm_and_zero_buzzword_benchmarks": {
+    "pooled_multi_family_benchmarks": {
+      "n": 7256,
+      "n_llm": 5370,
+      "n_human": 1886,
+      "v22_roc_auc": 0.9319,
+      "v23_oof_roc_auc": 0.9533,
+      "v22_pr_auc": 0.9664,
+      "v23_oof_pr_auc": 0.9782
+    },
+    "strict_zero_buzzword_stealth_subset": {
+      "n": 6347,
+      "v22_roc_auc": 0.9293,
+      "v23_oof_roc_auc": 0.9532
+    }
+  },
+  "wild_stripped_ai_disclosure_validation": {
+    "note": "All Declaration of Generative AI sections/paragraphs were 100% stripped BEFORE feature extraction & scoring.",
+    "affirmative_ai_disclosed_post2023": {
+      "n": 191,
+      "sent_len_iqr": 14.931,
+      "fixed16_iqr_median": 14.251,
+      "between_sec_iqr_gap": 0.679,
+      "med20_32_share": 0.4006,
+      "fixed16_med20_32_mean": 0.3993,
+      "hollow_ending_rate": 0.0812,
+      "llm_per_1k": 0.277,
+      "llm_any_marker_pct": 50.79,
+      "eap_per_1k": 1.113,
+      "v22_flagged_5pct": 30.89,
+      "v23_oof_flagged_5pct": 71.73,
+      "v23_oof_flagged_1pct": 61.26
+    },
+    "explicit_no_ai_declared_post2023": {
+      "n": 25,
+      "sent_len_iqr": 15.88,
+      "fixed16_iqr_median": 14.77,
+      "between_sec_iqr_gap": 1.11,
+      "med20_32_share": 0.3909,
+      "fixed16_med20_32_mean": 0.3905,
+      "hollow_ending_rate": 0.055,
+      "llm_per_1k": 0.261,
+      "llm_any_marker_pct": 44.0,
+      "eap_per_1k": 1.039,
+      "v22_flagged_5pct": 28.0,
+      "v23_oof_flagged_5pct": 92.0,
+      "v23_oof_flagged_1pct": 64.0
+    },
+    "pre_llm_2016_2022_human_reference": {
+      "n": 51579,
+      "sent_len_iqr": 15.163,
+      "fixed16_iqr_median": 14.536,
+      "between_sec_iqr_gap": 0.559,
+      "med20_32_share": 0.3995,
+      "fixed16_med20_32_mean": 0.3982,
+      "hollow_ending_rate": 0.047,
+      "llm_per_1k": 0.096,
+      "llm_any_marker_pct": 24.81,
+      "eap_per_1k": 1.624,
+      "v22_flagged_5pct": 4.05,
+      "v23_oof_flagged_5pct": 6.81,
+      "v23_oof_flagged_1pct": 1.26
+    }
+  }
+}

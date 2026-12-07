@@ -1,0 +1,831 @@
+{
+  "completed_utc": "2026-12-07T20:23:13.338304+00:00",
+  "cleaning_funnel_c1_to_c4": {
+    "stage_ingestion_and_purging": [
+      {
+        "stage": "SCORE_100K_CLEAN_FULLTEXT",
+        "raw_records_read": 96687,
+        "clean_records_retained": 94911,
+        "purged_by_reason": {
+          "insufficient_clean_prose_words": 15,
+          "contaminated_title_erratum_or_protocol": 438,
+          "too_short_for_v22_narr_floor": 162,
+          "contaminated_xml_type:news": 623,
+          "contaminated_xml_type:correction": 219,
+          "contaminated_xml_type:obituary": 12,
+          "contaminated_xml_type:abstract": 253,
+          "contaminated_xml_type:product-review": 15,
+          "contaminated_xml_type:meeting-report": 14,
+          "contaminated_xml_type:in-brief": 5,
+          "insufficient_clean_sentences": 1,
+          "contaminated_xml_type:retraction": 8,
+          "insufficient_clean_narrative_sentences": 1,
+          "contaminated_xml_type:announcement": 5,
+          "worker_parse_exception": 1,
+          "contaminated_xml_type:book-review": 1,
+          "contaminated_xml_type:expression-of-concern": 1,
+          "contaminated_xml_type:addendum": 1,
+          "contaminated_xml_type:calendar": 1
+        }
+      },
+      {
+        "stage": "SCORE_EXT_BENCH",
+        "raw_records_read": 7572,
+        "clean_records_retained": 7400,
+        "purged_by_reason": {
+          "too_short_for_v22_narr_floor": 169,
+          "insufficient_clean_prose_words": 1,
+          "insufficient_clean_sentences": 2
+        }
+      },
+      {
+        "stage": "SCORE_7C_24K_CLEAN_ABS",
+        "raw_records_read": 5184,
+        "clean_records_retained": 5129,
+        "purged_by_reason": {
+          "too_short_for_v22_narr_floor": 35,
+          "contaminated_title_erratum_or_protocol": 19,
+          "insufficient_clean_sentences": 1
+        }
+      }
+    ],
+    "within_cohort_duplicates_removed": 73,
+    "cross_cohort_ft_vs_7c_duplicates_prevented": 796,
+    "net_clean_unique_documents_total": 106571,
+    "transition_window_2022_11_to_2023_06_quarantined": 1353,
+    "clean_pre_vs_post_analytic_pool_excluding_quarantine": 105218,
+    "total_backmatter_boilerplate_sections_stripped": 42927,
+    "total_ai_disclosure_sections_detected_and_stripped": 216,
+    "total_latex_mathml_artifacts_scrubbed": 1622499,
+    "total_harvard_and_vancouver_citations_equalized": 3208972,
+    "noisy_query_to_harmonized_genre_reclassifications_top15": {
+      "Review_Survey -> Empirical_Research": 15781,
+      "BriefLetter_Communication -> Empirical_Research": 9031,
+      "Perspective_Thematic -> Empirical_Research": 4632,
+      "Empirical_Research -> BriefLetter_Communication": 2640,
+      "Empirical_Research -> Review_Survey": 2527,
+      "Perspective_Thematic -> Review_Survey": 585,
+      "Empirical_Research -> ClinicalTrial_MetaAnalysis": 555,
+      "ClinicalTrial_MetaAnalysis -> Empirical_Research": 540,
+      "BriefLetter_Communication -> Review_Survey": 482,
+      "Empirical_Research -> Perspective_Thematic": 332,
+      "Review_Survey -> BriefLetter_Communication": 105,
+      "BriefLetter_Communication -> ClinicalTrial_MetaAnalysis": 86,
+      "BriefLetter_Communication -> Perspective_Thematic": 76,
+      "Review_Survey -> ClinicalTrial_MetaAnalysis": 60,
+      "ClinicalTrial_MetaAnalysis -> Review_Survey": 38
+    }
+  },
+  "econometric_debiasing_b1_to_b4": {
+    "global_fulltext_raw_vs_journal_genre_fe_vs_reweighted": {
+      "sent_len_iqr": {
+        "outcome": "sent_len_iqr",
+        "n_pre_2016_2022": 51579,
+        "n_post_2023_2026": 25204,
+        "raw_pre_mean": 15.1633,
+        "raw_post_mean": 14.2515,
+        "raw_unadjusted_delta": -0.9118,
+        "within_journal_x_genre_fe_delta": -0.892,
+        "n_shared_journal_x_genre_cells": 434,
+        "covariate_balanced_reweighted_delta": -0.7954,
+        "n_shared_covariate_strata": 182
+      },
+      "fixed16_iqr_median": {
+        "outcome": "fixed16_iqr_median",
+        "n_pre_2016_2022": 51482,
+        "n_post_2023_2026": 25185,
+        "raw_pre_mean": 14.5361,
+        "raw_post_mean": 13.5779,
+        "raw_unadjusted_delta": -0.9582,
+        "within_journal_x_genre_fe_delta": -0.8545,
+        "n_shared_journal_x_genre_cells": 433,
+        "covariate_balanced_reweighted_delta": -0.8725,
+        "n_shared_covariate_strata": 181
+      },
+      "fixed16_med20_32_mean": {
+        "outcome": "fixed16_med20_32_mean",
+        "n_pre_2016_2022": 51482,
+        "n_post_2023_2026": 25185,
+        "raw_pre_mean": 0.3983,
+        "raw_post_mean": 0.4225,
+        "raw_unadjusted_delta": 0.0242,
+        "within_journal_x_genre_fe_delta": 0.0212,
+        "n_shared_journal_x_genre_cells": 433,
+        "covariate_balanced_reweighted_delta": 0.0222,
+        "n_shared_covariate_strata": 181
+      },
+      "between_sec_iqr_gap": {
+        "outcome": "between_sec_iqr_gap",
+        "n_pre_2016_2022": 51482,
+        "n_post_2023_2026": 25185,
+        "raw_pre_mean": 0.5587,
+        "raw_post_mean": 0.6706,
+        "raw_unadjusted_delta": 0.1119,
+        "within_journal_x_genre_fe_delta": 0.061,
+        "n_shared_journal_x_genre_cells": 433,
+        "covariate_balanced_reweighted_delta": 0.0823,
+        "n_shared_covariate_strata": 181
+      },
+      "v23_flag_5pct": {
+        "outcome": "v23_flag_5pct",
+        "n_pre_2016_2022": 51579,
+        "n_post_2023_2026": 25204,
+        "raw_pre_mean": 0.0681,
+        "raw_post_mean": 0.7064,
+        "raw_unadjusted_delta": 0.6382,
+        "within_journal_x_genre_fe_delta": 0.6108,
+        "n_shared_journal_x_genre_cells": 434,
+        "covariate_balanced_reweighted_delta": 0.6035,
+        "n_shared_covariate_strata": 182
+      },
+      "llm_per_1k": {
+        "outcome": "llm_per_1k",
+        "n_pre_2016_2022": 51579,
+        "n_post_2023_2026": 25204,
+        "raw_pre_mean": 0.0959,
+        "raw_post_mean": 0.2977,
+        "raw_unadjusted_delta": 0.2018,
+        "within_journal_x_genre_fe_delta": 0.1747,
+        "n_shared_journal_x_genre_cells": 434,
+        "covariate_balanced_reweighted_delta": 0.201,
+        "n_shared_covariate_strata": 182
+      }
+    },
+    "by_10_verified_disciplines_fe_and_reweighted": {
+      "BioMed_Basic": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 14269,
+          "n_post_2023_2026": 7034,
+          "raw_pre_mean": 15.2444,
+          "raw_post_mean": 14.227,
+          "raw_unadjusted_delta": -1.0174,
+          "within_journal_x_genre_fe_delta": -0.5974,
+          "n_shared_journal_x_genre_cells": 208,
+          "covariate_balanced_reweighted_delta": -1.0051,
+          "n_shared_covariate_strata": 26
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 14244,
+          "n_post_2023_2026": 7031,
+          "raw_pre_mean": 14.7047,
+          "raw_post_mean": 13.511,
+          "raw_unadjusted_delta": -1.1937,
+          "within_journal_x_genre_fe_delta": -0.6806,
+          "n_shared_journal_x_genre_cells": 207,
+          "covariate_balanced_reweighted_delta": -1.0961,
+          "n_shared_covariate_strata": 25
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 14269,
+          "n_post_2023_2026": 7034,
+          "raw_pre_mean": 0.0503,
+          "raw_post_mean": 0.7344,
+          "raw_unadjusted_delta": 0.6841,
+          "within_journal_x_genre_fe_delta": 0.5888,
+          "n_shared_journal_x_genre_cells": 208,
+          "covariate_balanced_reweighted_delta": 0.6681,
+          "n_shared_covariate_strata": 26
+        }
+      },
+      "BioMed_Clinical": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 6721,
+          "n_post_2023_2026": 4103,
+          "raw_pre_mean": 15.6251,
+          "raw_post_mean": 15.0119,
+          "raw_unadjusted_delta": -0.6132,
+          "within_journal_x_genre_fe_delta": -0.5063,
+          "n_shared_journal_x_genre_cells": 70,
+          "covariate_balanced_reweighted_delta": -0.5255,
+          "n_shared_covariate_strata": 30
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 6699,
+          "n_post_2023_2026": 4097,
+          "raw_pre_mean": 15.2398,
+          "raw_post_mean": 14.4902,
+          "raw_unadjusted_delta": -0.7496,
+          "within_journal_x_genre_fe_delta": -0.536,
+          "n_shared_journal_x_genre_cells": 70,
+          "covariate_balanced_reweighted_delta": -0.6534,
+          "n_shared_covariate_strata": 30
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 6721,
+          "n_post_2023_2026": 4103,
+          "raw_pre_mean": 0.0723,
+          "raw_post_mean": 0.6649,
+          "raw_unadjusted_delta": 0.5926,
+          "within_journal_x_genre_fe_delta": 0.5179,
+          "n_shared_journal_x_genre_cells": 70,
+          "covariate_balanced_reweighted_delta": 0.561,
+          "n_shared_covariate_strata": 30
+        }
+      },
+      "ChemMater": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 5138,
+          "n_post_2023_2026": 2390,
+          "raw_pre_mean": 15.726,
+          "raw_post_mean": 14.8,
+          "raw_unadjusted_delta": -0.926,
+          "within_journal_x_genre_fe_delta": -0.9645,
+          "n_shared_journal_x_genre_cells": 38,
+          "covariate_balanced_reweighted_delta": -0.9044,
+          "n_shared_covariate_strata": 18
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 5119,
+          "n_post_2023_2026": 2390,
+          "raw_pre_mean": 15.1739,
+          "raw_post_mean": 14.1783,
+          "raw_unadjusted_delta": -0.9956,
+          "within_journal_x_genre_fe_delta": -1.0217,
+          "n_shared_journal_x_genre_cells": 38,
+          "covariate_balanced_reweighted_delta": -0.9575,
+          "n_shared_covariate_strata": 18
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 5138,
+          "n_post_2023_2026": 2390,
+          "raw_pre_mean": 0.0541,
+          "raw_post_mean": 0.7498,
+          "raw_unadjusted_delta": 0.6957,
+          "within_journal_x_genre_fe_delta": 0.6928,
+          "n_shared_journal_x_genre_cells": 38,
+          "covariate_balanced_reweighted_delta": 0.6982,
+          "n_shared_covariate_strata": 18
+        }
+      },
+      "CompAI": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 3849,
+          "n_post_2023_2026": 2150,
+          "raw_pre_mean": 13.8875,
+          "raw_post_mean": 13.2842,
+          "raw_unadjusted_delta": -0.6033,
+          "within_journal_x_genre_fe_delta": -0.4996,
+          "n_shared_journal_x_genre_cells": 31,
+          "covariate_balanced_reweighted_delta": -0.548,
+          "n_shared_covariate_strata": 16
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 3844,
+          "n_post_2023_2026": 2148,
+          "raw_pre_mean": 13.3055,
+          "raw_post_mean": 12.5968,
+          "raw_unadjusted_delta": -0.7087,
+          "within_journal_x_genre_fe_delta": -0.6542,
+          "n_shared_journal_x_genre_cells": 31,
+          "covariate_balanced_reweighted_delta": -0.6384,
+          "n_shared_covariate_strata": 16
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 3849,
+          "n_post_2023_2026": 2150,
+          "raw_pre_mean": 0.0611,
+          "raw_post_mean": 0.7451,
+          "raw_unadjusted_delta": 0.6841,
+          "within_journal_x_genre_fe_delta": 0.688,
+          "n_shared_journal_x_genre_cells": 31,
+          "covariate_balanced_reweighted_delta": 0.6574,
+          "n_shared_covariate_strata": 16
+        }
+      },
+      "EarthHydro": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 2109,
+          "n_post_2023_2026": 983,
+          "raw_pre_mean": 15.8649,
+          "raw_post_mean": 15.0031,
+          "raw_unadjusted_delta": -0.8618,
+          "within_journal_x_genre_fe_delta": -1.1034,
+          "n_shared_journal_x_genre_cells": 14,
+          "covariate_balanced_reweighted_delta": -1.0047,
+          "n_shared_covariate_strata": 14
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 2098,
+          "n_post_2023_2026": 978,
+          "raw_pre_mean": 15.2759,
+          "raw_post_mean": 14.1736,
+          "raw_unadjusted_delta": -1.1023,
+          "within_journal_x_genre_fe_delta": -1.2535,
+          "n_shared_journal_x_genre_cells": 14,
+          "covariate_balanced_reweighted_delta": -1.1383,
+          "n_shared_covariate_strata": 14
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 2109,
+          "n_post_2023_2026": 983,
+          "raw_pre_mean": 0.0982,
+          "raw_post_mean": 0.6236,
+          "raw_unadjusted_delta": 0.5255,
+          "within_journal_x_genre_fe_delta": 0.5697,
+          "n_shared_journal_x_genre_cells": 14,
+          "covariate_balanced_reweighted_delta": 0.5111,
+          "n_shared_covariate_strata": 14
+        }
+      },
+      "EcoEnv": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 5362,
+          "n_post_2023_2026": 2669,
+          "raw_pre_mean": 14.9349,
+          "raw_post_mean": 13.8277,
+          "raw_unadjusted_delta": -1.1073,
+          "within_journal_x_genre_fe_delta": -1.3114,
+          "n_shared_journal_x_genre_cells": 36,
+          "covariate_balanced_reweighted_delta": -0.9468,
+          "n_shared_covariate_strata": 19
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 5358,
+          "n_post_2023_2026": 2668,
+          "raw_pre_mean": 14.1209,
+          "raw_post_mean": 13.178,
+          "raw_unadjusted_delta": -0.9429,
+          "within_journal_x_genre_fe_delta": -0.9436,
+          "n_shared_journal_x_genre_cells": 36,
+          "covariate_balanced_reweighted_delta": -0.95,
+          "n_shared_covariate_strata": 19
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 5362,
+          "n_post_2023_2026": 2669,
+          "raw_pre_mean": 0.0683,
+          "raw_post_mean": 0.6842,
+          "raw_unadjusted_delta": 0.6159,
+          "within_journal_x_genre_fe_delta": 0.6275,
+          "n_shared_journal_x_genre_cells": 36,
+          "covariate_balanced_reweighted_delta": 0.6057,
+          "n_shared_covariate_strata": 19
+        }
+      },
+      "EconMgmt": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 2263,
+          "n_post_2023_2026": 1175,
+          "raw_pre_mean": 14.8295,
+          "raw_post_mean": 13.7838,
+          "raw_unadjusted_delta": -1.0457,
+          "within_journal_x_genre_fe_delta": -0.7392,
+          "n_shared_journal_x_genre_cells": 16,
+          "covariate_balanced_reweighted_delta": -0.9262,
+          "n_shared_covariate_strata": 14
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 2262,
+          "n_post_2023_2026": 1175,
+          "raw_pre_mean": 14.1448,
+          "raw_post_mean": 13.0791,
+          "raw_unadjusted_delta": -1.0656,
+          "within_journal_x_genre_fe_delta": -0.7145,
+          "n_shared_journal_x_genre_cells": 16,
+          "covariate_balanced_reweighted_delta": -0.937,
+          "n_shared_covariate_strata": 14
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 2263,
+          "n_post_2023_2026": 1175,
+          "raw_pre_mean": 0.0809,
+          "raw_post_mean": 0.6332,
+          "raw_unadjusted_delta": 0.5523,
+          "within_journal_x_genre_fe_delta": 0.4563,
+          "n_shared_journal_x_genre_cells": 16,
+          "covariate_balanced_reweighted_delta": 0.5073,
+          "n_shared_covariate_strata": 14
+        }
+      },
+      "HumSocPsych": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 4537,
+          "n_post_2023_2026": 1746,
+          "raw_pre_mean": 15.2122,
+          "raw_post_mean": 13.9542,
+          "raw_unadjusted_delta": -1.258,
+          "within_journal_x_genre_fe_delta": -1.0979,
+          "n_shared_journal_x_genre_cells": 24,
+          "covariate_balanced_reweighted_delta": -0.5984,
+          "n_shared_covariate_strata": 16
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 4534,
+          "n_post_2023_2026": 1745,
+          "raw_pre_mean": 14.4505,
+          "raw_post_mean": 13.1474,
+          "raw_unadjusted_delta": -1.3031,
+          "within_journal_x_genre_fe_delta": -1.1057,
+          "n_shared_journal_x_genre_cells": 24,
+          "covariate_balanced_reweighted_delta": -0.6424,
+          "n_shared_covariate_strata": 16
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 4537,
+          "n_post_2023_2026": 1746,
+          "raw_pre_mean": 0.0648,
+          "raw_post_mean": 0.7629,
+          "raw_unadjusted_delta": 0.6981,
+          "within_journal_x_genre_fe_delta": 0.691,
+          "n_shared_journal_x_genre_cells": 24,
+          "covariate_balanced_reweighted_delta": 0.4895,
+          "n_shared_covariate_strata": 16
+        }
+      },
+      "MathStat": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 3428,
+          "n_post_2023_2026": 1090,
+          "raw_pre_mean": 15.0636,
+          "raw_post_mean": 14.5144,
+          "raw_unadjusted_delta": -0.5491,
+          "within_journal_x_genre_fe_delta": -0.8514,
+          "n_shared_journal_x_genre_cells": 8,
+          "covariate_balanced_reweighted_delta": -0.1336,
+          "n_shared_covariate_strata": 12
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 3425,
+          "n_post_2023_2026": 1089,
+          "raw_pre_mean": 13.885,
+          "raw_post_mean": 13.8489,
+          "raw_unadjusted_delta": -0.0361,
+          "within_journal_x_genre_fe_delta": 0.0004,
+          "n_shared_journal_x_genre_cells": 8,
+          "covariate_balanced_reweighted_delta": -0.2071,
+          "n_shared_covariate_strata": 12
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 3428,
+          "n_post_2023_2026": 1090,
+          "raw_pre_mean": 0.1289,
+          "raw_post_mean": 0.6275,
+          "raw_unadjusted_delta": 0.4986,
+          "within_journal_x_genre_fe_delta": 0.4526,
+          "n_shared_journal_x_genre_cells": 8,
+          "covariate_balanced_reweighted_delta": 0.4612,
+          "n_shared_covariate_strata": 12
+        }
+      },
+      "PhysEng": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 3903,
+          "n_post_2023_2026": 1864,
+          "raw_pre_mean": 14.7478,
+          "raw_post_mean": 13.7126,
+          "raw_unadjusted_delta": -1.0352,
+          "within_journal_x_genre_fe_delta": -1.3404,
+          "n_shared_journal_x_genre_cells": 21,
+          "covariate_balanced_reweighted_delta": -0.9822,
+          "n_shared_covariate_strata": 17
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 3899,
+          "n_post_2023_2026": 1864,
+          "raw_pre_mean": 14.1582,
+          "raw_post_mean": 13.0047,
+          "raw_unadjusted_delta": -1.1536,
+          "within_journal_x_genre_fe_delta": -1.4096,
+          "n_shared_journal_x_genre_cells": 21,
+          "covariate_balanced_reweighted_delta": -1.0932,
+          "n_shared_covariate_strata": 17
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 3903,
+          "n_post_2023_2026": 1864,
+          "raw_pre_mean": 0.0779,
+          "raw_post_mean": 0.706,
+          "raw_unadjusted_delta": 0.6281,
+          "within_journal_x_genre_fe_delta": 0.5966,
+          "n_shared_journal_x_genre_cells": 21,
+          "covariate_balanced_reweighted_delta": 0.6157,
+          "n_shared_covariate_strata": 17
+        }
+      }
+    },
+    "by_5_harmonized_genres_fe_and_reweighted": {
+      "BriefLetter_Communication": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 3282,
+          "n_post_2023_2026": 1120,
+          "raw_pre_mean": 14.4239,
+          "raw_post_mean": 15.0911,
+          "raw_unadjusted_delta": 0.6672,
+          "within_journal_x_genre_fe_delta": -0.3619,
+          "n_shared_journal_x_genre_cells": 27,
+          "covariate_balanced_reweighted_delta": 0.2196,
+          "n_shared_covariate_strata": 44
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 3221,
+          "n_post_2023_2026": 1106,
+          "raw_pre_mean": 14.6042,
+          "raw_post_mean": 15.4245,
+          "raw_unadjusted_delta": 0.8203,
+          "within_journal_x_genre_fe_delta": -0.3586,
+          "n_shared_journal_x_genre_cells": 26,
+          "covariate_balanced_reweighted_delta": 0.5267,
+          "n_shared_covariate_strata": 43
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 3282,
+          "n_post_2023_2026": 1120,
+          "raw_pre_mean": 0.0774,
+          "raw_post_mean": 0.3616,
+          "raw_unadjusted_delta": 0.2842,
+          "within_journal_x_genre_fe_delta": 0.2279,
+          "n_shared_journal_x_genre_cells": 27,
+          "covariate_balanced_reweighted_delta": 0.3396,
+          "n_shared_covariate_strata": 44
+        }
+      },
+      "ClinicalTrial_MetaAnalysis": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 3182,
+          "n_post_2023_2026": 2377,
+          "raw_pre_mean": 15.1557,
+          "raw_post_mean": 14.2562,
+          "raw_unadjusted_delta": -0.8995,
+          "within_journal_x_genre_fe_delta": -0.6099,
+          "n_shared_journal_x_genre_cells": 37,
+          "covariate_balanced_reweighted_delta": -0.8644,
+          "n_shared_covariate_strata": 20
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 3182,
+          "n_post_2023_2026": 2376,
+          "raw_pre_mean": 14.4217,
+          "raw_post_mean": 13.4376,
+          "raw_unadjusted_delta": -0.9841,
+          "within_journal_x_genre_fe_delta": -0.6966,
+          "n_shared_journal_x_genre_cells": 37,
+          "covariate_balanced_reweighted_delta": -0.9525,
+          "n_shared_covariate_strata": 20
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 3182,
+          "n_post_2023_2026": 2377,
+          "raw_pre_mean": 0.0663,
+          "raw_post_mean": 0.6925,
+          "raw_unadjusted_delta": 0.6262,
+          "within_journal_x_genre_fe_delta": 0.6287,
+          "n_shared_journal_x_genre_cells": 37,
+          "covariate_balanced_reweighted_delta": 0.626,
+          "n_shared_covariate_strata": 20
+        }
+      },
+      "Empirical_Research": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 40009,
+          "n_post_2023_2026": 18903,
+          "raw_pre_mean": 15.1596,
+          "raw_post_mean": 14.2152,
+          "raw_unadjusted_delta": -0.9444,
+          "within_journal_x_genre_fe_delta": -0.8467,
+          "n_shared_journal_x_genre_cells": 292,
+          "covariate_balanced_reweighted_delta": -0.8443,
+          "n_shared_covariate_strata": 47
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 40009,
+          "n_post_2023_2026": 18903,
+          "raw_pre_mean": 14.5185,
+          "raw_post_mean": 13.4707,
+          "raw_unadjusted_delta": -1.0478,
+          "within_journal_x_genre_fe_delta": -0.9123,
+          "n_shared_journal_x_genre_cells": 292,
+          "covariate_balanced_reweighted_delta": -0.9389,
+          "n_shared_covariate_strata": 47
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 40009,
+          "n_post_2023_2026": 18903,
+          "raw_pre_mean": 0.0694,
+          "raw_post_mean": 0.719,
+          "raw_unadjusted_delta": 0.6496,
+          "within_journal_x_genre_fe_delta": 0.6244,
+          "n_shared_journal_x_genre_cells": 292,
+          "covariate_balanced_reweighted_delta": 0.6094,
+          "n_shared_covariate_strata": 47
+        }
+      },
+      "Perspective_Thematic": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 1075,
+          "n_post_2023_2026": 488,
+          "raw_pre_mean": 17.8047,
+          "raw_post_mean": 13.1839,
+          "raw_unadjusted_delta": -4.6207,
+          "within_journal_x_genre_fe_delta": -6.7192,
+          "n_shared_journal_x_genre_cells": 20,
+          "covariate_balanced_reweighted_delta": -1.8258,
+          "n_shared_covariate_strata": 38
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 1043,
+          "n_post_2023_2026": 484,
+          "raw_pre_mean": 14.8253,
+          "raw_post_mean": 13.0811,
+          "raw_unadjusted_delta": -1.7442,
+          "within_journal_x_genre_fe_delta": -1.646,
+          "n_shared_journal_x_genre_cells": 20,
+          "covariate_balanced_reweighted_delta": -1.9406,
+          "n_shared_covariate_strata": 38
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 1075,
+          "n_post_2023_2026": 488,
+          "raw_pre_mean": 0.0484,
+          "raw_post_mean": 0.7049,
+          "raw_unadjusted_delta": 0.6565,
+          "within_journal_x_genre_fe_delta": 0.6655,
+          "n_shared_journal_x_genre_cells": 20,
+          "covariate_balanced_reweighted_delta": 0.6416,
+          "n_shared_covariate_strata": 38
+        }
+      },
+      "Review_Survey": {
+        "whole_doc_iqr": {
+          "outcome": "sent_len_iqr",
+          "n_pre_2016_2022": 4031,
+          "n_post_2023_2026": 2316,
+          "raw_pre_mean": 15.1036,
+          "raw_post_mean": 14.362,
+          "raw_unadjusted_delta": -0.7416,
+          "within_journal_x_genre_fe_delta": -0.4971,
+          "n_shared_journal_x_genre_cells": 58,
+          "covariate_balanced_reweighted_delta": -0.6842,
+          "n_shared_covariate_strata": 33
+        },
+        "length_invariant_fixed16_iqr": {
+          "outcome": "fixed16_iqr_median",
+          "n_pre_2016_2022": 4027,
+          "n_post_2023_2026": 2316,
+          "raw_pre_mean": 14.6724,
+          "raw_post_mean": 13.8192,
+          "raw_unadjusted_delta": -0.8532,
+          "within_journal_x_genre_fe_delta": -0.5653,
+          "n_shared_journal_x_genre_cells": 58,
+          "covariate_balanced_reweighted_delta": -0.8176,
+          "n_shared_covariate_strata": 33
+        },
+        "v23_flag_5pct": {
+          "outcome": "v23_flag_5pct",
+          "n_pre_2016_2022": 4031,
+          "n_post_2023_2026": 2316,
+          "raw_pre_mean": 0.0541,
+          "raw_post_mean": 0.7841,
+          "raw_unadjusted_delta": 0.73,
+          "within_journal_x_genre_fe_delta": 0.6791,
+          "n_shared_journal_x_genre_cells": 58,
+          "covariate_balanced_reweighted_delta": 0.6961,
+          "n_shared_covariate_strata": 33
+        }
+      }
+    },
+    "zero_lag_received_date_subcohort_sensitivity": {
+      "n_received_date_verified_fulltexts": 27316,
+      "overall_fixed16_iqr": {
+        "outcome": "fixed16_iqr_median",
+        "n_pre_2016_2022": 14511,
+        "n_post_2023_2026": 5842,
+        "raw_pre_mean": 14.2657,
+        "raw_post_mean": 13.7295,
+        "raw_unadjusted_delta": -0.5362,
+        "within_journal_x_genre_fe_delta": -0.9303,
+        "n_shared_journal_x_genre_cells": 63,
+        "covariate_balanced_reweighted_delta": -0.5396,
+        "n_shared_covariate_strata": 51
+      },
+      "overall_v23_flag_5pct": {
+        "outcome": "v23_flag_5pct",
+        "n_pre_2016_2022": 14526,
+        "n_post_2023_2026": 5848,
+        "raw_pre_mean": 0.0573,
+        "raw_post_mean": 0.5976,
+        "raw_unadjusted_delta": 0.5403,
+        "within_journal_x_genre_fe_delta": 0.5241,
+        "n_shared_journal_x_genre_cells": 63,
+        "covariate_balanced_reweighted_delta": 0.465,
+        "n_shared_covariate_strata": 51
+      },
+      "slow_review_econ_soc_eco_subcohort": {
+        "outcome": "fixed16_iqr_median",
+        "n_pre_2016_2022": 5266,
+        "n_post_2023_2026": 1624,
+        "raw_pre_mean": 14.0861,
+        "raw_post_mean": 13.2497,
+        "raw_unadjusted_delta": -0.8364,
+        "within_journal_x_genre_fe_delta": -0.5841,
+        "n_shared_journal_x_genre_cells": 26,
+        "covariate_balanced_reweighted_delta": -0.4264,
+        "n_shared_covariate_strata": 19
+      }
+    },
+    "quarantined_transition_window_profile": {
+      "n": 1353,
+      "sent_len_iqr": 15.582,
+      "fixed16_iqr_median": 15.952,
+      "between_sec_iqr_gap": 0.355,
+      "med20_32_share": 0.3885,
+      "fixed16_med20_32_mean": 0.3873,
+      "hollow_ending_rate": 0.0403,
+      "llm_per_1k": 0.117,
+      "llm_any_marker_pct": 21.66,
+      "eap_per_1k": 1.819,
+      "v22_flagged_5pct": 4.51,
+      "v23_oof_flagged_5pct": 9.31,
+      "v23_oof_flagged_1pct": 1.85
+    },
+    "stripped_ai_disclosure_wild_groundtruth_check": {
+      "note": "All Declaration of Generative AI sections/paragraphs were 100% stripped BEFORE feature extraction & scoring.",
+      "affirmative_ai_disclosed_post2023": {
+        "n": 191,
+        "sent_len_iqr": 14.931,
+        "fixed16_iqr_median": 14.251,
+        "between_sec_iqr_gap": 0.679,
+        "med20_32_share": 0.4006,
+        "fixed16_med20_32_mean": 0.3993,
+        "hollow_ending_rate": 0.0812,
+        "llm_per_1k": 0.277,
+        "llm_any_marker_pct": 50.79,
+        "eap_per_1k": 1.113,
+        "v22_flagged_5pct": 30.89,
+        "v23_oof_flagged_5pct": 71.73,
+        "v23_oof_flagged_1pct": 61.26
+      },
+      "explicit_no_ai_declared_post2023": {
+        "n": 25,
+        "sent_len_iqr": 15.88,
+        "fixed16_iqr_median": 14.77,
+        "between_sec_iqr_gap": 1.11,
+        "med20_32_share": 0.3909,
+        "fixed16_med20_32_mean": 0.3905,
+        "hollow_ending_rate": 0.055,
+        "llm_per_1k": 0.261,
+        "llm_any_marker_pct": 44.0,
+        "eap_per_1k": 1.039,
+        "v22_flagged_5pct": 28.0,
+        "v23_oof_flagged_5pct": 92.0,
+        "v23_oof_flagged_1pct": 64.0
+      },
+      "pre_llm_2016_2022_human_reference": {
+        "n": 51579,
+        "sent_len_iqr": 15.163,
+        "fixed16_iqr_median": 14.536,
+        "between_sec_iqr_gap": 0.559,
+        "med20_32_share": 0.3995,
+        "fixed16_med20_32_mean": 0.3982,
+        "hollow_ending_rate": 0.047,
+        "llm_per_1k": 0.096,
+        "llm_any_marker_pct": 24.81,
+        "eap_per_1k": 1.624,
+        "v22_flagged_5pct": 4.05,
+        "v23_oof_flagged_5pct": 6.81,
+        "v23_oof_flagged_1pct": 1.26
+      }
+    }
+  }
+}

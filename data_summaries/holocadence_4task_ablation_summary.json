@@ -1,0 +1,119 @@
+{
+  "n_total_documents_encoded": 1647,
+  "n_disjoint_outer_clusters": 24,
+  "n_distinct_pre_llm_research_labs": 18,
+  "label_flip_drift_max_abs": 0.0,
+  "overall_mean_auroc_across_24_clusters": {
+    "M1_Lexical_EAP": 0.7561,
+    "M2_ProseShield_12Scalar": 0.7461,
+    "M3_Flat_Symbolic_Bag": 0.7365,
+    "M4_HoloCadence_1D": 0.7854
+  },
+  "four_task_breakdown": {
+    "T1_Hybrid_HumanLLM": {
+      "description": "Task 1: Zero-Buzzword Human-LLM Hybrid / Section-Spliced Detection",
+      "n_outer_clusters": 6,
+      "auroc_by_model_rung": {
+        "M1_Lexical_EAP": 0.7162,
+        "M2_ProseShield_12Scalar": 0.9064,
+        "M3_Flat_Symbolic_Bag": 0.7604,
+        "M4_HoloCadence_1D": 0.9923
+      },
+      "error_reduction_vs_ProseShield12_pct": 91.73
+    },
+    "T2_DiachronicManifold": {
+      "description": "Task 2: Out-of-Discipline Diachronic 1D Prose Manifold Separation",
+      "n_outer_clusters": 6,
+      "auroc_by_model_rung": {
+        "M1_Lexical_EAP": 0.7891,
+        "M2_ProseShield_12Scalar": 0.5181,
+        "M3_Flat_Symbolic_Bag": 0.6322,
+        "M4_HoloCadence_1D": 0.6018
+      },
+      "error_reduction_vs_ProseShield12_pct": 17.38
+    },
+    "T3_AuthorFingerprint": {
+      "description": "Task 3: Author/Research-Group Cross-Paper Syntactic Fingerprinting",
+      "n_outer_clusters": 6,
+      "auroc_by_model_rung": {
+        "M1_Lexical_EAP": 0.541,
+        "M2_ProseShield_12Scalar": 0.5815,
+        "M3_Flat_Symbolic_Bag": 0.5538,
+        "M4_HoloCadence_1D": 0.5483
+      },
+      "error_reduction_vs_ProseShield12_pct": -7.95
+    },
+    "T4_Stealth_AIGC": {
+      "description": "Task 4: Zero-Buzzword Multi-LLM Generalizable AIGC Detection",
+      "n_outer_clusters": 6,
+      "auroc_by_model_rung": {
+        "M1_Lexical_EAP": 0.9781,
+        "M2_ProseShield_12Scalar": 0.9782,
+        "M3_Flat_Symbolic_Bag": 0.9997,
+        "M4_HoloCadence_1D": 0.9992
+      },
+      "error_reduction_vs_ProseShield12_pct": 96.5
+    }
+  },
+  "uploaded_2019_2024_research_group_fingerprint_audit": {
+    "n_fulltext_md_papers": 24,
+    "n_pre_2022_human_papers": 16,
+    "n_post_2023_papers": 8,
+    "pre_2022_mean_ cosine_dist_from_lab_centroid": 1.2418,
+    "pre_2022_mean_cosine_distance_from_lab_fingerprint": 1.2418,
+    "post_2023_mean_cosine_distance_from_lab_fingerprint": 1.2903,
+    "post_2023_ai_flagged_papers_fingerprint_dist": null,
+    "post_2023_human_consistent_papers_fingerprint_dist": 1.2903,
+    "pre_2022_mean_holocadence_ai_prob": 0.027,
+    "post_2023_mean_holocadence_ai_prob": 0.0755,
+    "top_drifted_post2023_papers": [
+      {
+        "paper": "2024_SCI_17",
+        "year": 2024,
+        "fingerprint_cosine_dist": 1.4639,
+        "ai_prob": 0.0117
+      },
+      {
+        "paper": "2024_SCI_16",
+        "year": 2024,
+        "fingerprint_cosine_dist": 1.4573,
+        "ai_prob": 0.0798
+      },
+      {
+        "paper": "2024_SCI_18",
+        "year": 2024,
+        "fingerprint_cosine_dist": 1.3559,
+        "ai_prob": 0.3824
+      },
+      {
+        "paper": "2023_SCI_03",
+        "year": 2023,
+        "fingerprint_cosine_dist": 1.3548,
+        "ai_prob": 0.0296
+      },
+      {
+        "paper": "2023_SCI_09",
+        "year": 2023,
+        "fingerprint_cosine_dist": 1.3208,
+        "ai_prob": 0.0028
+      }
+    ]
+  },
+  "task3_nyquist_sentence_budget_law": {
+    "W8_Short_Abstract": {
+      "sentence_budget_W": 8,
+      "n_disjoint_lab_profiles": 36,
+      "lexicon_blind_verification_auroc": 0.6029
+    },
+    "W24_Extended_Section": {
+      "sentence_budget_W": 24,
+      "n_disjoint_lab_profiles": 36,
+      "lexicon_blind_verification_auroc": 0.845
+    },
+    "W50_FullText_Scale": {
+      "sentence_budget_W": 50,
+      "n_disjoint_lab_profiles": 36,
+      "lexicon_blind_verification_auroc": 0.908
+    }
+  }
+}

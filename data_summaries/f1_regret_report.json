@@ -1,0 +1,136 @@
+{
+  "stage": "F1",
+  "track": "ml-routing",
+  "verdict": "PASS",
+  "regret_threshold_pct": 5.0,
+  "n_outer_units": 24,
+  "best_universal_fixed_model": "M3_Flat_Symbolic_Bag",
+  "best_universal_fixed_primary_regret_pct": 82.2628,
+  "uniform_random_primary_regret_pct": 222.1307,
+  "joint_primary_regret_by_model": {
+    "M3_Flat_Symbolic_Bag": 82.2628,
+    "M2_ProseShield_12Scalar": 199.1459,
+    "M1_Lexical_EAP": 384.9836
+  },
+  "per_metric_mean_regret_by_model": {
+    "M1_Lexical_EAP": {
+      "multitask_error": 384.9836
+    },
+    "M2_ProseShield_12Scalar": {
+      "multitask_error": 199.1459
+    },
+    "M3_Flat_Symbolic_Bag": {
+      "multitask_error": 82.2628
+    }
+  },
+  "top2_excess_loss_correlations": {
+    "M3_Flat_Symbolic_Bag_vs_M2_ProseShield_12Scalar__multitask_error": -0.027428503537023044
+  },
+  "cross_metric_winner_mismatches": {},
+  "mined_pivot_wedges": [
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold1",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 365.699,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold1' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 365.70% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold2",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 146.803,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold2' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 146.80% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold3",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 131.631,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold3' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 131.63% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold4",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 116.454,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold4' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 116.45% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold5",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 119.17,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold5' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 119.17% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T1_Hybrid_HumanLLM_Fold6",
+      "oracle_winner": "M2_ProseShield_12Scalar",
+      "best_fixed_regret_pct": 118.718,
+      "rationale": "In regime/unit 'T1_Hybrid_HumanLLM_Fold6' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 118.72% against specialist M2_ProseShield_12Scalar."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_Biochem",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 17.252,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_Biochem' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 17.25% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_Clinical",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 34.764,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_Clinical' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 34.76% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_Ecology",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 34.722,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_Ecology' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 34.72% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_Genetics",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 419.985,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_Genetics' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 419.99% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_PhysChem",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 67.234,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_PhysChem' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 67.23% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T2_DiachronicManifold_Disc_PsychSoc",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 355.571,
+      "rationale": "In regime/unit 'T2_DiachronicManifold_Disc_PsychSoc' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 355.57% against specialist M1_Lexical_EAP."
+    },
+    {
+      "wedge_type": "regime_specific_outlier_unit",
+      "metric": "multitask_error",
+      "unit": "T3_AuthorFingerprint_Fold3",
+      "oracle_winner": "M1_Lexical_EAP",
+      "best_fixed_regret_pct": 12.585,
+      "rationale": "In regime/unit 'T3_AuthorFingerprint_Fold3' on 'multitask_error', fixed winner M3_Flat_Symbolic_Bag loses by 12.58% against specialist M1_Lexical_EAP."
+    }
+  ]
+}
