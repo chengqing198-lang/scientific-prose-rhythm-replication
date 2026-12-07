@@ -1,5 +1,4 @@
 __pycache__/
-.runtime/
-*.pyc
+*.py[cod]
 .DS_Store
 .venv/

@@ -1,4 +1,4 @@
-MIT License
+MIT License (Software & Scripts) / CC-BY-4.0 (Manuscripts, Figures & Statistical Summaries)
 
 Copyright (c) 2026 Chenchen Wang
 
@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Scope of licenses
-
-This MIT license applies to the software and distributed model weights.
-The tabular replication data and figures are licensed under Creative Commons
-Attribution 4.0 International (CC-BY-4.0).
-https://creativecommons.org/licenses/by/4.0/

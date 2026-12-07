@@ -1,122 +1,106 @@
-# Scientific prose rhythm replication
+<p align="center">
+  <img src="assets/cover_banner_v2.png" alt="126-Year Scientific Prose Manifold & HoloCadence-1D v3.0 Architecture" width="100%"/>
+</p>
 
-[![Software archive concept DOI](https://img.shields.io/badge/Software_archive-10.5281%2Fzenodo.24833680-1682D4)](https://doi.org/10.5281/zenodo.24833680)
-[![License](https://img.shields.io/badge/license-MIT%20%7C%20CC%20BY%204.0-386951)](LICENSE)
+<h1 align="center">One Hundred Twenty-Six Years of Scientific Prose Reveal a Post-2022 Structural Phase Transition Beneath Lexical Evasion and Institutional Screening</h1>
 
-Chenchen Wang · Working paper v2.7 · Software release v1.5.0 · December 2026  
-[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Prior preprint (v2.6)](https://doi.org/10.5281/zenodo.24917410) · [Companion offline screening tool (`paper-ai-detector` v1.0.0)](https://github.com/chengqing198-lang/paper-ai-detector)
+<p align="center">
+  <a href="https://github.com/chengqing198-lang/paper-ai-detector/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Diagnostic_Engine-paper--ai--detector_v2.0.0-1F3A73?style=flat-square" alt="paper-ai-detector v2.0.0"/></a>
+  <a href="manuscript/Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf"><img src="https://img.shields.io/badge/Flagship_Preprint-PDF_(Main_+_SI)-C85A17?style=flat-square" alt="Preprint PDF"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-495057?style=flat-square" alt="License"/></a>
+</p>
 
-This repository accompanies *How LLM writing differs from human writing: Sentence rhythm and paragraph endings shifted within scientific journals after 2022*. The study traces sentence rhythm and paragraph structure across 27,966 articles in 36 journal strata over 35 quarters (2018Q1–2026Q3), anchored against 41,134 controlled edits and external benchmarks (69,100 total texts). The release contains the article-level statistical and topological panels (27,966 open-access articles), 4,600 open-weight counterfactual records, 1,150 length-matched controls, 216 full-length frontier counterfactual records, 12,177 pretraining and readability-filtered corpus records, out-of-fold predictions across all validation designs, published tables, full-precision statistical summaries, vector figures, trained weights and manuscript inference tools.
+---
 
-Permanent software and data archive, all versions. [Zenodo concept DOI](https://doi.org/10.5281/zenodo.24833680)
+## Overview / 研究总览
 
-## Companion offline screening tool
+This repository provides the complete empirical data summaries, figure-reproduction scripts, pure-vector compiled manuscripts (`PDF` & `DOCX`), and the air-gapped campus dissertation cohort scanner accompanying the flagship research article:
 
-For day-to-day offline CPU manuscript screening, sliding-window localization, before-versus-after revision comparison, and interactive HTML audit reports built on the frozen length-adaptive detector (`v2.2`), see the companion standalone software package [paper-ai-detector (v1.0.0)](https://github.com/chengqing198-lang/paper-ai-detector).
+> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint & Replication Release `v2.0.0`.
 
-## Reproduce the figures
+Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP`) diagnostic package (**`HoloCadence-1D v3.0`** primary engine + 15-channel 32-step Midpoint Integrated Gradients + Multi-Scale `Haar` Wavelet Hybrid Switch Localizer + optional mountable `--lexical-addon`):
+- **`paper-ai-detector v2.0.0`**: https://github.com/chengqing198-lang/paper-ai-detector (Release `v2.0.0`, commit `4582fe6`: https://github.com/chengqing198-lang/paper-ai-detector/releases/tag/v2.0.0)
 
-All 13 publication plates (Figures 1–6 and S1–S7) are released as pure-vector Times New Roman TrueType PDFs in `figures/`, aligned to the Working Paper v2.7 order:
+---
 
-- `figures/Figure_1.pdf`: Quarterly sentence-rhythm trajectories across 35 publication quarters, editorial regimes, and submission-date placebos.
-- `figures/Figure_2.pdf`: Paragraph entity connectivity, pre-2023 multiscale recurrence, and held-out topology lift.
-- `figures/Figure_3.pdf`: Lexicon-blind dual-scale architecture, length-adaptive routing, and switch localization.
-- `figures/Figure_4.pdf`: Positional attribution waves and held-out journal discrimination across baselines.
-- `figures/Figure_5.pdf`: Structural continuum across editing regimes, matched length controls, and model families.
-- `figures/Figure_6.pdf`: Peer-review transfer, non-native essay specificity, and paired revision trajectories.
-- `figures/Figure_S1.pdf`–`figures/Figure_S7.pdf`: Supplementary Figures S1–S7 with v2.7 main-figure cross-references.
+## Four Empirical & Methodological Pillars / 四大核心实证与方法支柱
 
-The root `SHA256SUMS.txt` records the SHA-256 of every other repository file.
+1. **126-Year (`1900–2026`) Million-Paper 1D Prose Manifold & First-Order Time Derivative Jump (`N = 1,065,777` articles across `12,833` journals & `29,444` `Journal × Genre × Modality` FE cells)**
+   - Throughout `1900–2022`, the precision-weighted first-order time derivative of within-journal syntactic cadence ($d\psi_1/dt$) remained inside a stationary zero-mean band across six major publishing shifts (`1946` Post-WWII big science, `1979` ICMJE/IMRaD standardization, `1992` TeX/LaTeX & `arXiv`, `2007` OA mega-journals, `2017` Wave-1 Neural Machine Translation [$p = 0.431$], and `2020` COVID-19 fast-track placebo).
+   - Only the `2023` diffusion of Wave-2 post-trained generative models ruptured that century baseline ($\beta_3 = +0.0495\text{ SD yr}^{-1}, z = 6.32, p = 2.70 \times 10^{-10}$; `1.67×` century median Mahalanobis velocity), opening a `2024–2026` derivative scissors between plunging academic connectors ($z = -22.74$) and accelerating lexicon-blind 1D cadence ($z = +44.08$).
+   - Across 9 logarithmic sample tiers (`10³` to `1.066 × 10⁶`), journal-clustered fixed-effects precision obeys $\mathrm{SE}(N) \propto N^{-0.5134}$ ($R^2 = 0.9652$, `319×` subsample dispersion collapse).
 
-To reproduce Figures 1–6 and S7 with NumPy, pandas, SciPy, PyArrow and Matplotlib installed, run `python scripts/render_figures.py --output rebuilt_figures`. Times New Roman reproduces the publication typography (falling back to Liberation Serif or DejaVu Serif when Times New Roman is absent). The renderer reads the released panels and replication tables. Three additional plotting tables contain the task bootstrap limits, five-position profiles, and standardized coordinates of the human and edited texts used for the density contours. A fourth records the post-minus-pre wavelet surface by scale and position. The source tables retain the original numerical precision.
+2. **Multi-Genre Decontamination (`C1–C4`), Econometric Debiasing (`B1–B4`), & the Intrinsic IMRaD `V-Trough` (`N = 106,571` documents; `94,895` clean JATS XML full texts)**
+   - Local 16-sentence dispersion compression retains `89.2%` (`-0.8545` words) within `433` `Journal × Genre` cells, `91.1%` (`-0.8725` words) under `181`-stratum entropy balancing, and `-0.9303` words across `20,374` zero-lag XML `received-date` full texts (`-0.5841` words in slow-review fields).
+   - Across `8,945` complete paired pre-2023 `IMRaD` articles, human scientific prose follows a profound mid-paper empirical `V-trough` (Friedman $\chi^2 = 4,078.44, p < 10^{-300}$), which post-2022 generative editing warps upward into an elevated `U/J` curve.
 
-## Run the replication checks
+3. **Greater China Advantageous-Discipline Census (`N = 34,903`) & Multi-Regime Archived Degree-Thesis (`ETD`) Natural Experiment (`N = 3,067` dissertations / `176` chapters)**
+   - **Institutional Regulatory Double-Bind**: Heuristic commercial `AIGC` gates (`AIGC查重`) inflict `9.52%–14.87%` false alarms on pre-2023 top-decile Greater China journal papers and **`62.67%` false positives** (`20%`-block redline; **`42.27×` paired McNemar odds** over `HoloCadence-1D v3.0`, $p < 10^{-300}$) across `1,969` authentic pre-2023 human degree theses.
+   - **Lexical Evasion vs. Deep 1D Homogenization**: Publicly archived Mainland China post-2023 theses suppress `94.6%` of surface buzzword growth (`Mainland minus HK/TW DiD = -1.016/1k`, $p = 0.0169$) and trigger `+80.95%` defensive abstract sentence chopping (`p = 0.0450`), yet surge `+33.45` percentage points in `HoloCadence-1D` 1D structure (`5.26% -> 38.71%`). Across journal articles, `Ecology` exhibits candid marker adoption (`26.27%`), `Biomedicine / CAMS` scrubs buzzwords (`0.0%–4.52%`) while shifting `84.08%` of full texts in 1D cadence, and pre-2023 `Retracted` cohorts carry rigid paper-mill connector templates (`2.539–4.088/1k`).
 
-From the repository root, use Python 3.10 or later in an activated virtual environment. CPU PyTorch is sufficient.
+4. **`HoloCadence-1D v3.0` (`|Σ| = 48`) Five-Fold Out-of-Journal Generational Dominance (`N = 23,987`) & Nyquist Horizon**
+   - **Compiled 2-Column Pre-2021 `arXiv` PDF FPR**: `54.86%` (`v2.2`) $\to$ `5.56%` (`v2.3`) $\to$ **`2.08%` (`0.69%` @ 1% tier, `HoloCadence-1D v3.0`)**; **`0.00%`** pre-2023 dissertation body-chapter FPR (`0/56`).
+   - **Zero-Buzzword 5-Family Stealth Pure Generation (`5,360` vs. `2,023`, strict 5-fold OOF)**: `0.9061` (`v2.2`) $\to$ `0.9532` (`v2.3` strict OOF) $\to$ **`0.9697` AUROC / `0.9875` PR-AUC (`HoloCadence-1D v3.0`, `-35.3%` ranking error)**.
+   - **Zero-Buzzword Full-Text Human–LLM Hybrids (`800` vs. `9,211`)**: `6.50%` (`v2.2`) & `4.38%` (`v2.3`) $\to$ **`56.00%` Recall@5%FPR / `0.8509` AUROC (`HoloCadence-1D v3.0`, `8.6×–12.8×` lift)**.
+   - **Nyquist Sentence-Budget Horizon**: Lexicon-blind group verification scales from `0.6029` AUROC at `W = 8` sentences (short abstract) to `0.8450` at `W = 24` and **`0.9080` at `W = 50` sentences**.
 
-```sh
-python -m pip install -r requirements.txt
-python scripts/verify_replication_and_suite.py
+---
+
+## Repository Structure / 目录结构
+
+```text
+scientific-prose-rhythm-replication/
+├── assets/
+│   ├── cover_banner_v2.png                          # Dual-hero Fig. 1a (dψ₁/dt) + HoloCadence-1D v3.0 architecture banner
+│   └── cover_banner_v2.pdf                          # Pure-vector dual-hero banner
+├── manuscript/
+│   ├── Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf
+│   ├── Main_Manuscript.pdf                          # Pure-vector Research Article PDF (Figs. 1–6, Tables 1–2)
+│   ├── Main_Manuscript.docx                         # Publication-formatted Word DOCX
+│   ├── Supplementary_Materials.pdf                  # Pure-vector SI PDF (Notes S1–S8, Figs. S1–S5, Tables S1–S13)
+│   ├── Supplementary_Materials.docx                 # Publication-formatted SI Word DOCX
+│   └── references.bib                               # 43 live DOI-verified references
+├── figures/
+│   ├── Figure_1.pdf .. Figure_6.pdf                 # Pure-vector 159.20 mm ISO A4 main plates (+ 600 DPI PNGs)
+│   └── Figure_S1.pdf .. Figure_S5.pdf               # Pure-vector 159.20 mm ISO A4 SI plates (+ 600 DPI PNGs)
+├── data_summaries/
+│   ├── century_1m_manifold_and_events_summary.json  # 1,065,777-article 1900–2026 manifold, E1–E7 ITS/DiD & scaling law
+│   ├── data_cleaning_and_debias_100k_audit.json     # 106,571-document C1–C4 decontamination & B1–B4 debiasing
+│   ├── corpus_100k_master_receipt.json              # Master 106,571-document ingestion & full-text XML breakdown
+│   ├── paper7a_100k_v28_summary.json                # 94,895 full-text IMRaD V-trough & 20-vigintile curves
+│   ├── paper7c_100k_v23_census_summary.json         # 34,903-paper Greater China 6-block × 10-discipline census
+│   ├── pilot_empirical_summary.json                 # Pre-LLM commercial heuristic FPR & retracted baseline audit
+│   ├── proshield_v23_100k_validation_summary.json   # ProseShield v2.3 5-fold OOF validation metrics
+│   ├── holocadence_v30_same_arena_summary.json      # 23,987-document 5-fold out-of-journal 3-generation arena
+│   ├── holocadence_4task_ablation_summary.json      # 4-task × 4-rung lexicon-blind architecture ablation
+│   ├── f1_regret_report.json                        # Stage F1 24-cluster baseline oracle regret diagnostics
+│   ├── f2_pilot_leakage_report.json                 # Stage F2 19W/0T/5L paired CIs, placebos & 0.000000 label-flip audit
+│   ├── f2_paired_clusters.csv                       # 24-cluster paired error rates for Figure S4c
+│   ├── nyquist_18lab_scaling_summary.json           # 18-lab disjoint half-corpus Nyquist sentence-budget scaling
+│   └── degree_thesis_natural_experiment_summary.json# 3,067-dissertation (176-chapter) 2016–2026 ETD natural experiment
+├── scripts/
+│   ├── figure_style.py                              # Shared 159.20 mm TrueType vector style configuration
+│   ├── make_main_figures.py                         # Reproduces Figures 1–6 deterministically from data_summaries/
+│   ├── make_supp_figures.py                         # Reproduces Figures S1–S5 deterministically from data_summaries/
+│   └── build_all_figures.py                         # Master figure build entrypoint
+├── tools/
+│   ├── scan_campus_thesis_archive.py                # 100% air-gapped localhost batch scanner for campus ETD & paired SCI cohorts
+│   └── etd_cadence_core.py                          # Offline multi-generation cadence & commercial-gate evaluator
+├── docs/
+│   └── DEGREE_THESIS_ACQUISITION_CHANNELS_PLAYBOOK.md # Operational guide for 5 compliant ETD channels & within-author design
+├── CITATION.cff
+├── LICENSE
+└── SHA256SUMS.txt
 ```
 
-The verifier matches the 11 rows of `published/table_1.csv` (Table 2, Panel A in Preprint v2.7) to model outputs by task, detector and validation design. It checks sample sizes, ROC-AUCs and available subgroup gaps. For the 45 regression cells in `published/table_2.csv` (Table 1 in Preprint v2.7) it checks the coefficient, standard error and p-value against the corresponding model output at publication precision. It also reconstructs every printed cell in Tables S16–S21, reads all eleven Parquet panels and scans a manuscript on CPU with all three architecture choices. Successful verification ends with `ALL_REPLICATION_CHECKS_PASS`.
+---
 
-## Scan a manuscript
+## Quick Reproduction & Air-Gapped Campus Dissertation Audit / 快速复现与校园离线学位论文审计
 
-```sh
-python -m prose_shield.cli_scan manuscript.md --discipline EcoEnv --artifact prose_shield_production_artifact.pt --architecture dual_scale --json-out shield.json
-python -m prose_shield.cli_scan manuscript.md --discipline EcoEnv --artifact prose_shield_production_artifact.pt --architecture v2_2 --json-out routed.json
-python -m prose_shield.cli_scan manuscript.md --discipline EcoEnv --artifact prose_shield_production_artifact.pt --architecture v2 --json-out baseline.json
-python -m human_cadence.cli_diagnose manuscript.md --discipline EcoEnv --calibration domain_6_calibration.json --json-out cadence.json
+```bash
+# 1. Reproduce main and supplementary figures from audited JSON summaries
+python scripts/build_all_figures.py
+
+# 2. Run 100% air-gapped local batch audit on an authorized campus thesis or paired [Thesis vs. SCI Paper] folder
+python tools/scan_campus_thesis_archive.py /path/to/campus_paired_cohort --out-dir ./campus_audit_output
 ```
-
-Keep both checkpoints and the calibration JSON together in the repository root. Pass the smaller production checkpoint to each scanner invocation. The scanner locates its companion weights automatically. Supported disciplines are `BioMed`, `CompAI`, `EarthHydro`, `EcoEnv`, `EconSoc` and `PhysEng`. The shared reader accepts Markdown, plain text, LaTeX, Word (.docx) and journal article XML.
-
-**Prose Shield.** A dilated one-dimensional temporal convolutional network reads 12 structural channels. The dual-scale model pools sentence features into 16 blocks and compares blocks with attention. Its report includes a published-cohort score, a uniformly sampled sequence score and a three-component paired-edit score. The architecture option chooses the backbone for integrated-gradient sentence and section attributions. The default architecture is `dual_scale`. Keep `prose_shield_v22_router.json` beside the weights to report `adaptive_v22_prob`, `adaptive_1pct_flag`, `adaptive_5pct_flag` and `change_point_localization` with any architecture. The `v2_2` option requires the router and uses the discrete backbone for attribution. Localization reports CUSUM, block and combined positions as fractions of the valid sentence sequence. Below four sentences, locations are null and flags use the lowest calibration bin. At 72 or more sentences the routed probability exactly equals the full stack. Consult the subgroup and external validation tables when interpreting scores or calibrated thresholds for a new population.
-
-**Human Cadence.** The linter compares prose with the discipline's pre-2023 flagship reference distribution. Its JSON report identifies sentence and paragraph features and supplies paragraph-level editing targets.
-
-## Repository layout
-
-| Location | Contents |
-|---|---|
-| `prose_shield/` and `human_cadence/` | Feature extraction, models, attribution, reference corridors and command-line readers |
-| `prose_shield_production_artifact.pt` | Baseline scan and endpoint weights |
-| `prose_shield_v21_tcn_block_attn.pt` | Dual-scale networks, scalar component and ensemble weights |
-| `prose_shield_v22_router.json` | Fitted length-routing coefficients and human reference cutoffs |
-| `domain_6_calibration.json` | Six discipline profiles and calibrated thresholds |
-| `data/panels_and_oof/` | Parquet panels (27,966 published, 4,600 open-weight, 1,150 controls, 216 frontier, 12,177 pretraining/readability) and out-of-fold predictions, Beemo five-arm editing metrics and document-level boundary estimates |
-| `data/replication_tables/` | Full-precision source summaries for the crosswalk below |
-| `data/replication_tables/published/` | CSVs in printed row order and publication precision, including panel continuations |
-| `data/replication_tables/external_benchmarks/` | Five independent benchmark summaries |
-| `figures/` | Pure-vector Times New Roman PDFs for Figures 1–6 and S1–S7 (v2.7 order) |
-| `scripts/` | Numerical verification, CPU inference suite, and vector figure renderer |
-
-## Table crosswalk
-
-The printed tables are stored as `table_1.csv`, `table_2.csv` and `table_s1.csv` through `table_s21.csv` under `data/replication_tables/published/`. The first panel uses the base filename, and subsequent panels use suffixes such as `_b` and `_c`. For backward compatibility with existing verification scripts, `published/table_2.csv` stores the within-journal regression table presented as **Table 1** in Preprint v2.7, and `published/table_1.csv` stores the held-out discrimination benchmark matrix presented as **Table 2 (Panel A)** in Preprint v2.7 (with Panel B summarized in `external_benchmarks/table_S22_benchmark_summary.json`). Each source below is a CSV in `data/replication_tables/`.
-
-| Preprint v2.7 table | Published CSV stem | Quantity | Statistical source files (stems) |
-|---|---|---|---|
-| Table 1 | `table_2` | Within-journal changes, slope breaks, submission-date placebo and interactions | `did_rdit_and_placebo`, `spec3_placebo_window_power`, `governance_discipline_fe_robustness`, `28k_topology_econometrics_all_specs` |
-| Table 2 (Panel A) | `table_1` | Held-out discrimination, paired edits and subgroup gaps | `model_benchmark_auc`, `wild_t1_t2_t3_comparison`, `complete_benchmark_matrix`, `counterfactual_and_frontier_comparison` |
-| Table 2 (Panel B) / S22 | `table_S22_benchmark_summary.json` | Out-of-domain knowledge crawls and ACL 2024 RAID paraphrase & homoglyph robustness | `external_benchmarks/table_S22_benchmark_summary.json`, `scripts/run_vertical_knowledge_probe.py` |
-| S1 | `table_s1` | Journal sampling by cohort | `sampling_by_journal_cohort` |
-| S2 | `table_s2` | Flagship and standard-tier differences | `pre_llm_6domains_top_vs_std` |
-| S3 | `table_s3` | Discipline-specific reference ranges | `6domain_human_top_norms` |
-| S4 | `table_s4` | Temporal and editorial model estimates | `did_rdit_and_placebo`, `spec3_placebo_window_power`, `governance_discipline_fe_robustness` |
-| S5 | `table_s5` | Quarterly event study | `quarterly_event_study_35q` |
-| S6 | `table_s6` | Pooled classification across validation designs | `model_benchmark_auc`, `wild_t1_t2_t3_comparison` |
-| S7 | `table_s7` | Structural and lexical endpoint projections | `wild_post_mixture_projection` |
-| S8 | `table_s8` | Effect sizes and survival of editing effects | `polishing_feature_survival` |
-| S9 | `table_s9` | Mask-based detection and subgroup error | `adversarial_red_blue_matrix` |
-| S10 | `table_s10` | Distance from discipline reference profiles | `constructive_alignment_quality` |
-| S11 | `table_s11` | Pre-period topology, temporal models and AUC lift | `28k_top_vs_std_pre_llm`, `28k_topology_econometrics_all_specs`, `28k_topology_auc_lift` |
-| S12 | `table_s12` | Score distributions and length controls | `unsaturated_continuum_36j`, `length_shortcut_ablation` |
-| S13 | `table_s13` | Full-length and length-matched paired benchmarks | `complete_benchmark_matrix`, `counterfactual_and_frontier_comparison` |
-| S14 | `table_s14` | Policy contrasts, mechanisms, placebo power and year contributions | `governance_discipline_fe_robustness`, `open_review_mechanism_decomposition`, `spec3_placebo_window_power`. The four published year-contribution rows are in `published/table_s14_d.csv`. |
-| S15 | `table_s15` | Block-attention ablations and transfer within discipline | `wild_t1_t2_t3_comparison`, `ablation_study`, `discipline_breakdown` |
-| S16 | `table_s16` | Publication selection and lexical clocks | `macro_selection_and_lexical_clock`, `monthly_clock_series` (underlying series) |
-| S17 | `table_s17` | Peer reviews across five model families | `intellabs_full_5family_reviews` |
-| S18 | `table_s18` | Perturbation, boundary localization and sentence resolution | `adversarial_and_boundary_localization`, `nyquist_upsampling_ablation` |
-| S19 | `table_s19` | Specificity in human essays and STEM polishing | `esl_fairness_and_4disc_stem_polish` |
-| S20 | `table_s20` | Human revision and recursive model editing | `human_revisions_and_5way_beemo` |
-| S21 | `table_s21` | Pretraining and readability-filtered corpus contrasts | `pretraining_collapse_panel`, `pretraining_confounder_contrasts`, `pretraining_judge_and_web_drift` |
-
-The 128-position, 12-channel attribution summary is `ig_attribution_128x12.csv`. Additional onset and policy results are in `discipline_onset_and_policy_regimes.csv`. For the regression table (`published/table_2.csv`, Table 1 in v2.7), the 20–32-word share is reported in percentage points. The submission placebo uses the verified receipt-date sample of 6,214 articles.
-
-## External validation
-
-| CSV in `external_benchmarks/` | Comparison |
-|---|---|
-| `table_g1.csv` | Macro-level prose measures and excess vocabulary |
-| `table_g2.csv` | Human reviews and peer reviews from five model families |
-| `table_g3.csv` | Boundary localization and adversarial editing |
-| `table_g4.csv` | False positives in human student writing, including TOEFL essays, and STEM polishing benchmarks |
-| `table_g5.csv` | Human revision trajectories and the Beemo comparisons |
-
-## Citation and licensing
-
-Cite Chenchen Wang (2026), *Scientific prose rhythm replication*, v1.5.0, for the software. Use the repository's “Cite this repository” action or `CITATION.cff`. Cite the accompanying preprint (v2.7) for the study and published estimates.
-
-The MIT license covers the software and distributed model weights. The replication tables, paper and figures are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit Chenchen Wang, identify the work and version, link to the license and indicate any changes when reusing these materials.
