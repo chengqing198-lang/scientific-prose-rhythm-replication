@@ -3,8 +3,8 @@
 [![Software archive concept DOI](https://img.shields.io/badge/Software_archive-10.5281%2Fzenodo.24833680-1682D4)](https://doi.org/10.5281/zenodo.24833680)
 [![License](https://img.shields.io/badge/license-MIT%20%7C%20CC%20BY%204.0-386951)](LICENSE)
 
-Chenchen Wang · Working paper v2.5 · Software release v1.3.0 · December 2026  
-[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Prior preprint (v2.4)](https://doi.org/10.5281/zenodo.24891153)
+Chenchen Wang · Working paper v2.6 · Software release v1.4.0 · December 2026  
+[ORCID](https://orcid.org/0009-0005-4884-3861) · [Preprint concept DOI](https://doi.org/10.5281/zenodo.24832556) · [Current preprint (v2.6)](https://doi.org/10.5281/zenodo.24917410) · [Prior preprint (v2.5)](https://doi.org/10.5281/zenodo.24898842)
 
 This repository accompanies *How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose*. The study traces sentence rhythm and paragraph structure across 27,966 articles in 36 journal strata. The release contains the article-level statistical and topological panels (27,966 open-access articles), 4,600 open-weight counterfactual records, 1,150 length-matched controls, 216 full-length frontier counterfactual records, 12,177 pretraining and readability-filtered corpus records, out-of-fold predictions across all validation designs, published tables, full-precision statistical summaries, vector figures, trained weights and manuscript inference tools.
 
@@ -87,6 +87,7 @@ The printed tables are named `table_1.csv`, `table_2.csv` and `table_s1.csv` thr
 | S19 | Specificity in human essays and STEM polishing | `esl_fairness_and_4disc_stem_polish` |
 | S20 | Human revision and recursive model editing | `human_revisions_and_5way_beemo` |
 | S21 | Pretraining and readability-filtered corpus contrasts | `pretraining_collapse_panel`, `pretraining_confounder_contrasts`, `pretraining_judge_and_web_drift` |
+| S22 | Out-of-domain knowledge crawls and ACL 2024 RAID paraphrase & homoglyph robustness | `external_benchmarks/table_S22_benchmark_summary.json`, `scripts/run_vertical_knowledge_probe.py` |
 
 The 128-position, 12-channel attribution summary is `ig_attribution_128x12.csv`. Additional onset and policy results are in `discipline_onset_and_policy_regimes.csv`. For Table 2, the 20–32-word share is reported in percentage points. The submission placebo uses the verified receipt-date sample of 6,214 articles.
 
@@ -102,6 +103,6 @@ The 128-position, 12-channel attribution summary is `ig_attribution_128x12.csv`.
 
 ## Citation and licensing
 
-Cite Chenchen Wang (2026), *Scientific prose rhythm replication*, v1.3.0, for the software. Use the repository's “Cite this repository” action or `CITATION.cff`. Cite the accompanying preprint for the study and published estimates.
+Cite Chenchen Wang (2026), *Scientific prose rhythm replication*, v1.4.0, for the software. Use the repository's “Cite this repository” action or `CITATION.cff`. Cite the accompanying preprint for the study and published estimates.
 
 The MIT license covers the software and distributed model weights. The replication tables, paper and figures are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit Chenchen Wang, identify the work and version, link to the license and indicate any changes when reusing these materials.

@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Scientific prose rhythm replication",
-  "version": "v1.3.0",
+  "version": "v1.4.0",
   "creators": [
     {
       "name": "Wang, Chenchen",
@@ -10,7 +10,7 @@
     }
   ],
   "license": "MIT",
-  "description": "Replication tables, vector figures and CPU inference software accompanying How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose.",
+  "description": "Replication tables (Tables 1-2 and S1-S22, including ACL 2024 RAID adversarial paraphrase and homoglyph robustness benchmarks), vector figures (Figs. 1-6 and S1-S7), and CPU inference software accompanying How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose (v2.6).",
   "keywords": [
     "scientific communication",
     "generative artificial intelligence",
@@ -23,7 +23,7 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24891153",
+      "identifier": "10.5281/zenodo.24917410",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
@@ -40,5 +40,6 @@
       "resource_type": "software",
       "scheme": "url"
     }
-  ]
+  ],
+  "publication_date": "2026-12-07"
 }
