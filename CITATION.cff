@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite this release when using the replication software."
 type: software
 title: "Scientific prose rhythm replication"
-abstract: "Replication tables, vector figures and CPU inference software accompanying How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose."
-version: "1.4.0"
+abstract: "Replication tables, Times New Roman vector figures and CPU inference software accompanying How LLM writing differs from human writing: Sentence rhythm and paragraph endings shifted within scientific journals after 2022."
+version: "1.5.0"
 doi: "10.5281/zenodo.24833680"
 date-released: 2026-12-07
 authors:
@@ -16,10 +16,19 @@ url: "https://doi.org/10.5281/zenodo.24833680"
 license: "MIT"
 references:
   - type: article
-    title: "How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose"
+    title: "How LLM writing differs from human writing: Sentence rhythm and paragraph endings shifted within scientific journals after 2022"
     authors:
       - family-names: "Wang"
         given-names: "Chenchen"
         orcid: "https://orcid.org/0009-0005-4884-3861"
     year: 2026
     doi: "10.5281/zenodo.24832556"
+  - type: software
+    title: "paper-ai-detector: Offline CPU structural AI-risk screening and segment localization"
+    authors:
+      - family-names: "Wang"
+        given-names: "Chenchen"
+        orcid: "https://orcid.org/0009-0005-4884-3861"
+    version: "1.0.0"
+    year: 2026
+    repository-code: "https://github.com/chengqing198-lang/paper-ai-detector"
