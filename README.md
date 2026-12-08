@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="assets/cover_banner_v2.png" alt="126-Year Scientific Prose Manifold & HoloCadence-1D v3.0 Architecture" width="100%"/>
+  <img src="assets/cover_banner_v2.png" alt="126-Year Scientific Prose Manifold & HoloCadence-1D Architecture" width="100%"/>
 </p>
 
 <h1 align="center">One Hundred Twenty-Six Years of Scientific Prose Reveal a Post-2022 Structural Phase Transition Beneath Lexical Evasion and Institutional Screening</h1>
 
 <p align="center">
-  <a href="https://github.com/chengqing198-lang/paper-ai-detector/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Diagnostic_Engine-paper--ai--detector_v2.0.0-1F3A73?style=flat-square" alt="paper-ai-detector v2.0.0"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24958351"><img src="https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24958351-1F3A73?style=flat-square" alt="Zenodo DOI"/></a>
+  <a href="https://github.com/chengqing198-lang/paper-ai-detector"><img src="https://img.shields.io/badge/Diagnostic_Engine-HoloCadence--1D-1F3A73?style=flat-square" alt="HoloCadence-1D"/></a>
   <a href="manuscript/Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf"><img src="https://img.shields.io/badge/Flagship_Preprint-PDF_(Main_+_SI)-C85A17?style=flat-square" alt="Preprint PDF"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-495057?style=flat-square" alt="License"/></a>
 </p>
@@ -16,10 +17,10 @@
 
 This repository provides the complete empirical data summaries, figure-reproduction scripts, pure-vector compiled manuscripts (`PDF` & `DOCX`), and the air-gapped campus dissertation cohort scanner accompanying the flagship research article:
 
-> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint & Replication Release `v2.0.0`.
+> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint & Replication Suite (`doi:10.5281/zenodo.24958351`).
 
-Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP`) diagnostic package (**`HoloCadence-1D v3.0`** primary engine + 15-channel 32-step Midpoint Integrated Gradients + Multi-Scale `Haar` Wavelet Hybrid Switch Localizer + optional mountable `--lexical-addon`):
-- **`paper-ai-detector v2.0.0`**: https://github.com/chengqing198-lang/paper-ai-detector (Release `v2.0.0`, commit `4582fe6`: https://github.com/chengqing198-lang/paper-ai-detector/releases/tag/v2.0.0)
+Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP`) diagnostic package (**`HoloCadence-1D`** content-lexicon-blind primary engine + 15-channel 32-step Midpoint Integrated Gradients + Multi-Scale `Haar` Wavelet Hybrid Switch Localizer + optional mountable `--lexical-addon`):
+- **`paper-ai-detector`**: https://github.com/chengqing198-lang/paper-ai-detector
 
 ---
 
@@ -35,13 +36,13 @@ Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP
    - Across `8,945` complete paired pre-2023 `IMRaD` articles, human scientific prose follows a profound mid-paper empirical `V-trough` (Friedman $\chi^2 = 4,078.44, p < 10^{-300}$), which post-2022 generative editing warps upward into an elevated `U/J` curve.
 
 3. **Greater China Advantageous-Discipline Census (`N = 34,903`) & Multi-Regime Archived Degree-Thesis (`ETD`) Natural Experiment (`N = 3,067` dissertations / `176` chapters)**
-   - **Institutional Regulatory Double-Bind**: Heuristic commercial `AIGC` gates (`AIGC查重`) inflict `9.52%–14.87%` false alarms on pre-2023 top-decile Greater China journal papers and **`62.67%` false positives** (`20%`-block redline; **`42.27×` paired McNemar odds** over `HoloCadence-1D v3.0`, $p < 10^{-300}$) across `1,969` authentic pre-2023 human degree theses.
+   - **Institutional Regulatory Double-Bind**: Heuristic commercial `AIGC` gates (`AIGC查重`) inflict `9.52%–14.87%` false alarms on pre-2023 top-decile Greater China journal papers and **`62.67%` false positives** (`20%`-block redline; **`42.27×` paired McNemar odds** over `HoloCadence-1D`, $p < 10^{-300}$) across `1,969` authentic pre-2023 human degree theses.
    - **Lexical Evasion vs. Deep 1D Homogenization**: Publicly archived Mainland China post-2023 theses suppress `94.6%` of surface buzzword growth (`Mainland minus HK/TW DiD = -1.016/1k`, $p = 0.0169$) and trigger `+80.95%` defensive abstract sentence chopping (`p = 0.0450`), yet surge `+33.45` percentage points in `HoloCadence-1D` 1D structure (`5.26% -> 38.71%`). Across journal articles, `Ecology` exhibits candid marker adoption (`26.27%`), `Biomedicine / CAMS` scrubs buzzwords (`0.0%–4.52%`) while shifting `84.08%` of full texts in 1D cadence, and pre-2023 `Retracted` cohorts carry rigid paper-mill connector templates (`2.539–4.088/1k`).
 
-4. **`HoloCadence-1D v3.0` (`|Σ| = 48`) Five-Fold Out-of-Journal Generational Dominance (`N = 23,987`) & Nyquist Horizon**
-   - **Compiled 2-Column Pre-2021 `arXiv` PDF FPR**: `54.86%` (`v2.2`) $\to$ `5.56%` (`v2.3`) $\to$ **`2.08%` (`0.69%` @ 1% tier, `HoloCadence-1D v3.0`)**; **`0.00%`** pre-2023 dissertation body-chapter FPR (`0/56`).
-   - **Zero-Buzzword 5-Family Stealth Pure Generation (`5,360` vs. `2,023`, strict 5-fold OOF)**: `0.9061` (`v2.2`) $\to$ `0.9532` (`v2.3` strict OOF) $\to$ **`0.9697` AUROC / `0.9875` PR-AUC (`HoloCadence-1D v3.0`, `-35.3%` ranking error)**.
-   - **Zero-Buzzword Full-Text Human–LLM Hybrids (`800` vs. `9,211`)**: `6.50%` (`v2.2`) & `4.38%` (`v2.3`) $\to$ **`56.00%` Recall@5%FPR / `0.8509` AUROC (`HoloCadence-1D v3.0`, `8.6×–12.8×` lift)**.
+4. **`HoloCadence-1D` (`|Σ| = 48`) Five-Fold Out-of-Journal Validation (`N = 23,987`) & Nyquist Horizon**
+   - **Pre-LLM Out-of-Journal Specificity**: **`2.08%`** (`5%` tier) and **`0.69%`** (`1%` tier) FPR on compiled two-column pre-2021 `arXiv` PDFs (`n = 144`); **`5.03%`** (`5%` tier) and **`0.96%`** (`1%` tier) across `1,969` pre-2023 human theses; **`0.00%`** across `56` pre-2023 full-text dissertation body chapters.
+   - **Zero-Buzzword 5-Family Stealth Pure Generation (`5,360` vs. `2,023`, strict 5-fold OOF)**: **`0.9697` AUROC / `0.9875` PR-AUC / `84.01%` TPR@5%FPR** (vs. `0.5000` surface lexical floor).
+   - **Zero-Buzzword Full-Text Human–LLM Hybrids (`800` vs. `9,211`)**: **`56.00%` Recall@5%FPR / `0.8509` AUROC** via multi-scale `Haar` wavelet changepoint flux (`53.00%` on `25%` single-section polishes; `59.00%` on `50%` two-section splices).
    - **Nyquist Sentence-Budget Horizon**: Lexicon-blind group verification scales from `0.6029` AUROC at `W = 8` sentences (short abstract) to `0.8450` at `W = 24` and **`0.9080` at `W = 50` sentences**.
 
 ---
@@ -51,7 +52,7 @@ Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP
 ```text
 scientific-prose-rhythm-replication/
 ├── assets/
-│   ├── cover_banner_v2.png                          # Dual-hero Fig. 1a (dψ₁/dt) + HoloCadence-1D v3.0 architecture banner
+│   ├── cover_banner_v2.png                          # Dual-hero Fig. 1a (dψ₁/dt) + HoloCadence-1D architecture banner
 │   └── cover_banner_v2.pdf                          # Pure-vector dual-hero banner
 ├── manuscript/
 │   ├── Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf
@@ -70,8 +71,8 @@ scientific-prose-rhythm-replication/
 │   ├── paper7a_100k_v28_summary.json                # 94,895 full-text IMRaD V-trough & 20-vigintile curves
 │   ├── paper7c_100k_v23_census_summary.json         # 34,903-paper Greater China 6-block × 10-discipline census
 │   ├── pilot_empirical_summary.json                 # Pre-LLM commercial heuristic FPR & retracted baseline audit
-│   ├── proshield_v23_100k_validation_summary.json   # ProseShield v2.3 5-fold OOF validation metrics
-│   ├── holocadence_v30_same_arena_summary.json      # 23,987-document 5-fold out-of-journal 3-generation arena
+│   ├── proshield_v23_100k_validation_summary.json   # Multi-genre 100k conformal specificity & wild-disclosure audit
+│   ├── holocadence_v30_same_arena_summary.json      # 23,987-document 5-fold out-of-journal validation summary
 │   ├── holocadence_4task_ablation_summary.json      # 4-task × 4-rung lexicon-blind architecture ablation
 │   ├── f1_regret_report.json                        # Stage F1 24-cluster baseline oracle regret diagnostics
 │   ├── f2_pilot_leakage_report.json                 # Stage F2 19W/0T/5L paired CIs, placebos & 0.000000 label-flip audit
@@ -85,7 +86,7 @@ scientific-prose-rhythm-replication/
 │   └── build_all_figures.py                         # Master figure build entrypoint
 ├── tools/
 │   ├── scan_campus_thesis_archive.py                # 100% air-gapped localhost batch scanner for campus ETD & paired SCI cohorts
-│   └── etd_cadence_core.py                          # Offline multi-generation cadence & commercial-gate evaluator
+│   └── etd_cadence_core.py                          # Offline cadence & commercial-gate evaluator
 ├── docs/
 │   └── DEGREE_THESIS_ACQUISITION_CHANNELS_PLAYBOOK.md # Operational guide for 5 compliant ETD channels & within-author design
 ├── CITATION.cff
