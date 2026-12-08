@@ -26,6 +26,7 @@ from figure_style import (  # noqa: E402
     C_SLATE,
     C_STEEL,
     HEIGHT_2X2_IN,
+    OUT_ROOT,
     RES_40,
     RES_70,
     WIDTH_IN,
@@ -630,13 +631,182 @@ def build_figure_s5() -> tuple[Path, Path]:
     return save_fig_pair(fig, "Figure_S5")
 
 
+def build_figure_s6() -> tuple[Path, Path]:
+    """Figure S6: Multi-Discipline Qwen4-35B-A3B 12-Topology Paragraph-Splicing & Multi-Peak Localization Benchmark (N=2,520)."""
+    configure_rc()
+    qwen4_path = RES_40 / "qwen4_2520_segment_localization_summary.json"
+    q4 = json.loads(qwen4_path.read_text(encoding="utf-8"))
+    reg_map = {r["regime"]: r for r in q4["regimes_12"]}
+    st_map = {(s["stratum_axis"], s["stratum_value"]): s for s in q4["stratified_invariance"]}
+
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH_IN, HEIGHT_2X2_IN))
+    fig.subplots_adjust(left=0.175, right=0.980, top=0.922, bottom=0.115, wspace=0.50, hspace=0.48)
+    ax_a, ax_b, ax_c, ax_d = axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]
+    for ax in (ax_a, ax_b, ax_c, ax_d):
+        style_ax(ax)
+
+    # Panel a: 12-Regime Full-Text Detection Scaling vs Zero-Buzzword Lexical Floor (N=2,520)
+    contig_keys = [
+        "R12_SinglePara_12pct",
+        "R25_TwoPara_Contig_25pct",
+        "R37_ThreePara_Contig_37pct",
+        "R50_FourPara_Prefix_50pct",
+        "R50_FourPara_Suffix_50pct",
+        "R62_FivePara_Contig_62pct",
+        "R75_SixPara_Contig_75pct",
+        "R100_FullRewrite_100pct",
+    ]
+    disp_keys = [
+        "R25_TwoPara_Dispersed_25pct",
+        "R50_FourPara_Interior_50pct",
+        "R50_FourPara_Alternating_50pct",
+    ]
+    cx = np.asarray([100.0 * float(reg_map[k]["empirical_true_ai_sent_share"]) for k in contig_keys])
+    cy = np.asarray([100.0 * float(reg_map[k]["holocadence_doc_auroc_vs_prellm"]) for k in contig_keys])
+    order_c = np.argsort(cx)
+    cx, cy = cx[order_c], cy[order_c]
+
+    dx = np.asarray([100.0 * float(reg_map[k]["empirical_true_ai_sent_share"]) for k in disp_keys])
+    dy = np.asarray([100.0 * float(reg_map[k]["holocadence_doc_auroc_vs_prellm"]) for k in disp_keys])
+
+    hlx, = ax_a.plot(
+        cx,
+        np.full_like(cx, 50.0),
+        color=C_STEEL,
+        linestyle="--",
+        linewidth=1.15,
+        marker="s",
+        markersize=2.6,
+        markerfacecolor="#FFFFFF",
+        markeredgecolor=C_STEEL,
+        label="Lexical (0.0 hits)",
+        zorder=3,
+    )
+    hc, = ax_a.plot(cx, cy, color=C_OCHRE, linewidth=1.45, marker="D", markersize=3.5, label="Contig. 1D", zorder=4)
+    hd, = ax_a.plot(dx, dy, linestyle="none", marker="o", markersize=3.8, color=C_INDIGO, label="Dispersed 1D", zorder=5)
+    fpr5 = 100.0 * float(q4["headline_findings"]["prellm_0pct_fpr_5pct_cutoff"])
+    fpr1 = 100.0 * float(q4["headline_findings"]["prellm_0pct_fpr_1pct_cutoff"])
+    ax_a.text(
+        98.0,
+        52.4,
+        f"Pre-LLM FPR: {fpr5:.2f}% (5%), {fpr1:.2f}% (1%)",
+        fontsize=7.1,
+        ha="right",
+        va="bottom",
+        color=C_INDIGO,
+    )
+    ax_a.set_xlim(4, 104)
+    ax_a.set_xticks([10, 25, 50, 75, 100])
+    ax_a.set_ylim(46, 103)
+    ax_a.set_yticks([50, 65, 80, 95])
+    ax_a.set_title("Qwen4 12-regime doc AUROC", pad=5.0, fontweight="bold")
+    ax_a.set_xlabel("Empirical rewritten sentence share (%)")
+    ax_a.set_ylabel("Doc AUROC vs pre-LLM (%)")
+    ax_a.legend(handles=[hc, hd, hlx], loc="upper left", frameon=False, handlelength=1.1, borderaxespad=0.18)
+
+    # Panel b: Paragraph-Scale (W=6) vs Section-Scale (W=16) Localization Sentence F1
+    b_rows = [
+        ("R12_SinglePara_12pct", "12% 1-para"),
+        ("R25_TwoPara_Dispersed_25pct", "25% Disp."),
+        ("R25_TwoPara_Contig_25pct", "25% Contig."),
+        ("R37_ThreePara_Contig_37pct", "38% 3-para"),
+        ("R50_FourPara_Alternating_50pct", "50% Altern."),
+        ("R50_FourPara_Interior_50pct", "50% Sandw."),
+        ("R62_FivePara_Contig_62pct", "63% 5-para"),
+        ("R75_SixPara_Contig_75pct", "75% 6-para"),
+    ]
+    b_labs = [x[1] for x in b_rows]
+    f1_w16 = [100.0 * float(reg_map[k]["sent_f1_by_window_preset"]["w16_section_min_reliable"]) for k, _ in b_rows]
+    f1_w6 = [100.0 * float(reg_map[k]["sent_f1_by_window_preset"]["w6_paragraph_scale"]) for k, _ in b_rows]
+    yb = np.arange(len(b_labs))
+    for yi, v16, v6 in zip(yb, f1_w16, f1_w6):
+        ax_b.plot([v16, v6], [yi, yi], color=C_MUTED, linewidth=1.00, zorder=2)
+    hw16, = ax_b.plot(f1_w16, yb, linestyle="none", marker="o", markersize=3.4, color=C_INDIGO, label="W=16 (16/4)", zorder=3)
+    hw6, = ax_b.plot(f1_w6, yb, linestyle="none", marker="D", markersize=3.5, color=C_OCHRE, label="W=6 (6/2)", zorder=4)
+    ax_b.text(f1_w6[0] + 2.4, 0, "4.5×", va="center", ha="left", fontsize=7.1, color=C_OCHRE, fontweight="bold")
+    ax_b.text(f1_w6[1] + 2.4, 1, "4.3×", va="center", ha="left", fontsize=7.1, color=C_OCHRE, fontweight="bold")
+    ax_b.set_yticks(yb)
+    ax_b.set_yticklabels(b_labs)
+    ax_b.invert_yaxis()
+    ax_b.set_xlim(0, 84)
+    ax_b.set_xticks([0, 20, 40, 60, 80])
+    ax_b.set_ylim(len(b_labs) - 0.35, -1.85)
+    ax_b.set_title("Window-scale matching F1 jump", pad=5.0, fontweight="bold")
+    ax_b.set_xlabel("Sentence localization F1 (%)")
+    ax_b.legend(handles=[hw16, hw6], loc="upper left", ncol=2, frameon=False, handlelength=0.95, columnspacing=0.55, borderaxespad=0.15)
+
+    # Panel c: Multi-Peak Haar + Posterior-Grad Top-K NMS vs Top-1 Boundary MAE (K >= 2)
+    c_rows = [
+        ("R50_FourPara_Alternating_50pct", "50% Alt (K=7)"),
+        ("R25_TwoPara_Dispersed_25pct", "25% Disp (K=4)"),
+        ("R37_ThreePara_Contig_37pct", "38% 3-p (K=2)"),
+        ("R12_SinglePara_12pct", "12% 1-p (K=2)"),
+        ("R25_TwoPara_Contig_25pct", "25% 2-p (K=2)"),
+        ("R50_FourPara_Interior_50pct", "50% Sand (K=2)"),
+        ("R62_FivePara_Contig_62pct", "63% 5-p (K=2)"),
+        ("R75_SixPara_Contig_75pct", "75% 6-p (K=2)"),
+    ]
+    c_labs = [x[1] for x in c_rows]
+    mae_top1 = [float(reg_map[k]["switch_boundary_localization"]["top1_haar_mae_sents"]) for k, _ in c_rows]
+    mae_nms = [float(reg_map[k]["switch_boundary_localization"]["topk_joint_haar_grad_nms_mae_sents"]) for k, _ in c_rows]
+    yc = np.arange(len(c_labs))
+    for yi, m1, mn in zip(yc, mae_top1, mae_nms):
+        ax_c.plot([mn, m1], [yi, yi], color=C_MUTED, linewidth=1.00, zorder=2)
+    ht1, = ax_c.plot(mae_top1, yc, linestyle="none", marker="o", markersize=3.4, color=C_INDIGO, label="Top-1 Haar", zorder=3)
+    hnms, = ax_c.plot(mae_nms, yc, linestyle="none", marker="D", markersize=3.5, color=C_OCHRE, label="Top-K NMS", zorder=4)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels(c_labs)
+    ax_c.invert_yaxis()
+    ax_c.set_xlim(-0.4, 16.8)
+    ax_c.set_xticks([0, 4, 8, 12, 16])
+    ax_c.set_ylim(len(c_labs) - 0.35, -1.85)
+    ax_c.set_title("Multi-switch boundary MAE (K≥2)", pad=5.0, fontweight="bold")
+    ax_c.set_xlabel("Boundary MAE (sentences)")
+    ax_c.legend(handles=[hnms, ht1], loc="upper left", ncol=2, frameon=False, handlelength=0.95, columnspacing=0.55, borderaxespad=0.15)
+
+    # Panel d: Prompt-Style & 6-Discipline Lexicon-Blind Invariance (0.00 Buzzwords Everywhere)
+    d_rows = [
+        ("PromptStyle", "standard_scholarly", "Std. Prompt"),
+        ("PromptStyle", "stealth_nobuzz", "Stealth Prompt"),
+        ("Discipline", "PhysEng", "Phys/Eng"),
+        ("Discipline", "EconSoc", "Econ/Soc"),
+        ("Discipline", "CompAI", "Comp/AI"),
+        ("Discipline", "EcoEnv", "Eco/Env"),
+        ("Discipline", "BioMed", "BioMed"),
+        ("Discipline", "EarthHydro", "Earth/Hydro"),
+    ]
+    d_labs = [x[2] for x in d_rows]
+    doc_auc_d = [100.0 * float(st_map[(ax_k, v_k)]["hybrid_25_50pct_doc_auroc"]) for ax_k, v_k, _ in d_rows]
+    sent_auc_d = [100.0 * float(st_map[(ax_k, v_k)]["hybrid_25_50pct_parafused_sent_auroc"]) for ax_k, v_k, _ in d_rows]
+    yd = np.arange(len(d_labs))
+    ax_d.axvline(50.0, color=C_MUTED, linestyle="--", linewidth=0.68)
+    ax_d.axhline(1.5, color=C_MUTED, linestyle=":", linewidth=0.65)
+    for yi, vd, vs in zip(yd, doc_auc_d, sent_auc_d):
+        ax_d.plot([vd, vs], [yi, yi], color=C_MUTED, linewidth=1.05, zorder=2)
+    hdd, = ax_d.plot(doc_auc_d, yd, linestyle="none", marker="o", markersize=3.4, color=C_INDIGO, label="Doc AUROC", zorder=3)
+    hds, = ax_d.plot(sent_auc_d, yd, linestyle="none", marker="D", markersize=3.5, color=C_OCHRE, label="Para-sent", zorder=4)
+    ax_d.set_yticks(yd)
+    ax_d.set_yticklabels(d_labs)
+    ax_d.invert_yaxis()
+    ax_d.set_xlim(47, 81)
+    ax_d.set_xticks([50, 60, 70, 80])
+    ax_d.set_ylim(len(d_labs) - 0.35, -1.85)
+    ax_d.set_title("Prompt & 6-field invariance", pad=5.0, fontweight="bold")
+    ax_d.set_xlabel("25–50% hybrid AUROC (%)")
+    ax_d.legend(handles=[hdd, hds], loc="upper left", ncol=2, frameon=False, handlelength=0.95, columnspacing=0.55, borderaxespad=0.15)
+
+    place_lattice_tags_2x2(fig, axes, x_left=0.015, x_right=0.518, y_top=0.968, y_bot=0.478)
+    return save_fig_pair(fig, "Figure_S6")
+
+
 def main() -> None:
     s1 = build_figure_s1()
     s2 = build_figure_s2()
     s3 = build_figure_s3()
     s4 = build_figure_s4()
     s5 = build_figure_s5()
-    print("COMPILED_SUPP_FIGURES:", [str(x[0].name) for x in (s1, s2, s3, s4, s5)])
+    s6 = build_figure_s6()
+    print("COMPILED_SUPP_FIGURES:", [str(x[0].name) for x in (s1, s2, s3, s4, s5, s6)])
 
 
 if __name__ == "__main__":

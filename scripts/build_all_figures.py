@@ -1,8 +1,8 @@
-"""Master Reproduction Compiler & Vector Verifier for All 11 Flagship Figures.
+"""Master Reproduction Compiler & Vector Verifier for All 12 Flagship Figures.
 
 Reproduces:
   - Main Figures: Figure_1.pdf .. Figure_6.pdf (+ 600 DPI PNGs)
-  - Supplementary Figures: Figure_S1.pdf .. Figure_S5.pdf (+ 600 DPI PNGs)
+  - Supplementary Figures: Figure_S1.pdf .. Figure_S6.pdf (+ 600 DPI PNGs)
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import make_supp_figures  # noqa: E402
 
 EXPECTED_STEMS = [
     "Figure_1", "Figure_2", "Figure_3", "Figure_4", "Figure_5", "Figure_6",
-    "Figure_S1", "Figure_S2", "Figure_S3", "Figure_S4", "Figure_S5",
+    "Figure_S1", "Figure_S2", "Figure_S3", "Figure_S4", "Figure_S5", "Figure_S6",
 ]
 
 
@@ -32,7 +32,7 @@ def verify_figure_outputs() -> None:
         with fitz.open(pdf_p) as doc:
             if len(doc) != 1 or not doc[0].get_text('text').strip():
                 raise RuntimeError(f"Invalid vector text stream in {stem}.pdf")
-    print("FIGURE_REPRODUCTION_PASS: all 11 pure-vector PDF + 600 DPI PNG pairs verified.")
+    print("FIGURE_REPRODUCTION_PASS: all 12 pure-vector PDF + 600 DPI PNG pairs verified.")
 
 
 def main() -> None:
