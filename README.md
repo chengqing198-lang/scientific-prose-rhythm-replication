@@ -5,9 +5,9 @@
 <h1 align="center">One Hundred Twenty-Six Years of Scientific Prose Reveal a Post-2022 Structural Phase Transition Beneath Lexical Evasion and Institutional Screening</h1>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.24958351"><img src="https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24958351-1F3A73?style=flat-square" alt="Zenodo DOI"/></a>
-  <a href="https://github.com/chengqing198-lang/paper-ai-detector"><img src="https://img.shields.io/badge/Diagnostic_Engine-HoloCadence--1D-1F3A73?style=flat-square" alt="HoloCadence-1D"/></a>
-  <a href="manuscript/Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf"><img src="https://img.shields.io/badge/Flagship_Preprint-PDF_(Main_+_SI)-C85A17?style=flat-square" alt="Preprint PDF"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24832556"><img src="https://img.shields.io/badge/Zenodo_Preprint_DOI-10.5281%2Fzenodo.24832556-C85A17?style=flat-square" alt="Zenodo Preprint Concept DOI"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24833680"><img src="https://img.shields.io/badge/Zenodo_Archive_DOI-10.5281%2Fzenodo.24833680-1F3A73?style=flat-square" alt="Zenodo Software Concept DOI"/></a>
+  <a href="https://github.com/chengqing198-lang/paper-ai-detector"><img src="https://img.shields.io/badge/Diagnostic_Engine-HoloCadence--1D_v2.1.0-1F3A73?style=flat-square" alt="HoloCadence-1D"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-495057?style=flat-square" alt="License"/></a>
 </p>
 
@@ -17,7 +17,7 @@
 
 This repository provides the complete empirical data summaries, figure-reproduction scripts, pure-vector compiled manuscripts (`PDF` & `DOCX`), and the air-gapped campus dissertation cohort scanner accompanying the flagship research article:
 
-> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint & Replication Suite (`doi:10.5281/zenodo.24958351`).
+> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint (`doi:10.5281/zenodo.24832556`) & Replication Suite (`doi:10.5281/zenodo.24833680`, Release `v2.1.0`).
 
 Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP`) diagnostic package (**`HoloCadence-1D`** content-lexicon-blind primary engine + 15-channel 32-step Midpoint Integrated Gradients + Multi-Scale `Haar` Wavelet Hybrid Switch Localizer + optional mountable `--lexical-addon`):
 - **`paper-ai-detector`**: https://github.com/chengqing198-lang/paper-ai-detector
@@ -39,10 +39,10 @@ Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP
    - **Institutional Regulatory Double-Bind**: Heuristic commercial `AIGC` gates (`AIGC查重`) inflict `9.52%–14.87%` false alarms on pre-2023 top-decile Greater China journal papers and **`62.67%` false positives** (`20%`-block redline; **`42.27×` paired McNemar odds** over `HoloCadence-1D`, $p < 10^{-300}$) across `1,969` authentic pre-2023 human degree theses.
    - **Lexical Evasion vs. Deep 1D Homogenization**: Publicly archived Mainland China post-2023 theses suppress `94.6%` of surface buzzword growth (`Mainland minus HK/TW DiD = -1.016/1k`, $p = 0.0169$) and trigger `+80.95%` defensive abstract sentence chopping (`p = 0.0450`), yet surge `+33.45` percentage points in `HoloCadence-1D` 1D structure (`5.26% -> 38.71%`). Across journal articles, `Ecology` exhibits candid marker adoption (`26.27%`), `Biomedicine / CAMS` scrubs buzzwords (`0.0%–4.52%`) while shifting `84.08%` of full texts in 1D cadence, and pre-2023 `Retracted` cohorts carry rigid paper-mill connector templates (`2.539–4.088/1k`).
 
-4. **`HoloCadence-1D` (`|Σ| = 48`) Five-Fold Out-of-Journal Validation (`N = 23,987`) & Nyquist Horizon**
-   - **Pre-LLM Out-of-Journal Specificity**: **`2.08%`** (`5%` tier) and **`0.69%`** (`1%` tier) FPR on compiled two-column pre-2021 `arXiv` PDFs (`n = 144`); **`5.03%`** (`5%` tier) and **`0.96%`** (`1%` tier) across `1,969` pre-2023 human theses; **`0.00%`** across `56` pre-2023 full-text dissertation body chapters.
+4. **`HoloCadence-1D` (`|Σ| = 48`) Five-Fold Out-of-Journal Validation (`N = 23,987`), `Qwen4-35B-A3B` 12-Topology Paragraph Localization (`N = 2,520`), & Nyquist Horizon**
+   - **Pre-LLM Out-of-Journal Specificity**: **`2.08%`** (`5%` tier) and **`0.69%`** (`1%` tier) FPR on compiled two-column pre-2021 `arXiv` PDFs (`n = 144`); **`2.86%`** (`5%` tier) and **`0.95%`** (`1%` tier) across `210` unmodified `2005–2020` base papers (`0.00%` on `arXiv` & `Review_Survey`); **`5.03%`** (`5%` tier) and **`0.96%`** (`1%` tier) across `1,969` pre-2023 human theses; **`0.00%`** across `56` pre-2023 full-text dissertation body chapters.
    - **Zero-Buzzword 5-Family Stealth Pure Generation (`5,360` vs. `2,023`, strict 5-fold OOF)**: **`0.9697` AUROC / `0.9875` PR-AUC / `84.01%` TPR@5%FPR** (vs. `0.5000` surface lexical floor).
-   - **Zero-Buzzword Full-Text Human–LLM Hybrids (`800` vs. `9,211`)**: **`56.00%` Recall@5%FPR / `0.8509` AUROC** via multi-scale `Haar` wavelet changepoint flux (`53.00%` on `25%` single-section polishes; `59.00%` on `50%` two-section splices).
+   - **Zero-Buzzword Full-Text Section & Paragraph Hybrids**: **`56.00%` Recall@5%FPR / `0.8509` AUROC** on `25%–50%` section splices (`800` vs. `9,211`); across `2,520` fact-anchored `Qwen4-35B-A3B` manuscripts (`1,680` paragraphs across `75` journals emitting **`0.00` Tier-1 buzzwords/paper even unprompted**), paragraph-scale (`W = 6`, stride `2`) mirror-reflected windows boost single- and dispersed-paragraph `F1` by **`4.34×–4.54×`**, while multi-peak `Haar` + posterior-gradient Top-$K$ non-maximum suppression ($\Delta k \ge 4$ sentences) cuts multi-boundary localization `MAE` to **`0.58–4.68` sentences** (`2.36` sentences on dispersed 2-paragraph islands, `91.55%` within `±6` sentences).
    - **Nyquist Sentence-Budget Horizon**: Lexicon-blind group verification scales from `0.6029` AUROC at `W = 8` sentences (short abstract) to `0.8450` at `W = 24` and **`0.9080` at `W = 50` sentences**.
 
 ---
@@ -55,15 +55,15 @@ scientific-prose-rhythm-replication/
 │   ├── cover_banner_v2.png                          # Dual-hero Fig. 1a (dψ₁/dt) + HoloCadence-1D architecture banner
 │   └── cover_banner_v2.pdf                          # Pure-vector dual-hero banner
 ├── manuscript/
-│   ├── Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_0.pdf
+│   ├── Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_1.pdf
 │   ├── Main_Manuscript.pdf                          # Pure-vector Research Article PDF (Figs. 1–6, Tables 1–2)
 │   ├── Main_Manuscript.docx                         # Publication-formatted Word DOCX
-│   ├── Supplementary_Materials.pdf                  # Pure-vector SI PDF (Notes S1–S8, Figs. S1–S5, Tables S1–S13)
+│   ├── Supplementary_Materials.pdf                  # Pure-vector SI PDF (Notes S1–S8, Figs. S1–S6, Tables S1–S14)
 │   ├── Supplementary_Materials.docx                 # Publication-formatted SI Word DOCX
 │   └── references.bib                               # 43 live DOI-verified references
 ├── figures/
 │   ├── Figure_1.pdf .. Figure_6.pdf                 # Pure-vector 159.20 mm ISO A4 main plates (+ 600 DPI PNGs)
-│   └── Figure_S1.pdf .. Figure_S5.pdf               # Pure-vector 159.20 mm ISO A4 SI plates (+ 600 DPI PNGs)
+│   └── Figure_S1.pdf .. Figure_S6.pdf               # Pure-vector 159.20 mm ISO A4 SI plates (+ 600 DPI PNGs)
 ├── data_summaries/
 │   ├── century_1m_manifold_and_events_summary.json  # 1,065,777-article 1900–2026 manifold, E1–E7 ITS/DiD & scaling law
 │   ├── data_cleaning_and_debias_100k_audit.json     # 106,571-document C1–C4 decontamination & B1–B4 debiasing
@@ -78,17 +78,20 @@ scientific-prose-rhythm-replication/
 │   ├── f2_pilot_leakage_report.json                 # Stage F2 19W/0T/5L paired CIs, placebos & 0.000000 label-flip audit
 │   ├── f2_paired_clusters.csv                       # 24-cluster paired error rates for Figure S4c
 │   ├── nyquist_18lab_scaling_summary.json           # 18-lab disjoint half-corpus Nyquist sentence-budget scaling
-│   └── degree_thesis_natural_experiment_summary.json# 3,067-dissertation (176-chapter) 2016–2026 ETD natural experiment
+│   ├── degree_thesis_natural_experiment_summary.json# 3,067-dissertation (176-chapter) 2016–2026 ETD natural experiment
+│   └── qwen4_2520_segment_localization_summary.json # 2,520-manuscript (1,680-paragraph) Qwen4-35B-A3B 12-topology localization
 ├── scripts/
 │   ├── figure_style.py                              # Shared 159.20 mm TrueType vector style configuration
 │   ├── make_main_figures.py                         # Reproduces Figures 1–6 deterministically from data_summaries/
-│   ├── make_supp_figures.py                         # Reproduces Figures S1–S5 deterministically from data_summaries/
+│   ├── make_supp_figures.py                         # Reproduces Figures S1–S6 deterministically from data_summaries/
 │   └── build_all_figures.py                         # Master figure build entrypoint
 ├── tools/
 │   ├── scan_campus_thesis_archive.py                # 100% air-gapped localhost batch scanner for campus ETD & paired SCI cohorts
 │   └── etd_cadence_core.py                          # Offline cadence & commercial-gate evaluator
 ├── docs/
 │   └── DEGREE_THESIS_ACQUISITION_CHANNELS_PLAYBOOK.md # Operational guide for 5 compliant ETD channels & within-author design
+├── benchmarks/
+│   └── holocadence_qwen4_segloc_2520/               # Public 2,520-manuscript (1,680-paragraph) Qwen4-35B-A3B localization benchmark
 ├── CITATION.cff
 ├── LICENSE
 └── SHA256SUMS.txt
