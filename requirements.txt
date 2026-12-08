@@ -1,7 +1,0 @@
-numpy
-pandas
-torch>=2.6
-scikit-learn
-lxml
-python-docx
-pyarrow
