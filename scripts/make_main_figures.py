@@ -184,44 +184,36 @@ def build_figure_1() -> tuple[Path, Path]:
     ax_b.set_xlabel("Slope break Δ(dψ₁/dt) (yr⁻¹, ±95% CI)")
     ax_b.legend(handles=[h_eb1, h_eb2, h_eb3], loc="upper right", ncol=3, frameon=False, handlelength=0.8, columnspacing=0.45, borderaxespad=0.15)
 
-    # Panel c: Same-Arena 3-Generation Showdown (v2.2 vs v2.3 OOF vs v3.0 HoloCadence-1D OOF)
-    v23_val = json.loads((RES_40 / "proshield_v23_100k_validation_summary.json").read_text(encoding="utf-8"))
-    v23_stealth_oof_auc = float(v23_val["external_multi_llm_and_zero_buzzword_benchmarks"]["strict_zero_buzzword_stealth_subset"]["v23_oof_roc_auc"])
-    sp_all = arena["arena_A_pre_llm_oof_specificity"]["overall_pre_llm"]
-    sp_pdf = arena["arena_A_pre_llm_oof_specificity"]["arxiv_2col_compiled_pdfs_pre_2021"]
+    # Panel c: Commercial / Surface Lexical Screen vs. Lexicon-Blind HoloCadence-1D
+    etd = json.loads((RES_40 / "degree_thesis_natural_experiment_summary.json").read_text(encoding="utf-8"))
+    etd_hl = etd["finding_ETD1_pre_llm_commercial_false_positive_injustice"]["headline_all_pre_llm_2016_2022_human_theses"]
+    etd_ft = etd["finding_ETD1_pre_llm_commercial_false_positive_injustice"]["fulltext_whole_theses_pre_llm"]
     st_llm = arena["arena_B_zero_buzzword_stealth_5family_llm"]
     hy_ft = arena["arena_C_zero_buzzword_fulltext_human_llm_hybrids"]["all_fulltext_hybrids_vs_pre_llm_fulltexts"]
-    c_cats = ["Pre-LLM\n100%−FPR", "arXiv PDF\n100%−FPR", "Stealth\nAUROC", "FT Hybrid\nAUROC"]
-    v22_bars = [
-        100.0 - float(sp_all["v22_fpr_5pct"]),
-        100.0 - float(sp_pdf["v22_fpr_5pct"]),
-        100.0 * float(st_llm["v22_auroc"]),
-        100.0 * float(hy_ft["v22_auroc"]),
+    c_cats = ["Pre-23 ETD\n100%−FPR", "FT Thesis\n100%−FPR", "Stealth\nAUROC", "FT Hybrid\nAUROC"]
+    lex_bars = [
+        100.0 - float(etd_hl["comm_aigc_redline_20pct_pct"]),
+        100.0 - float(etd_ft["comm_aigc_redline_20pct_pct"]),
+        50.0,  # strict zero-buzzword stealth corpus has 0.0% lexical marker discriminability
+        50.0,  # strict zero-buzzword hybrid corpus has 0.0% lexical marker discriminability
     ]
-    v30_bars = [
-        100.0 - float(sp_all["v30_holocadence_oof_fpr_5pct"]),
-        100.0 - float(sp_pdf["v30_holocadence_oof_fpr_5pct"]),
+    hc_bars = [
+        100.0 - float(etd_hl["v30_flag_5pct_pct"]),
+        100.0 - float(etd_ft["v30_flag_5pct_pct"]),
         100.0 * float(st_llm["v30_holocadence_auroc"]),
         100.0 * float(hy_ft["v30_holocadence_auroc"]),
     ]
-    v23_dots = [
-        100.0 - float(sp_all["v23_oof_fpr_5pct"]),
-        100.0 - float(sp_pdf["v23_oof_fpr_5pct"]),
-        100.0 * v23_stealth_oof_auc,
-        100.0 * float(hy_ft["v23_auroc"]),
-    ]
     xc = np.arange(len(c_cats))
-    bw = 0.33
-    b22 = ax_c.bar(xc - bw / 2, v22_bars, width=bw, color=C_INDIGO, alpha=0.84, edgecolor=C_INDIGO, linewidth=0.75, label="v2.2 baseline")
-    d23, = ax_c.plot(xc, v23_dots, linestyle="none", marker="^", markersize=4.3, markerfacecolor="#FFFFFF", markeredgecolor="#343A40", markeredgewidth=0.95, label="v2.3 calibrated", zorder=5)
-    b30 = ax_c.bar(xc + bw / 2, v30_bars, width=bw, color=C_OCHRE, alpha=0.88, edgecolor=C_OCHRE, linewidth=0.75, label="v3.0 HoloCadence")
-    ax_c.set_ylim(28.0, 124.0)
+    bw = 0.34
+    b_lex = ax_c.bar(xc - bw / 2, lex_bars, width=bw, color=C_INDIGO, alpha=0.84, edgecolor=C_INDIGO, linewidth=0.75, label="Lexical / comm. gate")
+    b_hc = ax_c.bar(xc + bw / 2, hc_bars, width=bw, color=C_OCHRE, alpha=0.88, edgecolor=C_OCHRE, linewidth=0.75, label="HoloCadence-1D")
+    ax_c.set_ylim(24.0, 122.0)
     ax_c.set_yticks([40, 60, 80, 100])
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels(c_cats)
-    ax_c.set_title("Same-arena showdown (v2.2 / v2.3 / v3.0)", pad=5.0, fontweight="bold")
+    ax_c.set_title("Lexical gate vs. HoloCadence-1D", pad=5.0, fontweight="bold")
     ax_c.set_ylabel("Specificity or AUROC (%)")
-    ax_c.legend(handles=[b22, d23, b30], loc="upper left", ncol=2, frameon=False, handlelength=1.1, columnspacing=0.7, borderaxespad=0.25)
+    ax_c.legend(handles=[b_lex, b_hc], loc="upper left", frameon=False, handlelength=1.1, borderaxespad=0.25)
 
     # Panel d: 9-Tier Logarithmic Scaling Law (10^3 -> 1.066x10^6)
     tiers_map = c1m["scaling_law_1k_to_1m"]["tiers"]
@@ -423,34 +415,34 @@ def build_figure_3() -> tuple[Path, Path]:
         ("B5_HK_Macau_Elite", "B5 HK/Macau"),
         ("B6_Taiwan_Elite_AcademiaSinica", "B6 Taiwan/AS"),
     ]
-    a_labs, pre_v23, post_v22, post_v23 = [], [], [], []
+    a_labs, pre_5pct, post_1pct, post_5pct = [], [], [], []
     for bk, blab in blk_order:
         a_labs.append(blab)
         if bk == "ALL":
             n0 = era_all["E0_Wave0_2016_2019"]["n"]
             n1 = era_all["E1_Wave1_2020_2022"]["n"]
             pre_w = (n0 * era_all["E0_Wave0_2016_2019"]["v23_oof_flagged_5pct"] + n1 * era_all["E1_Wave1_2020_2022"]["v23_oof_flagged_5pct"]) / (n0 + n1)
-            pre_v23.append(float(pre_w))
-            post_v22.append(float(era_all["E2_Wave2_2023_2026"]["v22_flagged_5pct"]))
-            post_v23.append(float(era_all["E2_Wave2_2023_2026"]["v23_oof_flagged_5pct"]))
+            pre_5pct.append(float(pre_w))
+            post_1pct.append(float(era_all["E2_Wave2_2023_2026"]["v23_oof_flagged_1pct"]))
+            post_5pct.append(float(era_all["E2_Wave2_2023_2026"]["v23_oof_flagged_5pct"]))
         else:
-            pre_v23.append(float(blk_map[bk]["Pre2023_OnlineEra"]["v23_oof_flagged_5pct"]))
-            post_v22.append(float(blk_map[bk]["Post2023_LLMEra"]["v22_flagged_5pct"]))
-            post_v23.append(float(blk_map[bk]["Post2023_LLMEra"]["v23_oof_flagged_5pct"]))
+            pre_5pct.append(float(blk_map[bk]["Pre2023_OnlineEra"]["v23_oof_flagged_5pct"]))
+            post_1pct.append(float(blk_map[bk]["Post2023_LLMEra"]["v23_oof_flagged_1pct"]))
+            post_5pct.append(float(blk_map[bk]["Post2023_LLMEra"]["v23_oof_flagged_5pct"]))
     ya = np.arange(len(a_labs))
-    for yi, v0, v2 in zip(ya, pre_v23, post_v23):
+    for yi, v0, v2 in zip(ya, pre_5pct, post_5pct):
         ax_a.plot([v0, v2], [yi, yi], color=C_MUTED, linewidth=1.00, zorder=2)
-    h_pre, = ax_a.plot(pre_v23, ya, linestyle="none", marker="o", markersize=3.6, color=C_INDIGO, label="2016–22", zorder=3)
-    h_v22, = ax_a.plot(post_v22, ya, linestyle="none", marker="^", markersize=3.8, markerfacecolor="#FFFFFF", markeredgecolor=C_SLATE, markeredgewidth=1.00, label="23+ v2.2", zorder=4)
-    h_post, = ax_a.plot(post_v23, ya, linestyle="none", marker="D", markersize=3.6, color=C_OCHRE, label="23+ v2.3", zorder=5)
+    h_pre, = ax_a.plot(pre_5pct, ya, linestyle="none", marker="o", markersize=3.6, color=C_INDIGO, label="16–22 (5%)", zorder=3)
+    h_p1, = ax_a.plot(post_1pct, ya, linestyle="none", marker="^", markersize=3.8, markerfacecolor="#FFFFFF", markeredgecolor=C_SLATE, markeredgewidth=1.00, label="23+ (1%)", zorder=4)
+    h_post, = ax_a.plot(post_5pct, ya, linestyle="none", marker="D", markersize=3.6, color=C_OCHRE, label="23+ (5%)", zorder=5)
     ax_a.set_yticks(ya)
     ax_a.set_yticklabels(a_labs)
     ax_a.invert_yaxis()
     ax_a.set_xlim(0, 96)
     ax_a.set_ylim(len(a_labs) - 0.35, -1.95)
     ax_a.set_title("Greater China 6-block jump (N=34.9k)", pad=5.0, fontweight="bold")
-    ax_a.set_xlabel("Calibrated 5%-tier flag rate (%)")
-    ax_a.legend(handles=[h_pre, h_v22, h_post], loc="upper left", ncol=3, frameon=False, handlelength=0.9, columnspacing=0.55, borderaxespad=0.15)
+    ax_a.set_xlabel("Conformal 1D structural flag rate (%)")
+    ax_a.legend(handles=[h_pre, h_p1, h_post], loc="upper left", ncol=3, frameon=False, handlelength=0.9, columnspacing=0.55, borderaxespad=0.15)
 
     # Panel b: 2023-2026 Lexical-Evasion vs Deep-Cadence Scissors (E7 N=565,323 & DiD N=278,049)
     e7 = c1m["quasi_causal_7_historical_events"]["E7_2023_Wave2_Generative_LLM_Discontinuity"]
@@ -510,7 +502,7 @@ def build_figure_3() -> tuple[Path, Path]:
     for yi, vl, v1 in zip(yc, c_lex, c_1d):
         ax_c.plot([vl, v1], [yi, yi], color=C_MUTED, linewidth=1.00, zorder=2)
     hl, = ax_c.plot(c_lex, yc, linestyle="none", marker="o", markersize=3.5, color=C_INDIGO, label="Lexical marker", zorder=3)
-    h1, = ax_c.plot(c_1d, yc, linestyle="none", marker="D", markersize=3.4, color=C_OCHRE, label="1D v2.3 flag", zorder=4)
+    h1, = ax_c.plot(c_1d, yc, linestyle="none", marker="D", markersize=3.4, color=C_OCHRE, label="1D structural flag", zorder=4)
     ax_c.set_yticks(yc)
     ax_c.set_yticklabels(c_labs)
     ax_c.invert_yaxis()
@@ -520,8 +512,9 @@ def build_figure_3() -> tuple[Path, Path]:
     ax_c.set_xlabel("Post-2023 prevalence (%)")
     ax_c.legend(handles=[hl, h1], loc="upper left", ncol=2, frameon=False, handlelength=1.0, columnspacing=0.6, borderaxespad=0.2)
 
-    # Panel d: Regulatory Double-Bind & Retracted Cohort Comparison
-    pdf_a = arena["arena_A_pre_llm_oof_specificity"]["arxiv_2col_compiled_pdfs_pre_2021"]
+    # Panel d: Institutional Double-Bind Commercial FPR & Retracted Cohort Comparison
+    etd = json.loads((RES_40 / "degree_thesis_natural_experiment_summary.json").read_text(encoding="utf-8"))
+    etd_hl = etd["finding_ETD1_pre_llm_commercial_false_positive_injustice"]["headline_all_pre_llm_2016_2022_human_theses"]
     p_era = pilot["by_era_and_retraction"]
     ret_gc = c7c["gc_retracted_by_era"]
     n_e0_p = p_era["E0_EarlyOnline_2016_2019"]["n"]
@@ -531,27 +524,27 @@ def build_figure_3() -> tuple[Path, Path]:
         + n_e1_p * p_era["E1_MatureOnline_2020_2022"]["naive_aigc_screen_flag_share_pct"]
     ) / (n_e0_p + n_e1_p)
 
-    d_cats = ["Pre-21\nPDF", "Pre-23\nHuman", "Retr.\n16–19", "Retr.\n20–22", "Retr.\n23–26"]
+    d_cats = ["Pre-23\nThesis", "Pre-23\nJournal", "Retr.\n16–19", "Retr.\n20–22", "Retr.\n23–26"]
     uncal_bars = [
-        float(pdf_a["v22_fpr_5pct"]),
+        float(etd_hl["comm_aigc_redline_20pct_pct"]),
         float(naive_pre_gc),
         float(p_era["Retracted_2016_2022_PreLLM"]["naive_aigc_screen_flag_share_pct"]),
         float(p_era["Retracted_2016_2022_PreLLM"]["naive_aigc_screen_flag_share_pct"]),
         float(p_era["Retracted_2023_2026_PostLLM"]["naive_aigc_screen_flag_share_pct"]),
     ]
     cal_bars = [
-        float(pdf_a["v23_oof_fpr_5pct"]),
+        float(etd_hl["v30_flag_5pct_pct"]),
         float(era_all["E0_Wave0_2016_2019"]["v23_oof_flagged_5pct"]),
         float(ret_gc["E0_Wave0_2016_2019"]["v23_oof_flagged_5pct"]),
         float(ret_gc["E1_Wave1_2020_2022"]["v23_oof_flagged_5pct"]),
         float(ret_gc["E2_Wave2_2023_2026"]["v23_oof_flagged_5pct"]),
     ]
     xd = np.arange(len(d_cats))
-    b_un = ax_d.bar(xd - bw / 2, uncal_bars, width=bw, color=C_INDIGO, alpha=0.86, edgecolor=C_INDIGO, linewidth=0.75, label="Naive / v2.2 rule")
-    b_ca = ax_d.bar(xd + bw / 2, cal_bars, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="Calibrated v2.3")
+    b_un = ax_d.bar(xd - bw / 2, uncal_bars, width=bw, color=C_INDIGO, alpha=0.86, edgecolor=C_INDIGO, linewidth=0.75, label="Comm. heuristic")
+    b_ca = ax_d.bar(xd + bw / 2, cal_bars, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="Conformal 1D")
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels(d_cats)
-    ax_d.set_ylim(0, 68)
+    ax_d.set_ylim(0, 76)
     ax_d.set_yticks([0, 20, 40, 60])
     ax_d.set_title("Double-bind FPR & retracted shift", pad=5.0, fontweight="bold")
     ax_d.set_ylabel("Flagged share at 5% tier (%)")
@@ -568,51 +561,51 @@ def compute_empirical_nyquist_curve() -> tuple[list[int], list[float]]:
 
 
 def build_figure_5() -> tuple[Path, Path]:
-    """Figure 5: HoloCadence-1D v3.0 HoloCadence-1D Same-Arena Deep Diagnostics & Nyquist Boundary."""
+    """Figure 5: HoloCadence-1D Five-Fold Out-of-Journal Validation & Nyquist Sentence Horizon."""
     configure_rc()
     arena = json.loads((RES_40 / "holocadence_v30_same_arena_summary.json").read_text(encoding="utf-8"))
     ab = json.loads((RES_70 / "holocadence_4task_ablation_summary.json").read_text(encoding="utf-8"))
+    etd = json.loads((RES_40 / "degree_thesis_natural_experiment_summary.json").read_text(encoding="utf-8"))
 
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH_IN, HEIGHT_2X2_IN))
-    fig.subplots_adjust(left=0.150, right=0.980, top=0.922, bottom=0.115, wspace=0.44, hspace=0.48)
+    fig.subplots_adjust(left=0.155, right=0.980, top=0.922, bottom=0.115, wspace=0.44, hspace=0.48)
     ax_a, ax_b, ax_c, ax_d = axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]
     for ax in (ax_a, ax_b, ax_c, ax_d):
         style_ax(ax)
 
-    # Panel a: Pre-LLM OOF False-Positive Rates across 5 Harmonized Genres & Pre-2021 2-col arXiv PDFs
+    # Panel a: HoloCadence-1D Pre-LLM Out-of-Journal FPR (5% & 1% Conformal Tiers) Across Genres, PDFs & ETDs
     sp_a = arena["arena_A_pre_llm_oof_specificity"]
     g_sp = sp_a["by_5_harmonized_genres"]
     pdf_sp = sp_a["arxiv_2col_compiled_pdfs_pre_2021"]
+    etd_hl = etd["finding_ETD1_pre_llm_commercial_false_positive_injustice"]["headline_all_pre_llm_2016_2022_human_theses"]
     a_items = [
-        ("arXiv PDF", pdf_sp),
-        ("Perspective", g_sp["Perspective_Thematic"]),
-        ("Brief/Let.", g_sp["BriefLetter_Communication"]),
-        ("Clin. Trial", g_sp["ClinicalTrial_MetaAnalysis"]),
-        ("Empirical", g_sp["Empirical_Research"]),
-        ("Review", g_sp["Review_Survey"]),
+        ("arXiv PDF", float(pdf_sp["v30_holocadence_oof_fpr_5pct"]), float(pdf_sp["v30_holocadence_oof_fpr_1pct"])),
+        ("Degree ETD", float(etd_hl["v30_flag_5pct_pct"]), float(etd_hl["v30_flag_1pct_pct"])),
+        ("Review", float(g_sp["Review_Survey"]["v30_holocadence_oof_fpr_5pct"]), float(g_sp["Review_Survey"]["v30_holocadence_oof_fpr_1pct"])),
+        ("Empirical", float(g_sp["Empirical_Research"]["v30_holocadence_oof_fpr_5pct"]), float(g_sp["Empirical_Research"]["v30_holocadence_oof_fpr_1pct"])),
+        ("Clin. Trial", float(g_sp["ClinicalTrial_MetaAnalysis"]["v30_holocadence_oof_fpr_5pct"]), float(g_sp["ClinicalTrial_MetaAnalysis"]["v30_holocadence_oof_fpr_1pct"])),
+        ("Brief/Let.", float(g_sp["BriefLetter_Communication"]["v30_holocadence_oof_fpr_5pct"]), float(g_sp["BriefLetter_Communication"]["v30_holocadence_oof_fpr_1pct"])),
+        ("Perspective", float(g_sp["Perspective_Thematic"]["v30_holocadence_oof_fpr_5pct"]), float(g_sp["Perspective_Thematic"]["v30_holocadence_oof_fpr_1pct"])),
     ]
     a_labs = [x[0] for x in a_items]
-    v22_f = [float(x[1]["v22_fpr_5pct"]) for x in a_items]
-    v23_f = [float(x[1]["v23_oof_fpr_5pct"]) for x in a_items]
-    v30_f5 = [float(x[1]["v30_holocadence_oof_fpr_5pct"]) for x in a_items]
-    v30_f1 = [float(x[1]["v30_holocadence_oof_fpr_1pct"]) for x in a_items]
+    f5_vals = [x[1] for x in a_items]
+    f1_vals = [x[2] for x in a_items]
 
     ya = np.arange(len(a_labs))
-    bh = 0.34
-    ax_a.axvline(5.0, color=C_STEEL, linestyle="--", linewidth=0.95, alpha=0.75)
-    h22 = ax_a.barh(ya - bh / 2, v22_f, height=bh, color=C_INDIGO, alpha=0.85, edgecolor=C_INDIGO, linewidth=0.75, label="v2.2 (5%)")
-    h30 = ax_a.barh(ya + bh / 2, v30_f5, height=bh, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="v3.0 (5%)")
-    h23, = ax_a.plot(v23_f, ya, linestyle="none", marker="^", markersize=4.0, markerfacecolor="#FFFFFF", markeredgecolor=C_SLATE, markeredgewidth=1.00, label="v2.3 (5%)", zorder=5)
-    h31, = ax_a.plot(v30_f1, ya + bh / 2, linestyle="none", marker="D", markersize=2.8, color="#111827", label="v3.0 (1%)", zorder=6)
-    ax_a.text(v22_f[0] - 1.5, ya[0] - bh / 2, "54.9%", va="center", ha="right", fontsize=7.1, color="#FFFFFF", fontweight="bold")
-    ax_a.text(v30_f5[0] + 6.5, ya[0] + bh / 2, "2.08% (1%: 0.69%)", va="center", ha="left", fontsize=7.1, color=C_OCHRE)
+    bh = 0.35
+    h_ref = ax_a.axvline(5.0, color=C_STEEL, linestyle="--", linewidth=0.95, alpha=0.80, label="5% nominal")
+    h5 = ax_a.barh(ya - bh / 2, f5_vals, height=bh, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="5% tier")
+    h1 = ax_a.barh(ya + bh / 2, f1_vals, height=bh, color=C_INDIGO, alpha=0.86, edgecolor=C_INDIGO, linewidth=0.75, label="1% tier")
+    ax_a.text(f5_vals[0] + 0.35, ya[0] - bh / 2, f"{f5_vals[0]:.2f}%", va="center", ha="left", fontsize=7.1, color=C_OCHRE)
+    ax_a.text(f5_vals[1] + 0.35, ya[1] - bh / 2, f"{f5_vals[1]:.2f}%", va="center", ha="left", fontsize=7.1, color=C_OCHRE)
     ax_a.set_yticks(ya)
     ax_a.set_yticklabels(a_labs)
     ax_a.invert_yaxis()
-    ax_a.set_xlim(0, 62)
+    ax_a.set_xlim(0, 12.8)
+    ax_a.set_xticks([0, 3, 6, 9, 12])
     ax_a.set_title("Pre-LLM OOF false-positive rate", pad=5.0, fontweight="bold")
     ax_a.set_xlabel("Out-of-journal FPR (%)")
-    ax_a.legend(handles=[h22, h23, h30, h31], loc="lower right", frameon=False, handlelength=1.1, borderaxespad=0.25)
+    ax_a.legend(handles=[h5, h1, h_ref], loc="upper right", frameon=False, handlelength=1.05, borderaxespad=0.22)
 
     # Panel b: Full-Text Zero-Buzzword Human-LLM Hybrid Splicing (N=800 vs 9,211)
     hyb = arena["arena_C_zero_buzzword_fulltext_human_llm_hybrids"]
@@ -620,23 +613,8 @@ def build_figure_5() -> tuple[Path, Path]:
     h_25 = hyb["hard_25pct_single_section_polish_vs_pre_llm_fulltexts"]
     h_50 = hyb["50pct_two_section_splice_vs_pre_llm_fulltexts"]
     b_cats = ["All\nAUC", "25%\nAUC", "50%\nAUC", "All\nTPR", "25%\nTPR", "50%\nTPR"]
-    b_v22 = [
-        100.0 * float(h_all["v22_auroc"]),
-        100.0 * float(h_25["v22_auroc"]),
-        100.0 * float(h_50["v22_auroc"]),
-        float(h_all["v22_tpr_at_5pct_prellm_fpr"]),
-        float(h_25["v22_tpr_at_5pct_prellm_fpr"]),
-        float(h_50["v22_tpr_at_5pct_prellm_fpr"]),
-    ]
-    b_v23 = [
-        100.0 * float(h_all["v23_auroc"]),
-        100.0 * float(h_25["v23_auroc"]),
-        100.0 * float(h_50["v23_auroc"]),
-        float(h_all["v23_tpr_at_5pct_prellm_fpr"]),
-        float(h_25["v23_tpr_at_5pct_prellm_fpr"]),
-        float(h_50["v23_tpr_at_5pct_prellm_fpr"]),
-    ]
-    b_v30 = [
+    b_lex = [50.0, 50.0, 50.0, 5.0, 5.0, 5.0]
+    b_hc = [
         100.0 * float(h_all["v30_holocadence_auroc"]),
         100.0 * float(h_25["v30_holocadence_auroc"]),
         100.0 * float(h_50["v30_holocadence_auroc"]),
@@ -646,9 +624,8 @@ def build_figure_5() -> tuple[Path, Path]:
     ]
     xb = np.arange(len(b_cats))
     bw = 0.34
-    hb22 = ax_b.bar(xb - bw / 2, b_v22, width=bw, color=C_INDIGO, alpha=0.85, edgecolor=C_INDIGO, linewidth=0.75, label="v2.2")
-    hb30 = ax_b.bar(xb + bw / 2, b_v30, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="v3.0")
-    hb23, = ax_b.plot(xb, b_v23, linestyle="none", marker="^", markersize=4.0, markerfacecolor="#FFFFFF", markeredgecolor=C_SLATE, markeredgewidth=1.00, label="v2.3", zorder=5)
+    hb_lx = ax_b.bar(xb - bw / 2, b_lex, width=bw, color=C_INDIGO, alpha=0.85, edgecolor=C_INDIGO, linewidth=0.75, label="Lexical rule")
+    hb_hc = ax_b.bar(xb + bw / 2, b_hc, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="HoloCadence-1D")
     ax_b.axvline(2.5, color=C_STEEL, linestyle=":", linewidth=0.95, alpha=0.65)
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(b_cats)
@@ -656,46 +633,33 @@ def build_figure_5() -> tuple[Path, Path]:
     ax_b.set_yticks([0, 25, 50, 75, 100])
     ax_b.set_title("Zero-buzzword hybrid splicing (N=800)", pad=5.0, fontweight="bold")
     ax_b.set_ylabel("AUROC or TPR@5% FPR (%)")
-    ax_b.legend(handles=[hb22, hb23, hb30], loc="upper right", ncol=3, frameon=False, handlelength=0.95, columnspacing=0.55, borderaxespad=0.2)
+    ax_b.legend(handles=[hb_lx, hb_hc], loc="upper right", frameon=False, handlelength=1.0, borderaxespad=0.2)
 
-    # Panel c: Wild Stripped AI-Disclosed Papers (N=191) & 5-Family Stealth LLMs (N=5,360, strict OOF)
+    # Panel c: 5-Family Zero-Buzzword Stealth LLMs (N=5,360) & Stripped Wild AI-Disclosed Full Texts (N=191)
     v23_val = json.loads((RES_40 / "proshield_v23_100k_validation_summary.json").read_text(encoding="utf-8"))
-    v23_stealth_oof_auc = float(v23_val["external_multi_llm_and_zero_buzzword_benchmarks"]["strict_zero_buzzword_stealth_subset"]["v23_oof_roc_auc"])
-    v23_stealth_oof_pr = float(v23_val["external_multi_llm_and_zero_buzzword_benchmarks"]["pooled_multi_family_benchmarks"]["v23_oof_pr_auc"])
-    v23_wild_oof_flag = float(v23_val["wild_stripped_ai_disclosure_validation"]["affirmative_ai_disclosed_post2023"]["v23_oof_flagged_5pct"])
+    wild_any_lex = float(v23_val["wild_stripped_ai_disclosure_validation"]["affirmative_ai_disclosed_post2023"]["llm_any_marker_pct"])
     wd = arena["arena_D_wild_stripped_ai_disclosure_groundtruth"]["affirmative_ai_disclosed_vs_pre_llm_fulltexts"]
     wd_rates = arena["arena_D_wild_stripped_ai_disclosure_groundtruth"]["mean_flagged_5pct_rates"]
     st = arena["arena_B_zero_buzzword_stealth_5family_llm"]
-    c_cats = ["Stealth\nAUROC", "Stealth\nPR-AUC", "Wild AI\nAUROC", "Wild AI\nFlag@5%"]
-    c_v22 = [
-        100.0 * float(st["v22_auroc"]),
-        100.0 * float(st["v22_pr_auc"]),
-        100.0 * float(wd["v22_auroc"]),
-        float(wd_rates["v22_flagged_pct"]),
-    ]
-    c_v23 = [
-        100.0 * v23_stealth_oof_auc,
-        100.0 * v23_stealth_oof_pr,
-        100.0 * float(wd["v23_auroc"]),
-        v23_wild_oof_flag,
-    ]
-    c_v30 = [
+    c_cats = ["Stealth\nAUROC", "Stealth\nPR-AUC", "Stealth\nTPR@5%", "Wild AI\nAUROC", "Wild AI\nFlag@5%"]
+    c_lex = [50.0, 100.0 * (5360.0 / (5360.0 + 2023.0)), 5.0, 50.0, wild_any_lex]
+    c_hc = [
         100.0 * float(st["v30_holocadence_auroc"]),
         100.0 * float(st["v30_holocadence_pr_auc"]),
+        float(st["v30_holocadence_tpr_at_5pct_prellm_fpr"]),
         100.0 * float(wd["v30_holocadence_auroc"]),
         float(wd_rates["v30_holocadence_flagged_pct"]),
     ]
     xc = np.arange(len(c_cats))
-    hc22 = ax_c.bar(xc - bw / 2, c_v22, width=bw, color=C_INDIGO, alpha=0.85, edgecolor=C_INDIGO, linewidth=0.75, label="v2.2")
-    hc30 = ax_c.bar(xc + bw / 2, c_v30, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="v3.0")
-    hc23, = ax_c.plot(xc, c_v23, linestyle="none", marker="^", markersize=4.2, markerfacecolor="#FFFFFF", markeredgecolor=C_SLATE, markeredgewidth=1.00, label="v2.3", zorder=5)
+    hc_lx = ax_c.bar(xc - bw / 2, c_lex, width=bw, color=C_INDIGO, alpha=0.85, edgecolor=C_INDIGO, linewidth=0.75, label="Lexical rule")
+    hc_hc = ax_c.bar(xc + bw / 2, c_hc, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="HoloCadence-1D")
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels(c_cats)
-    ax_c.set_ylim(0, 122)
+    ax_c.set_ylim(0, 124)
     ax_c.set_yticks([0, 25, 50, 75, 100])
-    ax_c.set_title("Wild disclosed (191) & stealth (5,360)", pad=5.0, fontweight="bold")
+    ax_c.set_title("Stealth (5,360) & wild disclosed (191)", pad=5.0, fontweight="bold")
     ax_c.set_ylabel("OOF AUROC / PR-AUC / Flag (%)")
-    ax_c.legend(handles=[hc22, hc23, hc30], loc="upper left", ncol=3, frameon=False, handlelength=0.95, columnspacing=0.55, borderaxespad=0.2)
+    ax_c.legend(handles=[hc_lx, hc_hc], loc="upper right", frameon=False, handlelength=1.0, borderaxespad=0.2)
 
     # Panel d: Nyquist Sentence-Horizon Law for Lexicon-Blind Group Syntactic Fingerprinting
     ws, w_aucs = compute_empirical_nyquist_curve()

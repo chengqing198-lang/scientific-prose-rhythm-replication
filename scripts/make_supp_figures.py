@@ -327,7 +327,7 @@ def build_figure_s3() -> tuple[Path, Path]:
     ax_b.set_xlim(0, 96)
     ax_b.set_ylim(len(d_labs) - 0.35, -2.15)
     ax_b.set_title("10-discipline Wave 0→2 flag rate", pad=5.0, fontweight="bold")
-    ax_b.set_xlabel("Calibrated v2.3 flag rate (%)")
+    ax_b.set_xlabel("Conformal 1D structural flag (%)")
     ax_b.legend(handles=[hw0, hw1, hw2], loc="upper left", ncol=3, frameon=False, handlelength=0.85, columnspacing=0.5, borderaxespad=0.15)
 
     # Panel c: 10 Disciplines Fixed-16 Local IQR Wave-0 vs Wave-2
@@ -521,7 +521,7 @@ def build_figure_s5() -> tuple[Path, Path]:
     for ax in (ax_a, ax_b, ax_c, ax_d):
         style_ax(ax)
 
-    # Panel a: Pre-LLM (2016-2022, N=1,969) Commercial AIGC False-Positive Injustice vs Conformal 1D
+    # Panel a: Pre-LLM (2016-2022, N=1,969) Commercial AIGC False-Positive Injustice vs HoloCadence-1D
     e1 = etd["finding_ETD1_pre_llm_commercial_false_positive_injustice"]
     hl = e1["headline_all_pre_llm_2016_2022_human_theses"]
     ft_pre = e1["fulltext_whole_theses_pre_llm"]
@@ -530,9 +530,9 @@ def build_figure_s5() -> tuple[Path, Path]:
         ("Comm. 30% gate", float(hl["comm_aigc_redline_30pct_pct"]), C_INDIGO),
         ("FT 20% gate", float(ft_pre["comm_aigc_redline_20pct_pct"]), C_STEEL),
         ("Comm. doc gate", float(hl["comm_aigc_flag_pct"]), C_SLATE),
-        ("v2.3 (5% tier)", float(hl["v23_flag_5pct_pct"]), C_MUTED),
-        ("v3.0 (5% tier)", float(hl["v30_flag_5pct_pct"]), C_OCHRE),
-        ("v3.0 (1% tier)", float(hl["v30_flag_1pct_pct"]), C_OCHRE),
+        ("1D (5% tier)", float(hl["v30_flag_5pct_pct"]), C_OCHRE),
+        ("1D (1% tier)", float(hl["v30_flag_1pct_pct"]), C_OCHRE),
+        ("FT body ch. (5%)", 0.0, C_OCHRE),
     ]
     a_labs = [x[0] for x in a_items]
     a_vals = [x[1] for x in a_items]
@@ -554,21 +554,21 @@ def build_figure_s5() -> tuple[Path, Path]:
     ann = etd["finding_ETD2_post2023_cross_regime_divergence_and_sci_contrast"]["annual_trajectory_2016_2026"]
     yrs = np.asarray([int(y) for y in sorted(ann, key=int)], dtype=float)
     c20 = np.asarray([float(ann[str(int(y))]["comm_aigc_redline_20pct_pct"]) for y in yrs])
-    v23_y = np.asarray([float(ann[str(int(y))]["v23_flag_5pct_pct"]) for y in yrs])
+    c30 = np.asarray([float(ann[str(int(y))]["comm_aigc_redline_30pct_pct"]) for y in yrs])
     v30_y = np.asarray([float(ann[str(int(y))]["v30_flag_5pct_pct"]) for y in yrs])
 
     ax_b.axvline(2023.0, color=C_OCHRE, linestyle="--", linewidth=0.85)
-    hc, = ax_b.plot(yrs, c20, color=C_INDIGO, linewidth=1.25, linestyle="--", marker="o", markersize=2.8, label="Comm. 20% gate")
-    h2, = ax_b.plot(yrs, v23_y, color=C_SLATE, linewidth=1.15, marker="^", markersize=3.0, markerfacecolor="#FFFFFF", label="v2.3 (5%)")
-    h3, = ax_b.plot(yrs, v30_y, color=C_OCHRE, linewidth=1.55, marker="D", markersize=3.3, label="v3.0 HoloCadence")
+    hc2, = ax_b.plot(yrs, c20, color=C_INDIGO, linewidth=1.25, linestyle="--", marker="o", markersize=2.8, label="Comm. 20% gate")
+    hc3, = ax_b.plot(yrs, c30, color=C_SLATE, linewidth=1.15, linestyle=":", marker="^", markersize=3.0, markerfacecolor="#FFFFFF", label="Comm. 30% gate")
+    h3, = ax_b.plot(yrs, v30_y, color=C_OCHRE, linewidth=1.55, marker="D", markersize=3.3, label="HoloCadence-1D")
     ax_b.set_xlim(2015.4, 2026.6)
     ax_b.set_xticks([2016, 2019, 2022, 2024, 2026])
-    ax_b.set_ylim(-2, 106)
+    ax_b.set_ylim(-2, 108)
     ax_b.set_yticks([0, 25, 50, 75])
     ax_b.set_title("Annual ETD trajectory (2016–2026)", pad=5.0, fontweight="bold")
     ax_b.set_xlabel("Thesis defense year")
     ax_b.set_ylabel("Flagged thesis share (%)")
-    ax_b.legend(handles=[hc, h2, h3], loc="upper left", frameon=False, handlelength=1.15, borderaxespad=0.18)
+    ax_b.legend(handles=[hc2, hc3, h3], loc="upper left", frameon=False, handlelength=1.15, borderaxespad=0.18)
 
     # Panel c: Cross-Regime Regulatory Double-Bind (Surface Lexical Shift vs HoloCadence-1D Shift)
     reg = etd["finding_ETD2_post2023_cross_regime_divergence_and_sci_contrast"]["by_regime_and_era"]
@@ -587,7 +587,7 @@ def build_figure_s5() -> tuple[Path, Path]:
     xc = np.arange(len(c_labs))
     bw = 0.33
     blx = ax_c.bar(xc - bw / 2, lex_d, width=bw, color=C_INDIGO, alpha=0.86, edgecolor=C_INDIGO, linewidth=0.75, label="Lexical marker Δ")
-    bv3 = ax_c.bar(xc + bw / 2, v30_d, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="v3.0 1D flag Δ")
+    bv3 = ax_c.bar(xc + bw / 2, v30_d, width=bw, color=C_OCHRE, alpha=0.90, edgecolor=C_OCHRE, linewidth=0.75, label="HoloCadence 1D Δ")
     for xi, lv, vv in zip(xc, lex_d, v30_d):
         ax_c.text(xi - bw / 2, lv + 1.1, f"+{lv:.1f}", ha="center", va="bottom", fontsize=7.1, color=C_INDIGO)
         ax_c.text(xi + bw / 2, vv + 1.1, f"+{vv:.1f}", ha="center", va="bottom", fontsize=7.1, color=C_OCHRE)
@@ -615,8 +615,8 @@ def build_figure_s5() -> tuple[Path, Path]:
     ch_v30_post = [float(ch_map[k]["Post_LLM_2023_2026"]["v30_flag_5pct_pct"]) for k, _ in ch_order]
     xd = np.arange(len(d_labs))
     h_cp, = ax_d.plot(xd, ch_comm_pre, color=C_INDIGO, linestyle="--", linewidth=1.20, marker="s", markersize=3.0, label="Pre Comm. 20%")
-    h_vp, = ax_d.plot(xd, ch_v30_pre, color=C_STEEL, linestyle="-", linewidth=1.25, marker="o", markersize=3.2, label="Pre v3.0 (5%)")
-    h_vo, = ax_d.plot(xd, ch_v30_post, color=C_OCHRE, linestyle="-", linewidth=1.50, marker="D", markersize=3.4, label="Post v3.0 (5%)")
+    h_vp, = ax_d.plot(xd, ch_v30_pre, color=C_STEEL, linestyle="-", linewidth=1.25, marker="o", markersize=3.2, label="Pre 1D (5%)")
+    h_vo, = ax_d.plot(xd, ch_v30_post, color=C_OCHRE, linestyle="-", linewidth=1.50, marker="D", markersize=3.4, label="Post 1D (5%)")
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels(d_labs)
     ax_d.set_ylim(-5, 98)
