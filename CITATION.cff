@@ -5,7 +5,11 @@ authors:
     given-names: "Chenchen"
     orcid: "https://orcid.org/0009-0005-4884-3861"
     affiliation: "Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences; University of Chinese Academy of Sciences"
-title: "One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening (Replication Suite v2.1.0)"
+  - family-names: "Liu"
+    given-names: "Hengyuan"
+    orcid: "https://orcid.org/0009-0007-8258-6779"
+    affiliation: "University of Chinese Academy of Sciences; Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences"
+title: "One hundred twenty-six years of scientific prose reveal a post-2022 LLM structural phase transition beneath lexical evasion and institutional screening (Replication Suite v2.1.0)"
 version: 2.1.0
 date-released: 2026-12-08
 url: "https://github.com/chengqing198-lang/scientific-prose-rhythm-replication"

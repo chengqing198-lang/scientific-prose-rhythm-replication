@@ -2,12 +2,12 @@
   <img src="assets/cover_banner_v2.png" alt="126-Year Scientific Prose Manifold & HoloCadence-1D Architecture" width="100%"/>
 </p>
 
-<h1 align="center">One Hundred Twenty-Six Years of Scientific Prose Reveal a Post-2022 Structural Phase Transition Beneath Lexical Evasion and Institutional Screening</h1>
+<h1 align="center">One Hundred Twenty-Six Years of Scientific Prose Reveal a Post-2022 LLM Structural Phase Transition Beneath Lexical Evasion and Institutional Screening</h1>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.24832556"><img src="https://img.shields.io/badge/Zenodo_Preprint_DOI-10.5281%2Fzenodo.24832556-C85A17?style=flat-square" alt="Zenodo Preprint Concept DOI"/></a>
-  <a href="https://doi.org/10.5281/zenodo.24833680"><img src="https://img.shields.io/badge/Zenodo_Archive_DOI-10.5281%2Fzenodo.24833680-1F3A73?style=flat-square" alt="Zenodo Software Concept DOI"/></a>
-  <a href="https://github.com/chengqing198-lang/paper-ai-detector"><img src="https://img.shields.io/badge/Diagnostic_Engine-HoloCadence--1D_v2.1.0-1F3A73?style=flat-square" alt="HoloCadence-1D"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24832556"><img src="https://img.shields.io/badge/Zenodo_Preprint_DOI-10.5281%2Fzenodo.24832556-FD550A?style=flat-square" alt="Zenodo Preprint Concept DOI"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24833680"><img src="https://img.shields.io/badge/Zenodo_Archive_DOI-10.5281%2Fzenodo.24833680-005C47?style=flat-square" alt="Zenodo Software Concept DOI"/></a>
+  <a href="https://github.com/chengqing198-lang/paper-ai-detector"><img src="https://img.shields.io/badge/Diagnostic_Engine-HoloCadence--1D_v2.1.0-005C47?style=flat-square" alt="HoloCadence-1D"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-495057?style=flat-square" alt="License"/></a>
 </p>
 
@@ -17,7 +17,7 @@
 
 This repository provides the complete empirical data summaries, figure-reproduction scripts, pure-vector compiled manuscripts (`PDF` & `DOCX`), and the air-gapped campus dissertation cohort scanner accompanying the flagship research article:
 
-> **Wang, C. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint (`doi:10.5281/zenodo.24832556`) & Replication Suite (`doi:10.5281/zenodo.24833680`, Release `v2.1.0`).
+> **Wang, C., & Liu, H. (2026).** *One hundred twenty-six years of scientific prose reveal a post-2022 LLM structural phase transition beneath lexical evasion and institutional screening.* Flagship Preprint (`doi:10.5281/zenodo.24832556`) & Replication Suite (`doi:10.5281/zenodo.24833680`, Release `v2.1.0`).
 
 Companion standalone offline CLI, local Web UI, and Model Context Protocol (`MCP`) diagnostic package (**`HoloCadence-1D`** content-lexicon-blind primary engine + 15-channel 32-step Midpoint Integrated Gradients + Multi-Scale `Haar` Wavelet Hybrid Switch Localizer + optional mountable `--lexical-addon`):
 - **`paper-ai-detector`**: https://github.com/chengqing198-lang/paper-ai-detector
@@ -56,15 +56,16 @@ scientific-prose-rhythm-replication/
 │   └── cover_banner_v2.pdf                          # Pure-vector dual-hero banner
 ├── manuscript/
 │   ├── Wang_2026_Century_Prose_Manifold_Regulatory_DoubleBind_HoloCadence_Preprint_v2_1.pdf
-│   ├── Main_Manuscript.pdf                          # Pure-vector Research Article PDF (Figs. 1–6, Tables 1–2)
+│   ├── Main_Manuscript.pdf                          # Pure-vector Research Article PDF (Figs. 1–2, Tables 1–2)
 │   ├── Main_Manuscript.docx                         # Publication-formatted Word DOCX
 │   ├── Supplementary_Materials.pdf                  # Pure-vector SI PDF (Notes S1–S8, Figs. S1–S6, Tables S1–S14)
 │   ├── Supplementary_Materials.docx                 # Publication-formatted SI Word DOCX
-│   └── references.bib                               # 43 live DOI-verified references
+│   └── references.bib                               # 46 live DOI-verified references
 ├── figures/
-│   ├── Figure_1.pdf .. Figure_6.pdf                 # Pure-vector 159.20 mm ISO A4 main plates (+ 600 DPI PNGs)
+│   ├── Figure_1.pdf, Figure_2.pdf                   # Pure-vector 159.20 mm ISO A4 main plates (+ 600 DPI PNGs)
 │   └── Figure_S1.pdf .. Figure_S6.pdf               # Pure-vector 159.20 mm ISO A4 SI plates (+ 600 DPI PNGs)
 ├── data_summaries/
+│   ├── global_country_sample_distribution.json      # 143-country global geocoded scholarly & dissertation counts (Fig. S1)
 │   ├── century_1m_manifold_and_events_summary.json  # 1,065,777-article 1900–2026 manifold, E1–E7 ITS/DiD & scaling law
 │   ├── data_cleaning_and_debias_100k_audit.json     # 106,571-document C1–C4 decontamination & B1–B4 debiasing
 │   ├── corpus_100k_master_receipt.json              # Master 106,571-document ingestion & full-text XML breakdown
@@ -76,13 +77,13 @@ scientific-prose-rhythm-replication/
 │   ├── holocadence_4task_ablation_summary.json      # 4-task × 4-rung lexicon-blind architecture ablation
 │   ├── f1_regret_report.json                        # Stage F1 24-cluster baseline oracle regret diagnostics
 │   ├── f2_pilot_leakage_report.json                 # Stage F2 19W/0T/5L paired CIs, placebos & 0.000000 label-flip audit
-│   ├── f2_paired_clusters.csv                       # 24-cluster paired error rates for Figure S4c
+│   ├── f2_paired_clusters.csv                       # 24-cluster paired error rates
 │   ├── nyquist_18lab_scaling_summary.json           # 18-lab disjoint half-corpus Nyquist sentence-budget scaling
 │   ├── degree_thesis_natural_experiment_summary.json# 3,067-dissertation (176-chapter) 2016–2026 ETD natural experiment
 │   └── qwen4_2520_segment_localization_summary.json # 2,520-manuscript (1,680-paragraph) Qwen4-35B-A3B 12-topology localization
 ├── scripts/
-│   ├── figure_style.py                              # Shared 159.20 mm TrueType vector style configuration
-│   ├── make_main_figures.py                         # Reproduces Figures 1–6 deterministically from data_summaries/
+│   ├── figure_style.py                              # Shared 159.20 mm V2 Warm Cream TrueType vector style config
+│   ├── make_main_figures.py                         # Reproduces Figures 1–2 deterministically from data_summaries/
 │   ├── make_supp_figures.py                         # Reproduces Figures S1–S6 deterministically from data_summaries/
 │   └── build_all_figures.py                         # Master figure build entrypoint
 ├── tools/
