@@ -1,9 +1,0 @@
-benchmark,condition,n,metric,value,baseline_or_lex,hit_rate_pm2blocks_or_pr,random_hit_or_p
-UKPLab_AITDNA_Boundary_Localization,min_cosine_16block_transition,206,MAE_to_true_boundary (vs_random_expectation),0.20833307926004993,0.21494121847477635,0.47572815533980584,0.55872063968016
-UKPLab_AITDNA_Boundary_Localization,max_delta_l1_16block_transition,206,MAE_to_true_boundary (vs_random_expectation),0.20356429846102514,0.21494121847477635,0.46116504854368934,0.26436781609195403
-RAID_ACL2024_arXiv_Abstracts,gpt4_none,200,ROC_AUC_Shield_vs_Lexical,0.819,0.5815,0.8355187753176045,0.0
-RAID_ACL2024_arXiv_Abstracts,gpt4_paraphrase,197,ROC_AUC_Shield_vs_Lexical,0.5306185567010309,0.462680412371134,0.5914773673599416,0.0
-RAID_ACL2024_arXiv_Abstracts,gpt4_synonym,200,ROC_AUC_Shield_vs_Lexical,0.8099000000000001,0.47239999999999993,0.8251262095135892,0.0
-RAID_ACL2024_arXiv_Abstracts,chatgpt_none,200,ROC_AUC_Shield_vs_Lexical,0.7862,0.63935,0.7893851792210675,0.00020000000000000017
-RAID_ACL2024_arXiv_Abstracts,chatgpt_paraphrase,200,ROC_AUC_Shield_vs_Lexical,0.4826,0.41525,0.5620200720022172,0.00030000000000000024
-UKPLab_AITDNA_Document_Test,pure_user_vs_bot_ge4sents,362,ROC_AUC_WildTCN_vs_Lexical,0.8425107350340995,0.6674665319525133,0.8725160372701908,0.5463500884061632
