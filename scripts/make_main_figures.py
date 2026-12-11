@@ -32,9 +32,7 @@ from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon
 import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-SKILL_ARCH = Path(r"REPO_ROOT")
 sys.path.insert(0, str(SCRIPT_DIR))
-sys.path.insert(0, str(SKILL_ARCH))
 
 from figure_style import (  # noqa: E402
     BAND_ALPHA,
@@ -49,10 +47,12 @@ from figure_style import (  # noqa: E402
     C_OCHRE,
     C_RIBBON,
     C_SLATE,
+    C_STEEL,
     C_STEEL_EDGE,
     C_STEEL_FILL,
     FIG_PDF_DIR,
     FIG_PNG_DIR,
+    OUT_ROOT,
     RES_40,
     RES_70,
     RIBBON_ALPHA,
@@ -63,12 +63,6 @@ from figure_style import (  # noqa: E402
 )
 import isometric_primitives as iso  # noqa: E402
 
-sys.path.insert(0, str(RES_70))
-from run_f1_f2_holocadence_pilot import (  # noqa: E402
-    encode_document_lexblind,
-    scrub_buzzwords_preserve_syntax,
-    split_clean_sentences,
-)
 
 
 def _blend_hex(c_a: str, c_b: str, t: float) -> str:
@@ -77,7 +71,7 @@ def _blend_hex(c_a: str, c_b: str, t: float) -> str:
     return to_hex((1.0 - t) * ra + t * rb)
 
 
-def compute_precision_weighted_derivatives(c1m: dict) -> dict[str, np.ndarray]:
+def compute_precision_weighted_derivatives(c1m: dict, fine_modern_pre: bool = False) -> dict[str, np.ndarray]:
     """Compute inverse-variance precision-weighted local linear state & first-order time derivative
     (ψ₁(t), dψ₁/dt, dP_1D/dt) across 1900–2026 respecting the 2023 regime boundary."""
     ann = c1m["manifold_geometry_1900_2026"]["annual_series_1900_2026"]
@@ -86,7 +80,13 @@ def compute_precision_weighted_derivatives(c1m: dict) -> dict[str, np.ndarray]:
     se = np.asarray([float(ann[str(int(y))]["psi_1_within_journal_fe_se"]) for y in yrs], dtype=float)
     p1d = np.asarray([float(ann[str(int(y))]["neural_structural_prob_mean"]) for y in yrs], dtype=float)
 
-    grid_pre = np.concatenate([np.arange(1902, 2022, 5, dtype=float), np.asarray([2022.0])])
+    if fine_modern_pre:
+        grid_pre = np.concatenate([
+            np.arange(1902, 2018, 5, dtype=float),
+            np.asarray([2019.0, 2020.0, 2021.0, 2022.0]),
+        ])
+    else:
+        grid_pre = np.concatenate([np.arange(1902, 2022, 5, dtype=float), np.asarray([2022.0])])
     grid_post = np.asarray([2023.0, 2024.0, 2025.0, 2026.0], dtype=float)
     grid_t = np.concatenate([grid_pre, grid_post])
 
@@ -125,170 +125,389 @@ def compute_precision_weighted_derivatives(c1m: dict) -> dict[str, np.ndarray]:
     }
 
 
+def _map_year_piecewise(y: np.ndarray | float, split_yr: float = 2020.0, split_x: float = 0.56) -> np.ndarray | float:
+    """Piecewise two-epoch horizontal coordinate:
+    - [1900, 2020] -> [0.00, 0.56] (120-yr pre-LLM historical baseline)
+    - [2020, 2026] -> [0.56, 0.98] (expanded annual modern & post-LLM evasion window)
+    """
+    arr = np.asarray(y, dtype=float)
+    out = np.where(
+        arr <= split_yr,
+        (arr - 1900.0) / (split_yr - 1900.0) * split_x,
+        split_x + (arr - split_yr) / (2026.0 - split_yr) * (0.98 - split_x),
+    )
+    if np.ndim(y) == 0:
+        return float(out)
+    return out
+
+
+def _extract_piecewise_series(rep: dict, mean_col: str, se_col: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Return (years, mapped_x, y_mean, y_se) using 5-yr lustrums for 1900-2015 and annual points for 2018-2026."""
+    lus = rep["five_year_lustrum_series_1900_2025"]
+    ann = rep["annual_series_1900_2026"]
+    yrs, ys, ses = [], [], []
+    for k in sorted(lus, key=int):
+        yr = int(k)
+        if yr <= 2015 and lus[k].get(mean_col) is not None:
+            yrs.append(float(yr + 2.0))
+            ys.append(float(lus[k][mean_col]))
+            ses.append(float(lus[k][se_col] or 0.0))
+    for y in range(2018, 2027):
+        yk = str(y)
+        if yk in ann and ann[yk].get(mean_col) is not None:
+            yrs.append(float(y))
+            ys.append(float(ann[yk][mean_col]))
+            ses.append(float(ann[yk][se_col] or 0.0))
+    yrs_a = np.asarray(yrs, dtype=float)
+    return yrs_a, _map_year_piecewise(yrs_a), np.asarray(ys, dtype=float), np.asarray(ses, dtype=float)
+
+
 def build_figure_1() -> tuple[Path, Path]:
-    """Consolidated Figure 1: Top Row [a: dψ₁/dt, b: 7-Shock ITS β₃, c: Phase-Space Escape] + Bottom [d: 5,000-yr Media]."""
+    """Flagship Figure 1 (159.20 x 184.0 mm, Left-3 / Right-2 / Bottom-1 Architecture):
+      - Left Synchronized 126-Yr Time-Series Stack (Equal Length, Shared Piecewise Zoom on 2020–2026):
+          a: First-order 1D velocity dψ₁/dt & dP/dt (122-yr ±2σ stationarity + sustained 2023–26 jump)
+          b: AIGC word-bag surface foam (12-decade pre-LLM human FPR + 2024–25 boom & 2026 washing crash)
+          c: Word & subword perplexity dual shattering (century neologism drift + 2023 dip & 2024–26 +65% PPL surge)
+      - Right Quasi-Causal & Dynamical Stack:
+          d: 3-metric quasi-causal ITS breaks (1946–2020 + 2023 Gen-LLM positive onset + 2024–26 Washing reversal of BoW & PPL vs. invariant positive 1D ψ₁ trend)
+          e: 2D phase-space attractor escape (ψ₁(t), dψ₁/dt)
+      - Bottom Full-Width Row:
+          f: 5,000-yr civilizational recording media, scientific lingua francas & 7 audited regime shifts
+    """
     configure_rc()
     c1m = json.loads((RES_40 / "century_1m_manifold_and_events_summary.json").read_text(encoding="utf-8"))
-    deriv = compute_precision_weighted_derivatives(c1m)
-    tx = deriv["t"]
-    psi_s = deriv["psi_hat"]
-    dpsi = deriv["dpsi_dt"]
-    dse = deriv["dpsi_se"]
-    dp1d = deriv["dp1d_dt"]
+    bow_ppl_path = RES_40 / "century_1m_bow_perplexity_vs_manifold_summary.json"
+    rep = json.loads(bow_ppl_path.read_text(encoding="utf-8"))
 
-    fig = plt.figure(figsize=(WIDTH_IN, 140.0 / 25.4))
-    # Top 3-panel row (a, b, c) with generous inter-panel y-label clearances + Bottom full-width panel (d)
-    ax_a = fig.add_axes([0.088, 0.562, 0.242, 0.360])
-    ax_b = fig.add_axes([0.448, 0.562, 0.212, 0.360])
-    ax_c = fig.add_axes([0.756, 0.562, 0.224, 0.360])
-    ax_d = fig.add_axes([0.032, 0.042, 0.948, 0.415])
+    deriv_fine = compute_precision_weighted_derivatives(c1m, fine_modern_pre=True)
+    deriv_phase = compute_precision_weighted_derivatives(c1m, fine_modern_pre=False)
 
-    style_ax(ax_a, show_grid=True)
-    style_ax(ax_b, show_grid=True)
-    style_ax(ax_c, show_grid=True)
-    style_ax(ax_d, show_grid=False)
+    fig = plt.figure(figsize=(WIDTH_IN, 184.0 / 25.4))
 
-    # --- Panel a: 126-yr First-Order Time Derivative dψ₁/dt & dP/dt (1900–2026) ---
+    # Left synchronized 3-panel time-series stack (exact equal axis width = 0.422, aligned top=0.956, bot=0.336)
+    ax_a = fig.add_axes([0.088, 0.784, 0.422, 0.172])
+    ax_b = fig.add_axes([0.088, 0.560, 0.422, 0.172])
+    ax_c = fig.add_axes([0.088, 0.336, 0.422, 0.172])
+
+    # Right 2-panel econometric & phase-space stack (aligned top=0.956, bot=0.336)
+    ax_d = fig.add_axes([0.652, 0.656, 0.328, 0.300])
+    ax_e = fig.add_axes([0.652, 0.336, 0.328, 0.244])
+
+    # Bottom full-width 5,000-yr civilizational recording media band
+    ax_f = fig.add_axes([0.032, 0.024, 0.948, 0.232])
+
+    for ax in (ax_a, ax_b, ax_c, ax_d, ax_e):
+        style_ax(ax, show_grid=True)
+    style_ax(ax_f, show_grid=False)
+
+    x_split = float(_map_year_piecewise(2020.0))
+    x_llm = float(_map_year_piecewise(2023.0))
+    tick_yrs = [1910, 1950, 1990, 2020, 2023, 2026]
+    tick_xs = [float(_map_year_piecewise(y)) for y in tick_yrs]
+    tick_lbs = [str(y) for y in tick_yrs]
+
+    # --- Panel a (Left-Top): 126-yr First-Order 1D Velocity dψ₁/dt & dP/dt (Stretched 2020–2026 Axis) ---
+    tx = deriv_fine["t"]
+    tx_m = _map_year_piecewise(tx)
+    dpsi = deriv_fine["dpsi_dt"]
+    dse = deriv_fine["dpsi_se"]
+    dp1d = deriv_fine["dp1d_dt"]
     pre_i = tx <= 2022.0
-    hist_sd = float(np.std(dpsi[pre_i], ddof=1))
+    hist_sd = float(np.std(deriv_phase["dpsi_dt"][deriv_phase["t"] <= 2022.0], ddof=1))
+
+    ax_a.axvspan(x_llm, 1.005, color=C_BAND, alpha=0.18, linewidth=0)
     ax_a.axhspan(-2.0 * hist_sd, 2.0 * hist_sd, color=C_BAND, alpha=BAND_ALPHA, linewidth=0)
     ax_a.axhline(0.0, color=C_SLATE, linestyle="-", linewidth=0.70)
     for ev_yr in (1946, 1979, 1992, 2007, 2017):
-        ax_a.axvline(ev_yr, color=C_MUTED, linestyle=":", linewidth=0.60, alpha=0.65)
-    ax_a.axvline(2023, color=C_OCHRE, linestyle="--", linewidth=0.85)
+        ax_a.axvline(float(_map_year_piecewise(ev_yr)), color=C_MUTED, linestyle=":", linewidth=0.56, alpha=0.62)
+    ax_a.axvline(x_split, color=C_SLATE, linestyle="-.", linewidth=0.72, alpha=0.80)
+    ax_a.axvline(x_llm, color=C_OCHRE, linestyle="--", linewidth=0.88)
 
-    ax_a.fill_between(tx[pre_i], dpsi[pre_i] - 1.96 * dse[pre_i], dpsi[pre_i] + 1.96 * dse[pre_i], color=C_INDIGO, alpha=0.16, linewidth=0)
-    h_p1_pre, = ax_a.plot(tx[pre_i], dpsi[pre_i], color=C_INDIGO, linewidth=1.35, marker="D", markersize=2.3, markevery=2, label="1900–22 dψ₁/dt")
-    h_1d_pre, = ax_a.plot(tx[pre_i], dp1d[pre_i], color=C_SLATE, linewidth=1.00, linestyle="--", label="1900–22 dP/dt")
+    ax_a.fill_between(tx_m[pre_i], dpsi[pre_i] - 1.96 * dse[pre_i], dpsi[pre_i] + 1.96 * dse[pre_i], color=C_INDIGO, alpha=0.16, linewidth=0)
+    h_p1_pre, = ax_a.plot(tx_m[pre_i], dpsi[pre_i], color=C_INDIGO, linewidth=1.35, marker="D", markersize=2.2, markevery=2, label="1900–22 dψ₁/dt")
+    h_1d_pre, = ax_a.plot(tx_m[pre_i], dp1d[pre_i], color=C_SLATE, linewidth=1.00, linestyle="--", label="1900–22 dP/dt")
 
     join_i = (~pre_i) | (tx == 2022.0)
-    ax_a.fill_between(tx[~pre_i], dpsi[~pre_i] - 1.96 * dse[~pre_i], dpsi[~pre_i] + 1.96 * dse[~pre_i], color=C_OCHRE, alpha=0.20, linewidth=0)
-    h_p1_post, = ax_a.plot(tx[join_i], dpsi[join_i], color=C_OCHRE, linewidth=1.55, marker="D", markersize=3.1, label="2023–26 jump")
-    ax_a.plot(tx[join_i], dp1d[join_i], color=C_OCHRE, linewidth=1.10, linestyle="--")
+    ax_a.fill_between(tx_m[~pre_i], dpsi[~pre_i] - 1.96 * dse[~pre_i], dpsi[~pre_i] + 1.96 * dse[~pre_i], color=C_OCHRE, alpha=0.20, linewidth=0)
+    h_p1_post, = ax_a.plot(tx_m[join_i], dpsi[join_i], color=C_OCHRE, linewidth=1.55, marker="D", markersize=2.9, label="2023–26 jump")
+    ax_a.plot(tx_m[join_i], dp1d[join_i], color=C_OCHRE, linewidth=1.15, linestyle="--")
 
-    ax_a.text(1956, 2.0 * hist_sd + 0.0022, "1900–22 ±2σ", fontsize=7.0, ha="center", va="bottom", color=C_INDIGO, bbox={"facecolor": C_BG, "edgecolor": "none", "pad": 0.3})
-    ax_a.text(2017.5, 0.049, "+0.050/yr\n(p=3e−10)", fontsize=7.0, ha="right", va="center", color=C_OCHRE, fontweight="bold", bbox={"facecolor": C_BG, "edgecolor": "none", "pad": 0.3})
-    ax_a.set_xlim(1898, 2029)
-    ax_a.set_xticks([1910, 1950, 1990, 2025])
-    ax_a.set_ylim(-0.018, 0.068)
-    ax_a.set_yticks([-0.01, 0.00, 0.02, 0.04, 0.06])
-    ax_a.set_title("First-order velocity dψ₁/dt", pad=4.5, fontweight="bold")
-    ax_a.set_xlabel("Publication year")
-    ax_a.set_ylabel("Velocity dψ₁/dt (SD/yr)")
-    ax_a.legend(handles=[h_p1_pre, h_1d_pre, h_p1_post], loc="upper left", frameon=False, handlelength=1.1, borderaxespad=0.18, labelspacing=0.22)
+    ax_a.text(0.32, 2.0 * hist_sd + 0.0022, "1900–22 ±2σ band", fontsize=7.0, ha="center", va="bottom", color=C_INDIGO)
+    ax_a.text(0.875, 0.023, "+0.050/yr ↑\n(p=3e−10)", fontsize=7.0, ha="center", va="center", color=C_OCHRE, fontweight="bold")
 
-    # --- Panel b: 7 Historical Event-Studies on First-Order Derivative Break β₃ ---
-    ev_map = c1m["quasi_causal_7_historical_events"]
-    ev_order = [
+    ax_a.set_xlim(-0.015, 1.005)
+    ax_a.set_xticks(tick_xs)
+    ax_a.set_xticklabels(tick_lbs)
+    ax_a.set_ylim(-0.018, 0.072)
+    ax_a.set_yticks([-0.01, 0.00, 0.03, 0.06])
+    ax_a.set_title("First-order 1D velocity dψ₁/dt (sustained post-2023 jump)", pad=3.8, fontweight="bold")
+    ax_a.set_ylabel("Velocity (SD/yr)")
+    ax_a.legend(handles=[h_p1_pre, h_1d_pre, h_p1_post], loc="upper left", frameon=False, handlelength=1.05, borderaxespad=0.14, labelspacing=0.14)
+
+    # --- Panel b (Left-Middle): AIGC Word-Bag Surface Foam (Pre-LLM False Alarms & 2024–26 Washing Crash) ---
+    _, xp, yp, sep = _extract_piecewise_series(rep, "psi_1_sd_fe_mean", "psi_1_sd_fe_se")
+    _, xb, yb, seb = _extract_piecewise_series(rep, "bow_aigc_total_sd_fe_mean", "bow_aigc_total_sd_fe_se")
+    _, xr, yr_rlhf, ser = _extract_piecewise_series(rep, "bow_rlhf_sd_fe_mean", "bow_rlhf_sd_fe_se")
+
+    ax_b.axvspan(x_llm, 1.005, color=C_BAND, alpha=0.20, linewidth=0)
+    ax_b.axhline(0.0, color=C_SLATE, linewidth=0.68)
+    for ev_y in (1946, 1979, 1992, 2007, 2017):
+        ax_b.axvline(float(_map_year_piecewise(ev_y)), color=C_MUTED, linestyle=":", linewidth=0.56, alpha=0.62)
+    ax_b.axvline(x_split, color=C_SLATE, linestyle="-.", linewidth=0.72, alpha=0.80)
+    ax_b.axvline(x_llm, color=C_OCHRE, linestyle="--", linewidth=0.88)
+
+    ax_b.fill_between(xb, yb - 1.96 * seb, yb + 1.96 * seb, color=C_INDIGO, alpha=0.14, linewidth=0)
+    ax_b.fill_between(xr, yr_rlhf - 1.96 * ser, yr_rlhf + 1.96 * ser, color=C_STEEL, alpha=0.12, linewidth=0)
+    ax_b.fill_between(xp, yp - 1.96 * sep, yp + 1.96 * sep, color=C_OCHRE, alpha=0.18, linewidth=0)
+
+    hp_b, = ax_b.plot(xp, yp, color=C_OCHRE, linestyle="-", linewidth=1.45, marker="D", markersize=2.3, markevery=2, label="1D manifold ψ₁")
+    hb_b, = ax_b.plot(xb, yb, color=C_INDIGO, linestyle="--", linewidth=1.22, marker="o", markersize=2.2, markevery=2, label="2-tier AIGC word-bag")
+    hr_b, = ax_b.plot(
+        xr, yr_rlhf, color=C_STEEL, linestyle="-.", linewidth=1.16, marker="s", markersize=2.2,
+        markerfacecolor=C_CREST, markeredgecolor=C_INDIGO, markevery=2, label="RLHF buzzwords"
+    )
+
+    fpr = rep["pre_llm_12_decades_commercial_fpr_audit"]["overall_1900_2019_12_decades_pooled_fpr"]
+    hyb = float(fpr["comm_hybrid_aigc_20pct_redline"]["fpr_pct"])
+    bow_fpr = float(fpr["comm_wordbag_para_20pct_redline"]["fpr_pct"])
+    h1d_fpr = float(fpr["holocadence_1d_conformal_5pct"]["fpr_pct"])
+    ax_b.text(
+        0.018,
+        -0.335,
+        f"1900s–2010s FPR: {hyb:.1f}% hybrid\n({bow_fpr:.1f}% BoW) vs {h1d_fpr:.1f}% 1D",
+        fontsize=7.0,
+        ha="left",
+        va="bottom",
+        color=C_SLATE,
+        bbox={"facecolor": "#FFFDF7", "edgecolor": C_INDIGO, "linewidth": 0.56, "boxstyle": "round,pad=0.20"},
+    )
+    ax_b.text(0.845, 0.355, "2024–25 boom", fontsize=7.0, ha="center", va="bottom", color=C_INDIGO, fontweight="bold")
+    ax_b.text(0.980, -0.335, "2026 washing\ncrash (z=−22.2)", fontsize=7.0, ha="right", va="bottom", color=C_INDIGO, fontweight="bold")
+
+    ax_b.set_xlim(-0.015, 1.005)
+    ax_b.set_xticks(tick_xs)
+    ax_b.set_xticklabels(tick_lbs)
+    ax_b.set_ylim(-0.37, 0.49)
+    ax_b.set_yticks([-0.2, 0.0, 0.2, 0.4])
+    ax_b.set_title("AIGC word-bag: pre-LLM false alarms & washing crash", pad=3.8, fontweight="bold")
+    ax_b.set_ylabel("Level Z (SD)")
+    ax_b.legend(handles=[hp_b, hb_b, hr_b], loc="upper left", frameon=False, handlelength=1.08, labelspacing=0.14, borderaxespad=0.14)
+
+    # --- Panel c (Left-Bottom): Word & Subword Perplexity Century Drift & 2024–26 Inversion ---
+    _, xw, yw, sew = _extract_piecewise_series(rep, "word_predictability_sd_fe_mean", "word_predictability_sd_fe_se")
+    _, xc, yc, sec = _extract_piecewise_series(rep, "char4_predictability_sd_fe_mean", "char4_predictability_sd_fe_se")
+
+    ax_c.axvspan(x_llm, 1.005, color=C_BAND, alpha=0.20, linewidth=0)
+    ax_c.axhline(0.0, color=C_SLATE, linewidth=0.68)
+    for ev_y in (1946, 1979, 1992, 2007, 2017):
+        ax_c.axvline(float(_map_year_piecewise(ev_y)), color=C_MUTED, linestyle=":", linewidth=0.56, alpha=0.62)
+    ax_c.axvline(x_split, color=C_SLATE, linestyle="-.", linewidth=0.72, alpha=0.80)
+    ax_c.axvline(x_llm, color=C_OCHRE, linestyle="--", linewidth=0.88)
+
+    ax_c.fill_between(xw, yw - 1.96 * sew, yw + 1.96 * sew, color=C_INDIGO, alpha=0.14, linewidth=0)
+    ax_c.fill_between(xc, yc - 1.96 * sec, yc + 1.96 * sec, color=C_STEEL, alpha=0.13, linewidth=0)
+    ax_c.fill_between(xp, yp - 1.96 * sep, yp + 1.96 * sep, color=C_OCHRE, alpha=0.18, linewidth=0)
+
+    hp_c, = ax_c.plot(xp, yp, color=C_OCHRE, linestyle="-", linewidth=1.45, marker="D", markersize=2.3, markevery=2, label="1D manifold ψ₁")
+    hw_c, = ax_c.plot(
+        xw, yw, color=C_INDIGO, linestyle="--", linewidth=1.22, marker="^", markersize=2.4,
+        markerfacecolor=C_CREST, markeredgecolor=C_INDIGO, markevery=2, label="−log₂ Word PPL"
+    )
+    hc_c, = ax_c.plot(xc, yc, color=C_STEEL, linestyle="-.", linewidth=1.18, marker="v", markersize=2.2, markevery=2, label="−log₂ Subword PPL")
+
+    ax_c.text(0.275, -0.545, "Neologism drift (PPL 325→1,130)", fontsize=7.0, ha="center", va="bottom", color=C_INDIGO)
+    ax_c.text(float(_map_year_piecewise(2022.7)), 0.145, "2023 dip\n(1,040)", fontsize=7.0, ha="right", va="bottom", color=C_INDIGO)
+    ax_c.annotate(
+        "PPL→1,713\n(z=−47.3)",
+        xy=(float(_map_year_piecewise(2025.85)), -0.435),
+        xytext=(0.666, -0.385),
+        fontsize=7.0,
+        fontweight="bold",
+        color=C_STEEL,
+        ha="center",
+        va="center",
+        arrowprops={"arrowstyle": "->", "color": C_STEEL, "lw": 0.72, "shrinkA": 1.5, "shrinkB": 2.0},
+    )
+
+    ax_c.set_xlim(-0.015, 1.005)
+    ax_c.set_xticks(tick_xs)
+    ax_c.set_xticklabels(tick_lbs)
+    ax_c.set_ylim(-0.58, 0.42)
+    ax_c.set_yticks([-0.4, -0.2, 0.0, 0.2])
+    ax_c.set_title("Word & subword PPL: drift & 2024–26 inversion", pad=3.8, fontweight="bold")
+    ax_c.set_xlabel("Publication year")
+    ax_c.set_ylabel("−log₂ PPL (SD)")
+    ax_c.legend(handles=[hp_c, hw_c, hc_c], loc="upper left", frameon=False, handlelength=1.08, labelspacing=0.14, borderaxespad=0.14)
+
+    # --- Panel d (Right-Top): 8-Regime ITS Breaks (1946–2020 + 2023 Gen-LLM Onset + 2024–26 Washing Reversal) ---
+    ev_map = rep["quasi_causal_7_historical_events"]
+    pre_events = [
         ("E1_1946_PostWWII_Anglophone_BigScience", "1946 WWII"),
         ("E2_1979_ICMJE_Vancouver_IMRaD_Standardization", "1979 IMRaD"),
         ("E3_1992_LaTeX_ArXiv_And_PC_WordProcessing", "1992 LaTeX"),
         ("E4_2007_OnlineMegaJournal_And_GlobalSCI_Expansion", "2007 OA/SCI"),
         ("E5_2017_Wave1_NeuralMT_And_CloudGrammarPolishing", "2017 Wave-1"),
         ("E6_2020_COVID19_EmergencyFastTrack_Placebo", "2020 COVID"),
-        ("E7_2023_Wave2_Generative_LLM_Discontinuity", "2023 Gen-LLM"),
     ]
-    ev_labels, b3_psi, ci3_psi, b3_p1d, ci3_p1d = [], [], [], [], []
-    for ek, elab in ev_order:
+    row_labels = [lb for _, lb in pre_events] + ["2023 Gen-LLM", "2024–26 Washing"]
+    y_rows = np.arange(len(row_labels))
+
+    ax_d.axhspan(5.54, 7.55, color=C_BAND, alpha=0.22, linewidth=0)
+    ax_d.axhline(5.54, color=C_OCHRE, linestyle="--", linewidth=0.72, alpha=0.85)
+    ax_d.axvline(0.0, color=C_SLATE, linewidth=0.75, zorder=2)
+
+    series_specs = [
+        (-0.22, "psi_1_sd", C_OCHRE, "D", C_OCHRE),
+        (0.00, "bow_aigc_total_sd", C_INDIGO, "o", C_INDIGO),
+        (0.22, "word_predictability_sd", C_INDIGO, "^", C_CREST),
+    ]
+
+    # Rows 0..5: Pre-LLM historical shocks post-event rate breaks β₃ (SD/yr)
+    for yi, (ek, _) in enumerate(pre_events):
         its = ev_map[ek]["within_journal_genre_modality_its"]
-        ev_labels.append(elab)
-        b3_psi.append(float(its["psi_1"]["slope_kink_beta3_per_yr"]))
-        ci3_psi.append(1.96 * float(its["psi_1"]["slope_kink_se"]))
-        b3_p1d.append(float(its["neural_structural_prob"]["slope_kink_beta3_per_yr"]))
-        ci3_p1d.append(1.96 * float(its["neural_structural_prob"]["slope_kink_se"]))
+        for off, key, col, fmt, mfc in series_specs:
+            val = float(its[key]["slope_kink_beta3_per_yr"])
+            ci = 1.96 * float(its[key]["slope_kink_se"])
+            ax_d.errorbar(val, yi + off, xerr=ci, fmt=fmt, color=col, markerfacecolor=mfc, markersize=2.8, elinewidth=0.88, capsize=1.4, capthick=0.68)
 
-    y_pos = np.arange(len(ev_labels))
-    ax_b.axvline(0.0, color=C_SLATE, linestyle="-", linewidth=0.75)
-    for yp, bp, cp, bn, cn, lb in zip(y_pos, b3_psi, ci3_psi, b3_p1d, ci3_p1d, ev_labels):
-        is_llm = "2023" in lb
-        c_psi = C_OCHRE if is_llm else C_INDIGO
-        c_p1d = C_OCHRE if is_llm else C_STEEL_EDGE
-        ax_b.errorbar(bp, yp - 0.14, xerr=cp, fmt="D", color=c_psi, markersize=3.3, elinewidth=1.00, capsize=1.6, capthick=0.75)
-        ax_b.errorbar(bn, yp + 0.14, xerr=cn, fmt="o", color=c_p1d, markerfacecolor=C_STEEL_FILL if not is_llm else C_OCHRE, markersize=3.1, elinewidth=0.95, capsize=1.5, capthick=0.75)
-    h_eb1, = ax_b.plot([], [], marker="D", linestyle="none", color=C_INDIGO, markersize=3.3, label="dψ₁/dt")
-    h_eb2, = ax_b.plot([], [], marker="o", linestyle="none", color=C_STEEL_EDGE, markerfacecolor=C_STEEL_FILL, markersize=3.1, label="dP/dt")
-    h_eb3, = ax_b.plot([], [], marker="D", linestyle="none", color=C_OCHRE, markersize=3.3, label="2023")
-    ax_b.set_yticks(y_pos)
-    ax_b.set_yticklabels(ev_labels)
-    ax_b.invert_yaxis()
-    ax_b.set_xlim(-0.048, 0.082)
-    ax_b.set_xticks([-0.04, 0.00, 0.04, 0.08])
-    ax_b.set_ylim(len(ev_labels) - 0.35, -1.55)
-    ax_b.set_title("ITS velocity breaks (β₃)", pad=4.5, fontweight="bold")
-    ax_b.set_xlabel("Slope break Δ(dψ₁/dt) (yr⁻¹)")
-    ax_b.legend(handles=[h_eb1, h_eb2, h_eb3], loc="upper right", ncol=3, frameon=False, handlelength=0.65, columnspacing=0.35, borderaxespad=0.12)
+    # Row 6: 2023 Gen-LLM initial generative onset jump (β₂, 1-yr onset step at t₀=2023)
+    its_e7 = ev_map["E7_2023_Wave2_Generative_LLM_Discontinuity"]["within_journal_genre_modality_its"]
+    onset_pts = {}
+    for off, key, col, fmt, mfc in series_specs:
+        val = float(its_e7[key]["level_jump_beta2"])
+        ci = 1.96 * float(its_e7[key]["level_jump_se"])
+        onset_pts[key] = (val, 6.0 + off)
+        ax_d.errorbar(val, 6.0 + off, xerr=ci, fmt=fmt, color=col, markerfacecolor=mfc, markersize=3.1, elinewidth=0.95, capsize=1.5, capthick=0.72)
 
-    # --- Panel c: 2D Phase-Space Attractor Escape (ψ₁(t), dψ₁/dt) [from original Fig. 6a top-right] ---
-    pre_d = tx <= 2022.0
-    join_d = (~pre_d) | (tx == 2022.0)
-    ax_c.axhline(0.0, color=C_MUTED, linestyle=":", linewidth=0.50)
-    ax_c.axvline(0.0, color=C_MUTED, linestyle=":", linewidth=0.50)
+    # Row 7: 2024–26 Washing post-onset annual rate change (β₃, SD/yr across 2024–2026)
+    wash_pts = {}
+    for off, key, col, fmt, mfc in series_specs:
+        val = float(its_e7[key]["slope_kink_beta3_per_yr"])
+        ci = 1.96 * float(its_e7[key]["slope_kink_se"])
+        wash_pts[key] = (val, 7.0 + off)
+        ax_d.errorbar(val, 7.0 + off, xerr=ci, fmt=fmt, color=col, markerfacecolor=mfc, markersize=3.1, elinewidth=0.95, capsize=1.5, capthick=0.72)
+
+    # Subtle trajectory connectors from Row 6 (2023 Gen-LLM) -> Row 7 (2024–26 Washing)
+    ax_d.plot(
+        [onset_pts["bow_aigc_total_sd"][0], wash_pts["bow_aigc_total_sd"][0]],
+        [onset_pts["bow_aigc_total_sd"][1], wash_pts["bow_aigc_total_sd"][1]],
+        color=C_INDIGO, linestyle=":", linewidth=0.85, alpha=0.80,
+    )
+    ax_d.plot(
+        [onset_pts["word_predictability_sd"][0], wash_pts["word_predictability_sd"][0]],
+        [onset_pts["word_predictability_sd"][1], wash_pts["word_predictability_sd"][1]],
+        color=C_STEEL, linestyle=":", linewidth=0.85, alpha=0.85,
+    )
+    ax_d.plot(
+        [onset_pts["psi_1_sd"][0], wash_pts["psi_1_sd"][0]],
+        [onset_pts["psi_1_sd"][1], wash_pts["psi_1_sd"][1]],
+        color=C_OCHRE, linestyle="-", linewidth=1.05, alpha=0.90,
+    )
+
+    hd1, = ax_d.plot([], [], marker="D", linestyle="none", color=C_OCHRE, markersize=3.0, label="ψ₁")
+    hd2, = ax_d.plot([], [], marker="o", linestyle="none", color=C_INDIGO, markersize=3.0, label="BoW")
+    hd3, = ax_d.plot([], [], marker="^", linestyle="none", color=C_INDIGO, markerfacecolor=C_CREST, markersize=3.2, label="−log₂PPL")
+
+    ax_d.set_xscale("symlog", linthresh=0.06, linscale=1.15)
+    ax_d.text(0.118, 4.95, "COVID\nBoW*", fontsize=7.0, ha="left", va="center", color=C_INDIGO)
+    ax_d.text(-0.065, 7.62, "← BoW/PPL flip", fontsize=7.0, ha="right", va="center", color=C_INDIGO, fontweight="bold")
+    ax_d.text(0.052, 7.62, "ψ₁ holds +", fontsize=7.0, ha="left", va="center", color=C_OCHRE, fontweight="bold")
+
+    ax_d.set_yticks(y_rows)
+    ax_d.set_yticklabels(row_labels)
+    ax_d.invert_yaxis()
+    ax_d.set_xlim(-0.42, 0.80)
+    ax_d.set_xticks([-0.25, -0.05, 0.0, 0.05, 0.50])
+    ax_d.set_xticklabels(["−0.25", "−0.05", "0", "+0.05", "+0.50"])
+    ax_d.set_ylim(8.05, -0.68)
+    ax_d.set_title("ITS breaks & 2024–26 washing reversal", pad=3.8, fontweight="bold")
+    ax_d.set_xlabel("Within-journal regime shift (SD or SD/yr)")
+    ax_d.legend(
+        handles=[hd1, hd2, hd3],
+        loc="upper right",
+        ncol=1,
+        frameon=False,
+        handlelength=0.80,
+        handletextpad=0.35,
+        labelspacing=0.20,
+        borderaxespad=0.22,
+    )
+
+    # --- Panel e (Right-Bottom): 2D Phase-Space Attractor Escape (ψ₁(t), dψ₁/dt) ---
+    tx_p = deriv_phase["t"]
+    psi_s = deriv_phase["psi_hat"]
+    dpsi_p = deriv_phase["dpsi_dt"]
+    pre_d = tx_p <= 2022.0
+    join_d = (~pre_d) | (tx_p == 2022.0)
+
+    ax_e.axhline(0.0, color=C_MUTED, linestyle=":", linewidth=0.50)
+    ax_e.axvline(0.0, color=C_MUTED, linestyle=":", linewidth=0.50)
     cx_h = float(np.mean(psi_s[pre_d]))
-    cy_h = float(np.mean(dpsi[pre_d]))
+    cy_h = float(np.mean(dpsi_p[pre_d]))
     wx_h = 4.6 * float(np.std(psi_s[pre_d], ddof=1))
-    wy_h = 4.6 * float(np.std(dpsi[pre_d], ddof=1))
+    wy_h = 4.6 * float(np.std(dpsi_p[pre_d], ddof=1))
     ell = Ellipse((cx_h, cy_h), width=wx_h, height=wy_h, facecolor=C_BAND, alpha=BAND_ALPHA, edgecolor=C_INDIGO, linewidth=0.80, linestyle="--")
-    ax_c.add_patch(ell)
-    ax_c.plot(psi_s[pre_d], dpsi[pre_d], color=C_INDIGO, linewidth=1.10, marker="o", markersize=2.5, label="1900–22 basin")
-    ax_c.plot(psi_s[join_d], dpsi[join_d], color=C_OCHRE, linewidth=1.55, marker="D", markersize=3.5, label="2023–26 escape")
-    ax_c.text(cx_h, -0.0132, "1900–22 orbit", fontsize=7.0, ha="center", color=C_INDIGO, bbox={"facecolor": C_BG, "edgecolor": "none", "pad": 0.3})
-    ax_c.text(psi_s[-2] - 0.005, dpsi[-2] + 0.0048, "2025–26", fontsize=7.0, ha="center", color=C_OCHRE, fontweight="bold")
-    ax_c.set_xlim(-0.11, 0.13)
-    ax_c.set_ylim(-0.016, 0.064)
-    ax_c.set_xticks([-0.08, 0.00, 0.08])
-    ax_c.set_yticks([-0.01, 0.00, 0.02, 0.04, 0.06])
-    ax_c.set_title("Phase-space escape (ψ₁, dψ₁/dt)", pad=4.5, fontweight="bold")
-    ax_c.set_xlabel("Within-journal state ψ₁ (SD)")
-    ax_c.set_ylabel("Velocity dψ₁/dt (SD/yr)")
-    ax_c.legend(loc="upper left", frameon=False, handlelength=1.0, borderaxespad=0.18, labelspacing=0.22)
+    ax_e.add_patch(ell)
+    ax_e.plot(psi_s[pre_d], dpsi_p[pre_d], color=C_INDIGO, linewidth=1.10, marker="o", markersize=2.3, label="1900–22 basin")
+    ax_e.plot(psi_s[join_d], dpsi_p[join_d], color=C_OCHRE, linewidth=1.55, marker="D", markersize=3.3, label="2023–26 escape")
+    ax_e.text(cx_h, -0.0138, "1900–22 orbit", fontsize=7.0, ha="center", color=C_INDIGO, bbox={"facecolor": C_BG, "edgecolor": "none", "pad": 0.22})
+    ax_e.text(psi_s[-2] - 0.004, dpsi_p[-2] + 0.0052, "2025–26", fontsize=7.0, ha="center", color=C_OCHRE, fontweight="bold")
+    ax_e.set_xlim(-0.11, 0.135)
+    ax_e.set_ylim(-0.017, 0.066)
+    ax_e.set_xticks([-0.08, 0.00, 0.08])
+    ax_e.set_yticks([-0.01, 0.00, 0.02, 0.04, 0.06])
+    ax_e.set_title("Phase-space escape (ψ₁, dψ₁/dt)", pad=3.8, fontweight="bold")
+    ax_e.set_xlabel("Within-journal state ψ₁ (SD)")
+    ax_e.set_ylabel("Velocity dψ₁/dt (SD/yr)")
+    ax_e.legend(loc="upper left", frameon=False, handlelength=1.0, borderaxespad=0.14, labelspacing=0.16)
 
-    # --- Panel d: 5,000-Year Continuum of Recording Media, Scientific Lingua Francas & 7 Audited Shifts ---
-    ax_d.set_xlim(0, 100)
-    ax_d.set_ylim(0, 100)
-    ax_d.set_xticks([])
-    ax_d.set_yticks([])
-    ax_d.set_title("Civilizational recording media, scientific lingua francas & audited 1900–2026 regime shifts", pad=5.0, fontweight="bold")
+    # --- Panel f (Bottom Full-Width): 5,000-Year Continuum of Recording Media, Scientific Lingua Francas & 7 Shifts ---
+    ax_f.set_xlim(0, 100)
+    ax_f.set_ylim(0, 100)
+    ax_f.set_xticks([])
+    ax_f.set_yticks([])
+    ax_f.set_title("Civilizational recording media, scientific lingua francas & audited 1900–2026 regime shifts", pad=4.0, fontweight="bold")
 
     def draw_chip(x0: float, y0: float, w: float, h: float, text: str, highlight: bool = False) -> None:
         if highlight:
             ec = C_CHIP_HI_EDGE or C_INDIGO
             fc = C_CHIP_HI_BG or C_CREST
             tc = C_CHIP_HI_TEXT or C_INDIGO
-            lw = 1.05
+            lw = 1.00
         else:
             ec = C_INDIGO
             fc = _blend_hex(C_INDIGO, C_BG, 0.89)
             tc = C_INDIGO
-            lw = 0.75
-        box = FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.25,rounding_size=1.1", facecolor=fc, edgecolor=ec, linewidth=lw)
-        ax_d.add_patch(box)
-        ax_d.text(x0 + w / 2, y0 + h / 2, text, ha="center", va="center", fontsize=7.2, fontweight="bold" if highlight else "normal", color=tc)
+            lw = 0.72
+        box = FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.22,rounding_size=1.05", facecolor=fc, edgecolor=ec, linewidth=lw)
+        ax_f.add_patch(box)
+        ax_f.text(x0 + w / 2, y0 + h / 2, text, ha="center", va="center", fontsize=7.1, fontweight="bold" if highlight else "normal", color=tc)
 
-    ax_d.text(1.2, 83.0, "Media", ha="left", va="center", fontsize=7.4, fontweight="bold", color=C_SLATE)
+    ax_f.text(1.2, 83.0, "Media", ha="left", va="center", fontsize=7.3, fontweight="bold", color=C_SLATE)
     media = ["Murals", "Carving", "Clay Tablets", "Bamboo Slips", "Papermaking", "Print & TeX", "Gen-LLMs"]
     x_start, w_m, gap_m = 10.5, 11.4, 1.25
     for idx, m_txt in enumerate(media):
         xi = x_start + idx * (w_m + gap_m)
         draw_chip(xi, 75.0, w_m, 16.0, m_txt, highlight=(idx == 6))
         if idx < len(media) - 1:
-            ax_d.plot([xi + w_m + 0.18, xi + w_m + gap_m - 0.18], [83.0, 83.0], color=C_SLATE, linewidth=0.95)
+            ax_f.plot([xi + w_m + 0.18, xi + w_m + gap_m - 0.18], [83.0, 83.0], color=C_SLATE, linewidth=0.90)
 
-    ax_d.text(1.2, 55.0, "Lingua", ha="left", va="center", fontsize=7.4, fontweight="bold", color=C_SLATE)
+    ax_f.text(1.2, 55.0, "Lingua", ha="left", va="center", fontsize=7.3, fontweight="bold", color=C_SLATE)
     linguas = ["Greek", "Latin", "Arabic", "French/German", "Global English", "Multilingual\nEra"]
     w_l, gap_l = 13.45, 1.38
     for idx, l_txt in enumerate(linguas):
         xi = x_start + idx * (w_l + gap_l)
         draw_chip(xi, 47.0, w_l, 16.0, l_txt, highlight=(idx == 5))
         if idx < len(linguas) - 1:
-            ax_d.plot([xi + w_l + 0.18, xi + w_l + gap_l - 0.18], [55.0, 55.0], color=C_SLATE, linewidth=0.95)
+            ax_f.plot([xi + w_l + 0.18, xi + w_l + gap_l - 0.18], [55.0, 55.0], color=C_SLATE, linewidth=0.90)
 
-    ax_d.plot([76.5, 11.5], [46.2, 42.2], color=C_INDIGO, linestyle="--", linewidth=0.95, alpha=0.80)
-    ax_d.plot([11.5, 11.5], [42.2, 31.5], color=C_INDIGO, linestyle="--", linewidth=0.95, alpha=0.80)
-    ax_d.plot([98.0, 98.0], [46.2, 31.5], color=C_OCHRE, linestyle="--", linewidth=1.00)
-    ax_d.text(54.5, 36.2, "Zoom: 126-yr audited scientific corpus (N = 1,065,777; 12,833 journals)", ha="center", va="center", fontsize=7.2, color=C_SLATE)
+    ax_f.plot([76.5, 11.5], [46.2, 42.2], color=C_INDIGO, linestyle="--", linewidth=0.90, alpha=0.80)
+    ax_f.plot([11.5, 11.5], [42.2, 31.5], color=C_INDIGO, linestyle="--", linewidth=0.90, alpha=0.80)
+    ax_f.plot([98.0, 98.0], [46.2, 31.5], color=C_OCHRE, linestyle="--", linewidth=0.95)
+    ax_f.text(54.5, 36.2, "126-yr audited scientific corpus (N = 1,065,777; 12,833 journals)", ha="center", va="center", fontsize=7.1, color=C_SLATE)
 
-    ax_d.text(1.2, 18.0, "Shifts", ha="left", va="center", fontsize=7.4, fontweight="bold", color=C_SLATE)
-    ax_d.plot([12.5, 96.5], [27.5, 27.5], color=C_INDIGO, linewidth=1.05, zorder=2)
+    ax_f.text(1.2, 18.0, "Shifts", ha="left", va="center", fontsize=7.3, fontweight="bold", color=C_SLATE)
+    ax_f.plot([12.5, 96.5], [27.5, 27.5], color=C_INDIGO, linewidth=1.00, zorder=2)
     events_7 = [
         ("1946 E1", "Big Science"),
         ("1979 E2", "IMRaD Std."),
@@ -302,50 +521,34 @@ def build_figure_1() -> tuple[Path, Path]:
         xi = x_start + idx * (w_m + gap_m)
         cx = xi + w_m / 2
         hi = idx == 6
-        ax_d.plot([cx], [27.5], marker="D", markersize=4.2 if hi else 3.4, color=C_OCHRE if hi else C_INDIGO, zorder=4)
-        draw_chip(xi, 4.5, w_m, 18.5, f"{e_top}\n{e_bot}", highlight=hi)
+        ax_f.plot([cx], [27.5], marker="D", markersize=4.0 if hi else 3.2, color=C_OCHRE if hi else C_INDIGO, zorder=4)
+        draw_chip(xi, 4.2, w_m, 19.0, f"{e_top}\n{e_bot}", highlight=hi)
 
-    # Exact lattice-aligned bold lowercase panel tags (a, b, c on top row; d on bottom row)
-    for tag, xf, yf in [("a", 0.012, 0.972), ("b", 0.352, 0.972), ("c", 0.678, 0.972), ("d", 0.012, 0.498)]:
+    # Exact lattice-aligned bold lowercase panel tags:
+    # Left synchronized column: a, b, c; Right column: d, e; Bottom full-width: f
+    for tag, xf, yf in [
+        ("a", 0.012, 0.984),
+        ("b", 0.012, 0.760),
+        ("c", 0.012, 0.536),
+        ("d", 0.532, 0.984),
+        ("e", 0.532, 0.608),
+        ("f", 0.012, 0.282),
+    ]:
         fig.text(xf, yf, tag, fontsize=9.5, fontweight="bold", family="Times New Roman", va="top", ha="left", color=C_SLATE)
 
     return save_fig_pair(fig, "Figure_1")
 
 
 def _build_triad_arch_thumbnails() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Build >= 220×220 px (> 380 DPI) authentic corpus thumbnails in the (#005C47, #FD550A, #E0F354) triad."""
-    corpus = json.loads((RES_70 / "real_4task_pilot_corpus.json").read_text(encoding="utf-8"))
-    first_lab = sorted(corpus["author_corpora"].keys())[0]
-    hum_txt = (corpus["human_pool_g2"] or corpus["g4_human"] or corpus["author_corpora"][first_lab]["papers"])[0]
-    first_fam = sorted(corpus["llm_by_family"].keys())[0]
-    llm_txt = scrub_buzzwords_preserve_syntax((corpus["llm_by_family"][first_fam] or corpus["g4_llm"])[0])
-
-    hs = split_clean_sentences(hum_txt)
-    ls = split_clean_sentences(llm_txt)
-    sym_mat, scals, _, _ = encode_document_lexblind(" ".join(hs[:6] + ls[:6]))
-
-    up_sym = np.kron(iso.stretch_percentiles(sym_mat[:16, :24].astype(float), 1, 99), np.ones((14, 10)))[:220, :220]
+    """Load audited content-erased |Sigma|=48 demo matrices for Figure 2a thumbnails."""
+    dm = json.loads((RES_70 / "holocadence_arch_demo_matrices.json").read_text(encoding="utf-8"))
+    sym_mat = np.asarray(dm["sym_mat_16x24"], dtype=float)
+    scalogram = np.asarray(dm["scalogram_22x28"], dtype=float)
+    tmat = np.asarray(dm["tmat_8x8"], dtype=float)
+    up_sym = np.kron(iso.stretch_percentiles(sym_mat, 1, 99), np.ones((14, 10)))[:220, :220]
     rgb_sym = iso.colorize_array(up_sym, ["#F2F8F5", "#6BB39B", C_INDIGO, "#062E24"])
-
-    sig = scals[:12, 0]
-    scales = np.linspace(1.0, 5.0, 22)
-    pos = np.linspace(0, 11, 28)
-    scalogram = np.zeros((22, 28), dtype=float)
-    for si, sc_v in enumerate(scales):
-        for pi, pv in enumerate(pos):
-            left_m = np.mean(sig[max(0, int(pv - sc_v)) : max(1, int(pv) + 1)])
-            right_m = np.mean(sig[min(11, int(pv) + 1) : min(12, int(pv + sc_v) + 2)])
-            scalogram[si, pi] = abs(right_m - left_m) + 0.18 * np.exp(-((pv - 5.5) ** 2) / (0.6 + 0.25 * sc_v))
     up_haar = np.kron(iso.stretch_percentiles(scalogram, 2, 98), np.ones((10, 8)))[:220, :220]
     rgb_haar = iso.colorize_array(up_haar, ["#FFFDF2", C_CREST, C_OCHRE, "#7C1D05"])
-
-    lab_sents = [s for p in corpus["author_corpora"][first_lab]["papers"][:5] for s in split_clean_sentences(p)]
-    sm_l, _, _, _ = encode_document_lexblind(" ".join(lab_sents[:20]))
-    tmat = np.zeros((8, 8), dtype=float)
-    for row in sm_l:
-        valid = [min(7, max(0, (int(v) - 1) // 6)) for v in row if v > 0]
-        for a, b in zip(valid[:-1], valid[1:]):
-            tmat[a, b] += 1.0
     up_trans = np.kron(iso.stretch_percentiles(np.log1p(tmat), 2, 98), np.ones((28, 28)))[:224, :224]
     rgb_trans = iso.colorize_array(up_trans, ["#F6FBE4", C_CREST, "#1E8E68", C_INDIGO])
     return rgb_sym, rgb_haar, rgb_trans

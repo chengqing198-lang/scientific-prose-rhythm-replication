@@ -59,7 +59,8 @@ from figure_style import (  # noqa: E402
     style_ax,
 )
 
-NE_SHP = Path(r"REPO_ROOT")
+import pyogrio as _pyogrio
+NE_SHP = Path(_pyogrio.__file__).resolve().parent / "tests" / "fixtures" / "naturalearth_lowres" / "naturalearth_lowres.shp"
 
 
 def compute_empirical_nyquist_curve() -> tuple[list[int], list[float]]:
@@ -200,7 +201,7 @@ def build_figure_s1() -> tuple[Path, Path]:
         sp.set_visible(True)
         sp.set_linewidth(0.60)
         sp.set_color(C_SLATE)
-    cax.set_xlabel("Geocoded articles & dissertations per country (log₁₀ scale)", fontsize=7.1, labelpad=1.8, color=C_SLATE)
+    cax.set_xlabel("Geocoded articles & dissertations per country/region (log₁₀ scale)", fontsize=7.1, labelpad=1.8, color=C_SLATE)
 
     # --- Panel b: Top-12 Country/Territory Breakdown (log₁₀ scale) ---
     style_ax(ax_b, show_grid=True)
@@ -208,7 +209,7 @@ def build_figure_s1() -> tuple[Path, Path]:
         ("Mainland+HK/MO", int(iso_counts["CHN"]), C_OCHRE, C_OCHRE),
         ("United States", int(iso_counts["USA"]), C_INDIGO, C_INDIGO),
         ("United Kingdom", int(iso_counts["GBR"]), C_INDIGO, C_INDIGO),
-        ("Taiwan", int(iso_counts["TWN"]), C_OCHRE, C_OCHRE),
+        ("China Taiwan", int(iso_counts["TWN"]), C_OCHRE, C_OCHRE),
         ("Germany", int(iso_counts["DEU"]), C_STEEL_FILL, C_STEEL_EDGE),
         ("France", int(iso_counts["FRA"]), C_STEEL_FILL, C_STEEL_EDGE),
         ("Canada", int(iso_counts["CAN"]), C_INDIGO, C_INDIGO),
