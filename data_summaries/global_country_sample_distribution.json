@@ -6,7 +6,7 @@
   "greater_china_breakdown": {
     "Mainland_China_B1_to_B4_and_Retractions": 29788,
     "Hong_Kong_and_Macau_B5": 2660,
-    "Taiwan_B6": 2291
+    "China_Taiwan_B6": 2291
   },
   "n_etd_records_parsed": 3281,
   "etd_by_subregion": {
@@ -16,7 +16,7 @@
     "Mainland China": 64,
     "Canada": 58,
     "Australia": 25,
-    "Taiwan": 12
+    "China Taiwan": 12
   },
   "combined_geocoded_documents_mapped": 58012,
   "n_ne_matched_polygons": 128,
